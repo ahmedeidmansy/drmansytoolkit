@@ -646,12 +646,13 @@
       grades: [
         ['33A', 'Extra-articular. A1 avulsion; A2 simple; A3 wedge or multifragmentary (intact or fragmentary wedge)', 'خارج المفصل. A1 قلع؛ A2 بسيط؛ A3 إسفيني أو متعدد القطع (إسفين سليم أو مفتت)'],
         ['33B', 'Partial articular. B1 lateral sagittal; B2 medial sagittal; B3 frontal (coronal)', 'مفصلي جزئي. B1 سهمي وحشي؛ B2 سهمي إنسي؛ B3 أمامي (إكليلي)'],
-        ['33C', 'Complete articular. C1 simple articular; C2 simple articular with fragmentary metaphyseal component; C3 multifragmentary articular', 'مفصلي كامل. C1 مفصلي بسيط؛ C2 مفصلي بسيط مع تفتت مشاشي؛ C3 مفصلي متعدد القطع']
+        ['33C', 'Complete articular. C1 simple articular; C2 simple articular with wedge or multifragmentary metaphyseal component; C3 multifragmentary articular', 'مفصلي كامل. C1 مفصلي بسيط؛ C2 مفصلي بسيط مع تفتت مشاشي؛ C3 مفصلي متعدد القطع']
       ],
-      verify: V(1, 'Read from Radiopaedia (AO/OTA classification of distal femur fractures). The AO/OTA 2018 compendium is the original; its distal femur pages were not extracted here, so it is single source for now.', 'من Radiopaedia. الأصل دليل AO/OTA 2018 لكن لم تُستخرج صفحاته الخاصة بالفخذ السفلي، فيبقى مصدرًا واحدًا حاليًا.'),
+      verify: V(2, 'Types and groups agree between Radiopaedia and the AO Foundation Surgery Reference distal femur pages (which confirm extra-articular A3 wedge or multifragmentary, B1 lateral sagittal, B2 medial sagittal, B3 frontal/coronal, C2 simple articular with wedge or multifragmentary metaphysis, C3 multifragmentary articular). Both follow the AO/OTA 2018 revision (Meinberg et al., J Orthop Trauma 2018). Caution: older AO/ASIF tables label the type A groups differently (A1 simple, A2 metaphyseal butterfly, A3 comminution); the 2018 revision made A1 an avulsion group. The 2018 wording is shown. Group detail below type level is not listed.', 'الأنواع والمجموعات متفقة بين Radiopaedia وصفحات مرجع AO الجراحي للفخذ السفلي (تؤكد A3 الإسفيني أو متعدد القطع خارج المفصل، وB1 السهمي الوحشي، وB2 السهمي الإنسي، وB3 الأمامي/الإكليلي، وC2 المفصلي البسيط مع مشاش إسفيني أو متعدد القطع، وC3 المفصلي متعدد القطع). كلاهما يتبع مراجعة AO/OTA 2018 (Meinberg وآخرون). تنبيه: جداول AO/ASIF الأقدم تسمي مجموعات النوع A بشكل مختلف (A1 بسيط وA2 مشاشي فراشي وA3 متفتت)؛ فمراجعة 2018 جعلت A1 مجموعة القلع. المعروض صياغة 2018. تفاصيل دون مستوى المجموعة غير مدرجة.'),
       sources: [
         { t: 'Radiopaedia: AO/OTA classification of distal femur fractures', u: 'https://radiopaedia.org/articles/aoota-classification-of-distal-femur-fractures' },
-        { t: 'AO/OTA Fracture and Dislocation Classification Compendium 2018 (not yet read for this segment)', u: 'https://online.ao-alliance.org/images/PDF/AO_OTA_Classification/AOOTA_Classification_2018_Compendium.pdf' }
+        { t: 'AO Foundation Surgery Reference: distal femur classification', u: 'https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-femur' },
+        { t: 'AO/OTA Fracture and Dislocation Classification Compendium 2018 (Meinberg et al., J Orthop Trauma 2018)', u: 'https://online.ao-alliance.org/images/PDF/AO_OTA_Classification/AOOTA_Classification_2018_Compendium.pdf' }
       ]
     },
     {
@@ -661,11 +662,12 @@
       grades: [
         ['12A', 'Simple fracture: spiral (12A1), oblique 30 degrees or more (12A2), transverse under 30 degrees (12A3)', 'كسر بسيط: حلزوني (12A1)، مائل ٣٠ درجة أو أكثر (12A2)، مستعرض أقل من ٣٠ درجة (12A3)'],
         ['12B', 'Wedge fracture: intact wedge (12B2) or fragmentary wedge (12B3)', 'كسر إسفيني: إسفين سليم (12B2) أو إسفين مفتت (12B3)'],
-        ['12C', 'Multifragmentary fracture, including fragmentary segmental (12C3)', 'كسر متعدد القطع، ويشمل المقطعي المفتت (12C3)']
+        ['12C', 'Multifragmentary fracture: intact segmental (12C2) or fragmentary segmental (12C3)', 'كسر متعدد القطع: مقطعي سليم (12C2) أو مقطعي مفتت (12C3)']
       ],
-      verify: V(1, 'Read from the AO/OTA 2018 compendium only (text extraction was partial, so group 12B1 and 12C1 to 12C2 descriptions are not shown). Single source.', 'من دليل AO/OTA 2018 فقط (الاستخراج النصي جزئي لذا لا تظهر أوصاف 12B1 و12C1 إلى 12C2). مصدر واحد.'),
+      verify: V(2, 'Types and groups agree between the AO/OTA 2018 compendium and orthofracs (whose AO/ASIF diaphyseal schematics are drawn from Meinberg et al., J Orthop Trauma 2018): A1 spiral, A2 oblique 30 degrees or more, A3 transverse under 30 degrees; B2 intact wedge, B3 fragmentary wedge; C2 intact segmental, C3 fragmentary segmental. Neither source shows a B1 or C1 group at this level in the 2018 revision (older 2007 tables used B1 spiral wedge and C1 spiral multifragmentary); flagged, and the group list shown matches the 2018 figures. Subgroup detail below group level is not listed.', 'الأنواع والمجموعات متفقة بين دليل AO/OTA 2018 وorthofracs (الذي رسم مخططاته من Meinberg وآخرون 2018): A1 حلزوني وA2 مائل ٣٠ درجة أو أكثر وA3 مستعرض أقل من ٣٠ درجة؛ B2 إسفين سليم وB3 إسفين مفتت؛ C2 مقطعي سليم وC3 مقطعي مفتت. لا يعرض أيٌّ من المصدرين مجموعة B1 أو C1 في مراجعة 2018 (جداول 2007 الأقدم استخدمت B1 الإسفين الحلزوني وC1 المتعدد القطع الحلزوني)؛ وهذا موضح، والقائمة المعروضة تطابق أشكال 2018. تفاصيل دون مستوى المجموعة غير مدرجة.'),
       sources: [
-        { t: 'AO/OTA Fracture and Dislocation Classification Compendium 2018', u: 'https://online.ao-alliance.org/images/PDF/AO_OTA_Classification/AOOTA_Classification_2018_Compendium.pdf' }
+        { t: 'AO/OTA Fracture and Dislocation Classification Compendium 2018', u: 'https://online.ao-alliance.org/images/PDF/AO_OTA_Classification/AOOTA_Classification_2018_Compendium.pdf' },
+        { t: 'orthofracs: AO/ASIF classification of fractures (diaphyseal types, from Meinberg 2018)', u: 'https://www.orthofracs.com/adult-fractures/principles/fractures-ao-asif-classification/' }
       ]
     },
     {
