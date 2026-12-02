@@ -803,6 +803,37 @@
       { t: 'Tegner and Lysholm 1985 activity grading (reproduced by kneejointsurgery.com)', u: 'https://www.kneejointsurgery.com/tegner-activity/' }
     ]
   });
+  defs.push({
+    id: 'ucla', area: 'hip',
+    name: { en: 'UCLA activity score', ar: 'درجة UCLA للنشاط' },
+    intro: { en: 'Single-item, 10-level activity rating developed for hip and knee arthroplasty patients. The patient picks the statement that best describes their current activity level; often used beside a joint-specific score such as the Oxford or Harris scores (Zahiri et al. 1998 version).', ar: 'تقييم نشاط من بند واحد بعشر درجات طُوّر لمرضى استبدال مفصل الورك والركبة. يختار المريض العبارة الأنسب لمستوى نشاطه الحالي؛ ويُستخدم غالبًا مع درجة خاصة بالمفصل مثل أكسفورد أو هاريس (نسخة Zahiri وآخرين 1998).' },
+    fields: [
+      { id: 'lvl', type: 'sel', label: { en: 'Current activity level', ar: 'مستوى النشاط الحالي' }, opts: [
+        { v: 10, en: '10 - Regularly participates in impact sports', ar: '١٠ - يمارس رياضات صدمية بانتظام' },
+        { v: 9, en: '9 - Sometimes participates in impact sports (jogging, tennis, skiing, acrobatics, ballet, heavy labor, backpacking)', ar: '٩ - يمارس أحيانًا رياضات صدمية (هرولة وتنس وتزلج وأكروبات وباليه وجهد ثقيل أو تنزه بحقيبة ظهر)' },
+        { v: 8, en: '8 - Regularly participates in very active events (bowling or golf)', ar: '٨ - يمارس بانتظام أنشطة شديدة الحركة (بولينغ أو غولف)' },
+        { v: 7, en: '7 - Regularly participates in active events (bicycling)', ar: '٧ - يمارس بانتظام أنشطة حركية (ركوب الدراجة)' },
+        { v: 6, en: '6 - Regularly participates in moderate activities', ar: '٦ - يمارس بانتظام أنشطة متوسطة' },
+        { v: 5, en: '5 - Sometimes participates in moderate activities (swimming); can do unlimited housework or shopping', ar: '٥ - يمارس أحيانًا أنشطة متوسطة (سباحة)؛ ويستطيع أعمال المنزل والتسوق بلا حدود' },
+        { v: 4, en: '4 - Regularly participates in mild activities', ar: '٤ - يمارس بانتظام أنشطة خفيفة' },
+        { v: 3, en: '3 - Sometimes participates in mild activities (walking, limited housework, limited shopping)', ar: '٣ - يمارس أحيانًا أنشطة خفيفة (مشي وأعمال منزلية وتسوق محدودان)' },
+        { v: 2, en: '2 - Mostly inactive: restricted to minimum activities of daily living', ar: '٢ - خامِل غالبًا: مقيد بأدنى أنشطة الحياة اليومية' },
+        { v: 1, en: '1 - Wholly inactive: dependent on others; cannot leave residence', ar: '١ - خامِل تمامًا: يعتمد على الآخرين ولا يستطيع مغادرة المنزل' }
+      ]}
+    ],
+    examples: [
+      { vals: { lvl: 10 }, total: 10 },
+      { vals: { lvl: 5 }, total: 5 },
+      { vals: { lvl: 1 }, total: 1 }
+    ],
+    verify: { level: 2,
+      en: 'All ten level descriptions agree between a PMC review reproducing the UCLA activity table (PMC8635665, which also notes the Zahiri 1998 version added the instruction "which statement best describes your activity level") and a hip resurfacing outcomes study reproducing the same levels (PMC3167401). The score grades activity only and is normally reported beside a joint-specific score.',
+      ar: 'أوصاف الدرجات العشر كلها متفقة بين مراجعة في PMC تنقل جدول نشاط UCLA (PMC8635665، وتذكر أن نسخة Zahiri 1998 أضافت تعليمات "أي عبارة تصف مستوى نشاطك بشكل أفضل") ودراسة نتائج لإعادة تسطيح الورك تنقل الدرجات نفسها (PMC3167401). الدرجة تقيس النشاط فقط وتُذكر عادةً مع درجة خاصة بالمفصل.' },
+    sources: [
+      { t: 'PMC8635665: review reproducing the UCLA activity score table', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8635665/' },
+      { t: 'PMC3167401: sporting activity after hip resurfacing, UCLA table', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3167401/' }
+    ]
+  });
   S.pending = [
     { name: { en: 'Caton-Deschamps index (patella height)', ar: 'مؤشر Caton-Deschamps (ارتفاع الرضفة)' },
       note: { en: 'Published cut-offs conflict between sources (0.6 to 1.3 normal in one, alta at 1.2 or more in another); original paper not opened.', ar: 'الحدود المنشورة متضاربة بين المصادر (طبيعي ٠٫٦ إلى ١٫٣ في أحدها والعالية ١٫٢ أو أكثر في آخر)؛ لم تُفتح الورقة الأصلية.' } },
