@@ -760,10 +760,12 @@
         ['IIIB', 'Extensive metaphyseal and diaphyseal bone loss, under 4 cm of intact diaphyseal bone', 'فقد مشاشي وجسمي واسع، أقل من ٤ سم من الجسم سليم'],
         ['IV', 'Extensive metaphyseal and diaphyseal bone loss with a nonsupportive isthmus (often marked canal widening)', 'فقد مشاشي وجسمي واسع مع برزخ غير داعم (غالبًا اتساع واضح للقناة)']
       ],
-      verify: V(1, 'Read from Classifications in Brief (PMC5289194, Clin Orthop Relat Res 2017, citing Della Valle and Paprosky and the original Aribindi paper). A second review (PMC4133469) confirms the system is in common use but its type table was not read. Single source for the grades. The acetabular Paprosky classification is not added yet because its table could not be extracted.', 'من Classifications in Brief. مراجعة ثانية تؤكد شيوع النظام دون قراءة جدول الأنواع. مصدر واحد للدرجات. تصنيف بابروسكي للحُق غير مضاف بعد لتعذر استخراج جدوله.'),
+      verify: V(2, 'Types I, II, IIIA (4 cm or more of intact diaphysis), IIIB (under 4 cm) and IV (no supportive isthmus) agree between the source already listed, a PMC review (PMC5289194, which cites the Della Valle and Paprosky description) and a World J Orthop review (PMC4133469).', 'الأنواع I وII وIIIA (٤ سم أو أكثر من الجسل السليم) وIIIB (أقل من ٤ سم) وIV (لا برزخ داعم) متفقة بين المصدر المدرج ومراجعتين (PMC5289194 وPMC4133469).'),
       sources: [
         { t: 'Classifications in Brief: The Paprosky classification of femoral bone loss. Clin Orthop Relat Res 2017', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5289194/' },
-        { t: 'Management of bone loss of the proximal femur in revision hip arthroplasty (PMC4133469), not read for the type table', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4133469/' }
+        { t: 'Management of bone loss of the proximal femur in revision hip arthroplasty (PMC4133469), not read for the type table', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4133469/' },
+        { t: 'PMC5289194: Paprosky classification of femoral bone loss review', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5289194/' },
+        { t: 'PMC4133469: Proximal femoral defects, Paprosky classification', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4133469/' }
       ]
     },
     {
@@ -846,10 +848,11 @@
         ['Host B (Bl local, Bs systemic)', 'Local compromise (for example smoking, chronic lymphoedema, venous stasis, large scars, radiotherapy fibrosis) or systemic compromise (for example diabetes, malnutrition, renal or hepatic failure, chronic hypoxia, neoplasm, extremes of age)', 'ضعف موضعي (مثل التدخين والوذمة اللمفية المزمنة والركود الوريدي والندوب الكبيرة وتليف الأشعة) أو ضعف جهازي (مثل السكري وسوء التغذية والفشل الكلوي أو الكبدي ونقص الأكسجة المزمن والأورام وأقصى الأعمار)'],
         ['Host C', 'Poor clinical condition: treatment is a higher risk than the osteomyelitis itself', 'حالة سريرية سيئة: العلاج أخطر من التهاب العظم نفسه']
       ],
-      verify: V(1, 'Read from one review (Recommendations for the treatment of osteomyelitis, PMC9428226). The original (Cierny and Mader, Clin Orthop 2003 reprint of the 1985 paper) was found as a link but its text was not available here. Single source for now.', 'من مراجعة واحدة. الأصل (Cierny وMader، CORR) وُجد كرابط ولم يتوفر نصه هنا. مصدر واحد حاليًا.'),
+      verify: V(1, 'Stages 1, 2 and 4 (medullary, superficial, diffuse) were confirmed in a second source (PMC5367612, chronic osteomyelitis review). Its table text for stage 3 and for the host classes A, B, C could not be read, so those parts remain single source.', 'المراحل 1 و2 و4 (لبّية وسطحية ومنتشرة) أُكدت في مصدر ثانٍ (PMC5367612). تعذر قراءة نص المرحلة 3 وفئات المضيف A وB وC لذلك تبقى مصدرًا واحدًا.'),
       sources: [
         { t: 'Recommendations for the treatment of osteomyelitis (PMC9428226), Table 2', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9428226/' },
-        { t: 'Cierny G, Mader JT, Penninck JJ. The classic: a clinical staging system for adult osteomyelitis. Clin Orthop Relat Res 2003 (text not retrieved)', u: 'https://doi.org/10.1097/01.blo.0000088564.81746.62' }
+        { t: 'Cierny G, Mader JT, Penninck JJ. The classic: a clinical staging system for adult osteomyelitis. Clin Orthop Relat Res 2003 (text not retrieved)', u: 'https://doi.org/10.1097/01.blo.0000088564.81746.62' },
+        { t: 'PMC5367612: Chronic osteomyelitis review, Cierny-Mader table', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5367612/' }
       ]
     },
     {
