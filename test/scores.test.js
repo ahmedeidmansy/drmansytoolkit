@@ -44,3 +44,6 @@ assert.ok(/unstable/.test(band('sins', { loc: 3, pain: 3, lesion: 2, align: 4, c
 // NHFS max
 assert.strictEqual(S.compute(S.defs.find(d => d.id === 'nhfs'), { age: 4, male: true, hb: true, amts: true, inst: true, comorb: true, malig: true }).max, 10);
 console.log('scores tests passed: ' + S.defs.length + ' scores, ' + nEx + ' examples');
+const html = require('fs').readFileSync(__dirname + '/../index.html', 'utf8');
+['calc.js', 'data.js', 'scores.js', 'scores-data.js', 'app.js'].forEach(f => assert.ok(html.includes('src="' + f + '"'), 'index.html must load ' + f));
+console.log('index.html script tags ok');
