@@ -963,6 +963,39 @@
         { t: 'Radiopaedia case: Legg-Calve-Perthes disease, Catterall classification', u: 'https://radiopaedia.org/cases/legg-calve-perthes-disease-catterall-classification-1' },
         { t: 'POSNA study guide: Legg-Calve-Perthes disease', u: 'https://posna.org/physician-education/study-guide/legg-calve-perthes-disease' }
       ]
+    },
+    {
+      id: 'capitellum', region: 'upper',
+      name: { en: 'Bryan and Morrey classification (capitellum fracture)', ar: 'تصنيف براين ومورّي (كسر الكُندُلة / capitellum)' },
+      note: { en: 'Fractures that look isolated to the capitellum are often more complex; look for associated injury. Type IV was added later (McKee modification, per Radiopaedia). The Dubberley classification is not listed.', ar: 'الكسور التي تبدو محصورة في الكُندُلة غالبًا أعقد؛ ابحث عن إصابات مرافقة. أُضيف النوع IV لاحقًا (تعديل McKee حسب Radiopaedia). تصنيف Dubberley غير مدرج.' },
+      grades: [
+        ['I', 'Hahn-Steinthal: large osteochondral fragment, the whole capitellum (trochlea may be involved)', 'هان-شتاينثال: قطعة عظمية غضروفية كبيرة تشمل الكُندُلة كاملة (قد تشمل المِدحلة)'],
+        ['II', 'Kocher-Lorenz: shell of articular cartilage with minimal subchondral bone', 'كوخر-لورنز: قشرة غضروف مفصلي مع عظم تحت الغضروف قليل'],
+        ['III', 'Comminuted or compressed fracture of the capitellum (named Grantham or Broberg-Morrey in different sources)', 'كسر مفتت أو منضغط في الكُندُلة (يُنسب إلى Grantham أو Broberg-Morrey حسب المصدر)'],
+        ['IV', 'Coronal shear fracture of the capitellum extending into the trochlea (single source)', 'كسر قص إكليلي في الكُندُلة يمتد إلى المِدحلة (مصدر واحد)']
+      ],
+      verify: V(2, 'Types I to III agree between Cambridge Orthopaedics (Easy Trauma, capitellum) and Radiopaedia (Capitellum fracture); the name attached to type III differs. Type IV is from Radiopaedia only.', 'الأنواع I إلى III متفقة بين Cambridge Orthopaedics وRadiopaedia مع اختلاف اسم النوع III. النوع IV من Radiopaedia فقط.'),
+      sources: [
+        { t: 'Cambridge Orthopaedics: Capitellum fractures classification', u: 'https://www.cambridgeorthopaedics.com/easytrauma/classification/elbow/capitellum.htm' },
+        { t: 'Radiopaedia: Capitellum fracture', u: 'https://radiopaedia.org/articles/capitellum-fracture' }
+      ]
+    },
+    {
+      id: 'paproskyacet', region: 'hip',
+      name: { en: 'Paprosky classification (acetabular bone loss in revision hip arthroplasty)', ar: 'تصنيف بابروسكي (فقد عظم الحُق في مراجعة الورك الاصطناعي)' },
+      note: { en: 'Based on radiographic signs: superior migration of the hip centre, ischial lysis, teardrop lysis and the Kohler line. Figures below are summarised; check the original table.', ar: 'يعتمد على علامات شعاعية: هجرة مركز الورك للأعلى، وتآكل الإسك، وتآكل الدمعة (teardrop)، وخط كولر. الأرقام ملخصة؛ راجع الجدول الأصلي.' },
+      grades: [
+        ['1', 'Minimal deformity, intact rim, no migration', 'تشوه ضئيل، حافة سليمة، بلا هجرة'],
+        ['2A', 'Superomedial migration under 2 cm, rim largely intact', 'هجرة علوية إنسية أقل من ٢ سم، الحافة سليمة غالبًا'],
+        ['2B', 'Superolateral migration under 2 cm, superior rim deficient', 'هجرة علوية وحشية أقل من ٢ سم، الحافة العلوية ناقصة'],
+        ['2C', 'Medial migration with medial wall (Kohler line) disrupted', 'هجرة إنسية مع انقطاع الجدار الإنسي (خط كولر)'],
+        ['3A', 'Superolateral migration over 2 cm, moderate ischial lysis', 'هجرة علوية وحشية أكثر من ٢ سم مع تآكل إسك متوسط'],
+        ['3B', 'Superomedial migration over 2 cm, severe lysis, Kohler line disrupted', 'هجرة علوية إنسية أكثر من ٢ سم مع تآكل شديد وانقطاع خط كولر']
+      ],
+      verify: V(1, 'Read from one source (Classifications/review table, PMC3792247, adapted from J Am Acad Orthop Surg 2013;21:128). Second source not yet retrieved. Single source. Original: Paprosky et al., J Arthroplasty 1994.', 'من مصدر واحد (PMC3792247). لم يُسترجع مصدر ثانٍ. مصدر واحد. الأصل: Paprosky وآخرون 1994.'),
+      sources: [
+        { t: 'Acetabular bone loss review table, Paprosky classification (PMC3792247)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3792247/' }
+      ]
     }
   ];
 
