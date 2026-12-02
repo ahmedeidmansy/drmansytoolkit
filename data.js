@@ -1797,6 +1797,135 @@
         { t: 'Pediatric Lateral Humeral Condyle Fractures (JPOSNA 2020 review)', u: PMC('PMC10296871') }
       ]
     },
+    {
+      id: 'stulberg', region: 'paeds',
+      name: { en: 'Stulberg classification (Perthes disease, healed outcome)', ar: 'تصنيف ستولبرغ (داء بيرثيس، النتيجة بعد الالتئام)' },
+      note: { en: 'Classifies the healed hip after Perthes disease by femoral head shape and congruence with the acetabulum; it predicts the lifetime risk of secondary osteoarthritis (StatPearls quotes 0, 16, 58, 75 and 78 percent for classes I to V). Apply it only in the healed (stage IV) phase; during the disease use Waldenström for staging and Herring or Catterall for prognosis.',
+              ar: 'يصنف الورك الملتئم بعد داء بيرثيس حسب شكل رأس الفخذ وتطابقه مع الحق؛ ويتنبأ بخطر الخشونة الثانوية مدى الحياة (تذكر StatPearls النسب ٠٪ و١٦٪ و٥٨٪ و٧٥٪ و٧٨٪ للفئات I إلى V). يُطبق فقط في طور الالتئام (المرحلة IV)؛ وأثناء المرض استخدم Waldenström للتدريج وHerring أو Catterall للإنذار.' },
+      grades: [
+        ['I', 'Spherical congruence: completely normal, spherical femoral head and normal acetabulum', 'تطابق كروي: رأس فخذ طبيعي كروي تمامًا وحق طبيعي'],
+        ['II', 'Spherical congruence: nearly spherical head with at least one deformity (coxa magna, short neck, steep acetabulum); contour deviates no more than 2 mm from the Mose circle', 'تطابق كروي: رأس شبه كروي مع تشوه واحد على الأقل (تضخم الرأس أو عنق قصير أو حق شديد الميل)؛ ولا ينحرف المحيط أكثر من 2 ملم عن دائرة Mose'],
+        ['III', 'Aspherical congruence: ovoid (non-spherical) head with a matching ovoid acetabulum and neck', 'تطابق غير كروي: رأس بيضاوي مع حق وعنق بيضاويين مطابقين'],
+        ['IV', 'Aspherical congruence: flat head with a congruently flat acetabulum and neck', 'تطابق غير كروي: رأس مفطح مع حق وعنق مفطحين متطابقين'],
+        ['V', 'Aspherical incongruence: flat head with a normal (non-matching) acetabulum and neck; the worst prognosis', 'عدم تطابق غير كروي: رأس مفطح مع حق وعنق طبيعيين غير مطابقين؛ وهو الأسوأ إنذارًا']
+      ],
+      verify: V(2, 'The five classes and their congruence logic agree between StatPearls (Legg-Calve-Perthes Disease, NBK513230, which also gives the arthritis risk figures quoted in the note) and Orthopaedic Principles (Stulberg classification in Perthes disease, including the 2 mm Mose circle threshold and the good, moderate and poor prognosis grouping).', 'الفئات الخمس ومنطق التطابق متفقان بين StatPearls (التي تذكر أيضًا أرقام خطر الخشونة المقتبسة في الملاحظة) وOrthopaedic Principles (بما في ذلك عتبة دائرة Mose 2 ملم وتجميع الإنذار الجيد والمتوسط والسيئ).'),
+      sources: [
+        { t: 'StatPearls: Legg-Calve-Perthes Disease', u: 'https://www.ncbi.nlm.nih.gov/books/NBK513230/' },
+        { t: 'Orthopaedic Principles: Stulberg classification in Perthes disease', u: 'https://orthopaedicprinciples.com/stulberg-classification-in-perthes-disease/' }
+      ]
+    },
+    {
+      id: 'salterthompson', region: 'paeds',
+      name: { en: 'Salter-Thompson classification (Perthes disease)', ar: 'تصنيف سالتر-طومسون (داء بيرثيس)' },
+      note: { en: 'Two-group prognostic classification based on the extent of the subchondral fracture (crescent sign), visible in the late initial or early fragmentation stage, so it can be applied months before Catterall or Herring become reliable. It does not grade the whole course: group A roughly matches Catterall I and II, group B matches Catterall III and IV.',
+              ar: 'تصنيف إنذاري بفئتين يعتمد على امتداد الكسر تحت الغضروف (علامة الهلال) الظاهر في أواخر مرحلة البداية أو بداية التفتت، فيمكن تطبيقه قبل أن يصبح Catterall أو Herring موثوقين بأشهر. لا يدرج المسار كله: الفئة A تطابق تقريبًا Catterall I وII، والفئة B تطابق Catterall III وIV.' },
+      grades: [
+        ['A', 'Subchondral fracture involves less than half of the femoral head; better prognosis', 'الكسر تحت الغضروف يشمل أقل من نصف رأس الفخذ؛ إنذار أفضل'],
+        ['B', 'Subchondral fracture involves more than half of the femoral head; worse prognosis', 'الكسر تحت الغضروف يشمل أكثر من نصف رأس الفخذ؛ إنذار أسوأ']
+      ],
+      verify: V(2, 'The two groups, the 50 percent threshold and the subchondral-fracture basis agree between Radiopaedia (Salter-Thompson classification of Perthes disease, including the Catterall group mapping) and StatPearls (Legg-Calve-Perthes Disease, NBK513230).', 'الفئتان وعتبة ٥٠٪ وأساس الكسر تحت الغضروف متفقة بين Radiopaedia (بما في ذلك مطابقة فئات Catterall) وStatPearls.'),
+      sources: [
+        { t: 'Radiopaedia: Salter-Thompson classification of Perthes disease', u: 'https://radiopaedia.org/articles/salter-thompson-classification-of-perthes-disease' },
+        { t: 'StatPearls: Legg-Calve-Perthes Disease', u: 'https://www.ncbi.nlm.nih.gov/books/NBK513230/' }
+      ]
+    },
+    {
+      id: 'song', region: 'paeds',
+      name: { en: 'Song classification (lateral humeral condyle fracture, children)', ar: 'تصنيف سونغ (كسر اللقمة الوحشية للعضد عند الأطفال)' },
+      note: { en: 'Five stages based on fracture extension into the joint surface and displacement, judged on the internal oblique view. Stages 1 and 2 keep an intact cartilage hinge and can be tried nonoperatively with weekly out-of-cast radiographs; stages 3 to 5 are intra-articular and unstable and generally need arthrogram and fixation. Validated by Ramo et al.',
+              ar: 'خمس مراحل تعتمد على امتداد الكسر إلى سطح المفصل والإزاحة، وتُقيَّم في الصورة المائلة الإنسية. المرحلتان 1 و2 تحتفظان بمفصلة غضروفية سليمة ويمكن تدبيرهما غير جراحي مع أشعة أسبوعية خارج الجبيرة؛ والمراحل 3 إلى 5 داخل مفصلية غير مستقرة وتحتاج عادة تصويرًا مفصليًا وتثبيتًا. صادق عليها Ramo وآخرون.' },
+      grades: [
+        ['1', 'Stable: fracture confined to the metaphysis on all views, displacement under 2 mm', 'مستقر: الكسر محصور في المشاش في كل الصور، إزاحة أقل من 2 ملم'],
+        ['2', 'Potentially unstable: displacement under 2 mm, fracture reaches but does not cross the cartilage (no intra-articular breach)', 'يحتمل عدم الاستقرار: إزاحة أقل من 2 ملم، الكسر يبلغ الغضروف دون اختراقه (لا خرق داخل المفصل)'],
+        ['3', 'Unstable: intra-articular fracture with displacement under 2 mm', 'غير مستقر: كسر داخل المفصل بإزاحة أقل من 2 ملم'],
+        ['4', 'Unstable: intra-articular fracture with lateral displacement over 2 mm', 'غير مستقر: كسر داخل المفصل بإزاحة وحشية أكثر من 2 ملم'],
+        ['5', 'Unstable: intra-articular fracture with rotational displacement over 2 mm', 'غير مستقر: كسر داخل المفصل بإزاحة دورانية أكثر من 2 ملم']
+      ],
+      verify: V(2, 'The five stages, the 2 mm thresholds and the stable versus unstable grouping agree between the JPOSNA review of pediatric lateral condyle fractures (PMC10296871) and the Alder Hey Orthopaedics lateral condyle fracture guide, which also confirms the cartilage-hinge logic and the treatment implications in the note.', 'المراحل الخمس وعتبتا 2 ملم وتجميع مستقر مقابل غير مستقر متفقة بين مراجعة JPOSNA لكسور اللقمة الوحشية عند الأطفال (PMC10296871) ودليل Alder Hey Orthopaedics، الذي يؤكد أيضًا منطق المفصلة الغضروفية ودلالات العلاج.'),
+      sources: [
+        { t: 'Pediatric Lateral Humeral Condyle Fractures (JPOSNA 2020 review)', u: PMC('PMC10296871') },
+        { t: 'Alder Hey Orthopaedics: Lateral condyle fracture', u: 'https://www.alderheyorthopaedics.com/lat-cond-frac' }
+      ]
+    },
+    {
+      id: 'langenskiold', region: 'paeds',
+      name: { en: 'Langenskiöld classification (Blount disease)', ar: 'تصنيف لانغنسكيولد (داء بلونت)' },
+      note: { en: 'Six radiographic stages of infantile tibia vara, following the medial proximal tibial physis from irregular ossification to medial growth arrest. Staging guides timing: surgery is generally recommended by age 4 and stage IV at the latest to reduce recurrence. Reliability is good in published studies, but recurrence risk also depends on age and BMI.',
+              ar: 'ست مراحل شعاعية لتقوس الظنبوب الوردي الرضعي، تتبع مشاش الظنبوب الداني الإنسي من التعظم غير المنتظم إلى توقف النمو الإنسي. يوجه التدريج التوقيت: يُنصح بالجراحة عادة بحلول عمر 4 سنوات والمرحلة IV كحد أقصى لتقليل النكس. الموثوقية جيدة في الدراسات المنشورة، لكن خطر النكس يعتمد أيضًا على العمر ومؤشر كتلة الجسم.' },
+      grades: [
+        ['I', 'Age 2 to 3: irregular metaphyseal ossification, medial beaking of the metaphysis, delayed medial epiphyseal development', 'عمر 2 إلى 3: تعظم مشاشي غير منتظم، ومنقار إنسي في المشاش، وتأخر نمو المشاشة الإنسية'],
+        ['II', 'Age 2.5 to 4: sharp medial depression of the physeal line (saucer-shaped defect), more wedge-shaped underdeveloped medial epiphysis', 'عمر 2.5 إلى 4: انخساف حاد إنسي في خط المشاش (عيب صحني الشكل)، ومشاشة إنسية إسفينية ناقصة النمو أكثر'],
+        ['III', 'Age 4 to 6: the saucer deepens into a step in the metaphysis, increasing epiphyseal wedging', 'عمر 4 إلى 6: يتعمق الصحن إلى درجة في المشاش، مع ازدياد تإسفين المشاشة'],
+        ['IV', 'Age 5 to 10: physis narrows, epiphysis enlarges and bends down into the metaphyseal depression', 'عمر 5 إلى 10: تضيق المشاشة النامية، وتكبر المشاشة وتنحني نازلة في انخساف المشاش'],
+        ['V', 'Age 9 to 11: epiphysis split into two portions by a clear band (double epiphyseal plate), sloping medial articular surface', 'عمر 9 إلى 11: انقسام المشاشة إلى جزأين بشريط واضح (صفيحة مشاشية مزدوجة)، وميلان السطح المفصلي الإنسي'],
+        ['VI', 'Age 10 to 13: medial physeal bar forms; medial growth arrest with continued lateral growth', 'عمر 10 إلى 13: تتكون قضيبة عظمية إنسية في المشاشة؛ توقف النمو الإنسي مع استمرار النمو الوحشي']
+      ],
+      verify: V(2, 'The six stages and their progression from medial beaking to a medial physeal bar agree between Radiopaedia (Langenskiöld classification of Blount disease, including the age bands) and the BMJ Case Reports review (PMC4885452: beaking, saucer defect, step, epiphysis bent over the beak, double epiphysis, medial bar). The reliability study (PMC6699207) confirms the six-stage structure with excellent observer agreement.', 'المراحل الست وتدرجها من المنقار الإنسي إلى القضيبة المشاشية الإنسية متفقة بين Radiopaedia (بما في ذلك شرائح العمر) ومراجعة BMJ Case Reports (PMC4885452). وتؤكد دراسة الموثوقية (PMC6699207) البنية السداسية باتفاق ممتاز بين الفاحصين.'),
+      sources: [
+        { t: 'Radiopaedia: Langenskiöld classification of Blount disease', u: 'https://radiopaedia.org/articles/langenskiold-classification-of-blount-disease' },
+        { t: 'Blount disease: a rickets mimicker (BMJ Case Rep 2016)', u: PMC('PMC4885452') }
+      ]
+    },
+    {
+      id: 'mcpherson', region: 'general',
+      name: { en: 'McPherson staging (periprosthetic joint infection)', ar: 'تدريج ماكفرسون (العدوى المحيطة بالمفصل الاصطناعي)' },
+      note: { en: 'Stages PJI on three axes: infection type, systemic host grade and local extremity grade. Healthier hosts with uncompromised local tissues have better reimplantation success after staged exchange. It complements rather than replaces the Tsukayama timing categories and the ICM diagnostic criteria.',
+              ar: 'يدرج العدوى حول المفصل الاصطناعي على ثلاثة محاور: نوع العدوى، ودرجة المضيف الجهازية، ودرجة الطرف الموضعية. المضيفون الأصحاء مع أنسجة موضعية سليمة ينجح إعادة الزرع لديهم أكثر بعد الاستبدال المدرج. يكمل فئات توقيت تسوكاياما ومعايير ICM التشخيصية ولا يحل محلها.' },
+      grades: [
+        ['Infection type I', 'Early postoperative infection (within about 4 weeks of the index operation)', 'نوع العدوى I: عدوى مبكرة بعد الجراحة (خلال نحو 4 أسابيع من العملية الأصلية)'],
+        ['Infection type II', 'Acute hematogenous infection in a previously well-functioning joint', 'نوع العدوى II: عدوى دموية حادة في مفصل كان يعمل جيدًا'],
+        ['Infection type III', 'Late chronic infection (more than 4 weeks, indolent course)', 'نوع العدوى III: عدوى متأخرة مزمنة (أكثر من 4 أسابيع، مسار خامل)'],
+        ['Host grade A', 'Systemically uncompromised', 'درجة المضيف A: سليم جهازيًا'],
+        ['Host grade B', 'Systemically compromised (for example neutropenia, low CD4 count, age over 80)', 'درجة المضيف B: منقوص جهازيًا (مثل قلة العدلات أو انخفاض CD4 أو عمر فوق 80)'],
+        ['Host grade C', 'Significant systemic compromise; treatment morbidity may outweigh benefit', 'درجة المضيف C: نقص جهازي كبير؛ قد يفوق عبء العلاج فائدته'],
+        ['Local grade 1', 'Local extremity uncompromised', 'الدرجة الموضعية 1: طرف سليم موضعيًا'],
+        ['Local grade 2', 'Local compromise (soft tissue loss, chronic active infection)', 'الدرجة الموضعية 2: نقص موضعي (فقد نسيج رخو، عدوى نشطة مزمنة)'],
+        ['Local grade 3', 'Significant local compromise (fistula, subcutaneous abscess)', 'الدرجة الموضعية 3: نقص موضعي كبير (ناسور، خراج تحت الجلد)']
+      ],
+      verify: V(2, 'The three-axis structure (infection type I to III, host grade A to C, local grade 1 to 3) agrees between Classifications in Brief (The McPherson Classification of Periprosthetic Infection, PMC7282566) and the Clinical Microbiology Reviews PJI review (PMC3993098), including the comorbidity examples and the reimplantation correlation.', 'البنية الثلاثية المحاور (نوع العدوى I إلى III، ودرجة المضيف A إلى C، والدرجة الموضعية 1 إلى 3) متفقة بين Classifications in Brief (PMC7282566) ومراجعة Clinical Microbiology Reviews (PMC3993098)، بما في ذلك أمثلة الأمراض المرافقة والارتباط بنجاح إعادة الزرع.'),
+      sources: [
+        { t: 'The McPherson Classification of Periprosthetic Infection. ' + CIB + ' 2020', u: PMC('PMC7282566') },
+        { t: 'Tande AJ, Patel R. Prosthetic Joint Infection. Clin Microbiol Rev 2014', u: PMC('PMC3993098') }
+      ]
+    },
+    {
+      id: 'bilsky', region: 'spine',
+      name: { en: 'Bilsky ESCC scale (epidural spinal cord compression)', ar: 'مقياس بيلسكي ESCC (ضغط النخاع الشوكي فوق الجافية الورمي)' },
+      note: { en: 'Six-point MRI scale (axial T2 at the worst level) for metastatic epidural spinal cord compression; grade 1 is subdivided 1a to 1c. Low grades (0, 1a, 1b) usually suit radiotherapy first when the spine is stable; high grades (2, 3) generally need surgical decompression before radiation unless the tumour is highly radiosensitive; 1c is contested. Complements the CT-based SINS instability score.',
+              ar: 'مقياس رنيني سداسي (مقطع T2 محوري عند أسوأ مستوى) لضغط النخاع فوق الجافية بالنقائل؛ وتقسم الدرجة 1 إلى 1a-1c. الدرجات المنخفضة (0، 1a، 1b) تناسب العلاج الشعاعي أولًا عند ثبات العمود؛ والعالية (2، 3) تحتاج عادة تخفيف ضغط جراحي قبل الشعاع ما لم يكن الورم شديد الحساسية الشعاعية؛ و1c محل خلاف. يكمل مقياس SINS المقطعي لعدم الثبات.' },
+      grades: [
+        ['0', 'Bone-only disease, no epidural extension', 'مرض عظمي فقط دون امتداد فوق الجافية'],
+        ['1a', 'Epidural extension without deformation of the thecal sac', 'امتداد فوق الجافية دون تشوه الكيس الثيكالي'],
+        ['1b', 'Deformation of the thecal sac without cord contact', 'تشوه الكيس الثيكالي دون ملامسة النخاع'],
+        ['1c', 'Deformation of the thecal sac with cord contact (abutment) but no compression', 'تشوه الكيس الثيكالي مع ملامسة النخاع دون ضغطه'],
+        ['2', 'Cord compression with cerebrospinal fluid still visible around the cord', 'ضغط النخاع مع بقاء السائل الدماغي الشوكي ظاهرًا حوله'],
+        ['3', 'Cord compression with complete effacement of cerebrospinal fluid', 'ضغط النخاع مع محو كامل للسائل الدماغي الشوكي']
+      ],
+      verify: V(2, 'All six grades and their definitions agree between Radiopaedia (epidural spinal cord compression scale) and the imaging review of metastatic epidural spinal cord compression (PMC10365281, Table 1), including the axial T2 basis and the low versus high grade treatment split.', 'الدرجات الست وتعريفاتها كلها متفقة بين Radiopaedia ومراجعة تصوير ضغط النخاع فوق الجافية الورمي (PMC10365281، جدول 1)، بما في ذلك أساس المقطع T2 المحوري وفصل العلاج بين الدرجات المنخفضة والعالية.'),
+      sources: [
+        { t: 'Radiopaedia: Epidural spinal cord compression scale', u: 'https://radiopaedia.org/articles/epidural-spinal-cord-compression-scale' },
+        { t: 'Imaging of metastatic epidural spinal cord compression (Front Oncol 2022)', u: PMC('PMC10365281') }
+      ]
+    },
+    {
+      id: 'frankel', region: 'spine',
+      name: { en: 'Frankel grade (spinal cord injury)', ar: 'درجة فرانكل (إصابة النخاع الشوكي)' },
+      note: { en: 'Five-grade severity scale from 1969, now largely replaced by the more precise ASIA Impairment Scale but still quoted in the literature and in trauma series. It does not record the injury level, and the boundary between motor useless (C) and motor useful (D) is subjective.',
+              ar: 'مقياس شدة خماسي من عام 1969، حلّ محله إلى حد كبير مقياس ASIA الأدق لكنه لا يزال مذكورًا في الأدبيات وسلاسل الرضوض. لا يسجل مستوى الإصابة، والحد بين الحركة غير النافعة (C) والنافعة (D) ذاتي.' },
+      grades: [
+        ['A', 'Complete: no motor or sensory function below the level of the lesion', 'كاملة: لا وظيفة حركية أو حسية تحت مستوى الآفة'],
+        ['B', 'Sensory only: sensation preserved below the lesion, no motor function', 'حسية فقط: حاسة محفوظة تحت الآفة دون وظيفة حركية'],
+        ['C', 'Motor useless: some motor function below the lesion, not of practical use', 'حركية غير نافعة: بعض الوظيفة الحركية تحت الآفة دون نفع عملي'],
+        ['D', 'Motor useful: useful motor function below the lesion; many can walk with or without aids', 'حركية نافعة: وظيفة حركية نافعة تحت الآفة؛ وكثيرون يمشون بمساعدة أو بدونها'],
+        ['E', 'Neurologically intact: no deficit, though reflexes may be abnormal', 'سليمة عصبيًا: لا عجز، وقد تكون المنعكسات شاذة']
+      ],
+      verify: V(2, 'The five grades agree between the spinal cord injury diagnosis and prognosis review (PMC3864437, Table 1: complete, sensory only, motor useless, motor useful, no deficit) and the Ars Neurochirurgica Frankel classification article, including the 1969 origin and the limitations noted.', 'الدرجات الخمس متفقة بين مراجعة تشخيص وإنذار إصابة النخاع الشوكي (PMC3864437، جدول 1) ومقال Frankel في Ars Neurochirurgica، بما في ذلك أصل 1969 والمحدوديات المذكورة.'),
+      sources: [
+        { t: 'Diagnosis and Prognosis of Traumatic Spinal Cord Injury (Global Spine J 2016)', u: PMC('PMC3864437') },
+        { t: 'Ars Neurochirurgica: Frankel classification', u: 'https://www.ars-neurochirurgica.com/en/scores-and-classifications/frankel-classification' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
