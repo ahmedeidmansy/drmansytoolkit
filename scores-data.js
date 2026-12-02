@@ -458,7 +458,88 @@
     ]
   });
 
+  defs.push({
+    id: 'caprini', area: 'vte',
+    name: { en: 'Caprini score (VTE risk, 2013 version)', ar: 'مقياس Caprini (خطر الخثار الوريدي، نسخة 2013)' },
+    intro: { en: 'Surgical VTE risk assessment. Choose age, surgery and bed rest, then tick every risk factor that applies (now or within the past month unless stated). Add the 5-point items as they apply.', ar: 'تقييم خطر الخثار الوريدي الجراحي. اختر العمر والجراحة والراحة في الفراش ثم علّم كل عامل خطر ينطبق (الآن أو خلال الشهر الماضي ما لم يُذكر غير ذلك). أضف بنود الخمس نقاط حسب الانطباق.' },
+    fields: [
+      { id: 'age', label: { en: 'Age', ar: 'العمر' }, opts: [opt(0, '40 years or under', '٤٠ سنة أو أقل'), opt(1, '41 to 60 years', '٤١ إلى ٦٠'), opt(2, '61 to 74 years', '٦١ إلى ٧٤'), opt(3, '75 years or over', '٧٥ فأكثر')] },
+      { id: 'surg', optional: true, label: { en: 'Planned surgery (do not score total joint replacement here, it is a 5-point item below)', ar: 'الجراحة المخططة (لا تحسب استبدال المفصل هنا فهو بند الخمس نقاط أدناه)' }, opts: [opt(0, 'None', 'لا يوجد'), opt(1, 'Minor surgery, under 45 minutes', 'جراحة صغرى أقل من ٤٥ دقيقة'), opt(2, 'Major surgery, over 45 minutes (including laparoscopic and arthroscopic)', 'جراحة كبرى أكثر من ٤٥ دقيقة (تشمل بالمنظار)')] },
+      { id: 'bed', optional: true, label: { en: 'Bed rest or reduced mobility', ar: 'الراحة في الفراش أو قلة الحركة' }, opts: [opt(0, 'None', 'لا يوجد'), opt(1, 'Under 72 hours', 'أقل من ٧٢ ساعة'), opt(2, '72 hours or more', '٧٢ ساعة أو أكثر')] },
+      chk('maj1', 1, '1 point: major surgery over 45 minutes within the past month', 'نقطة: جراحة كبرى أكثر من ٤٥ دقيقة خلال الشهر الماضي'),
+      chk('varic', 1, '1 point: visible varicose veins (not spider veins)', 'نقطة: دوالي مرئية (ليست الشعيرات)'),
+      chk('ibd', 1, '1 point: history of inflammatory bowel disease', 'نقطة: تاريخ مرض التهاب الأمعاء'),
+      chk('swell', 1, '1 point: swollen legs (current)', 'نقطة: تورم الساقين (حالي)'),
+      chk('bmi25', 1, '1 point: BMI over 25', 'نقطة: مؤشر كتلة الجسم أكثر من ٢٥'),
+      chk('mi', 1, '1 point: heart attack', 'نقطة: احتشاء القلب'),
+      chk('chf', 1, '1 point: congestive heart failure', 'نقطة: فشل القلب الاحتقاني'),
+      chk('inf', 1, '1 point: serious infection (for example pneumonia)', 'نقطة: عدوى خطيرة (مثل الالتهاب الرئوي)'),
+      chk('lung', 1, '1 point: chronic lung disease (for example COPD)', 'نقطة: مرض رئوي مزمن (مثل COPD)'),
+      chk('hrt', 1, '1 point (women): oral contraceptive or hormone replacement therapy', 'نقطة (للنساء): حبوب منع الحمل أو العلاج الهرموني البديل'),
+      chk('preg', 1, '1 point (women): pregnant or postpartum within 1 month', 'نقطة (للنساء): حمل أو نفاس خلال شهر'),
+      chk('obst', 1, '1 point (women): unexplained stillbirth, recurrent miscarriage (3 or more), premature birth with pre-eclampsia or growth restriction', 'نقطة (للنساء): ولادة ميتة غير مفسرة أو إجهاض متكرر (٣ أو أكثر) أو ولادة مبكرة مع تسمم الحمل أو تأخر نمو'),
+      chk('bmi40', 1, '1 point: BMI over 40', 'نقطة: مؤشر كتلة الجسم أكثر من ٤٠'),
+      chk('smoke', 1, '1 point: smoking', 'نقطة: التدخين'),
+      chk('dm', 1, '1 point: diabetes requiring insulin', 'نقطة: سكري يحتاج الأنسولين'),
+      chk('chemo', 1, '1 point: chemotherapy', 'نقطة: علاج كيميائي'),
+      chk('trans', 1, '1 point: blood transfusion', 'نقطة: نقل دم'),
+      chk('hiv', 1, '1 point: HIV (listed in one of the two sources only)', 'نقطة: فيروس HIV (مذكور في أحد المصدرين فقط)'),
+      chk('long2h', 1, '1 point: surgery longer than 2 hours (not for total joint replacement)', 'نقطة: جراحة أطول من ساعتين (ليس لاستبدال المفصل)'),
+      chk('malig', 2, '2 points: malignancy, present or past (excluding non-melanoma skin cancer)', 'نقطتان: ورم خبيث حالي أو سابق (عدا سرطان الجلد غير الميلانيني)'),
+      chk('cast', 2, '2 points: immobilising plaster cast within the past month', 'نقطتان: جبس مثبّت خلال الشهر الماضي'),
+      chk('cvc', 2, '2 points: central venous access within the past month', 'نقطتان: قسطرة وريدية مركزية خلال الشهر الماضي'),
+      chk('vte', 3, '3 points: history of VTE (DVT or pulmonary embolism)', 'ثلاث نقاط: تاريخ خثار وريدي (خثار عميق أو انصمام رئوي)'),
+      chk('fam', 3, '3 points: family history of VTE', 'ثلاث نقاط: تاريخ عائلي للخثار الوريدي'),
+      chk('thr', 3, '3 points: known thrombophilia, personal or family (for example factor V Leiden)', 'ثلاث نقاط: ميل للتخثر معروف شخصي أو عائلي (مثل العامل V لايدن)'),
+      chk('tja', 5, '5 points: elective hip or knee replacement', 'خمس نقاط: استبدال مفصل ورك أو ركبة اختياري'),
+      chk('fx', 5, '5 points: hip, pelvis or leg fracture', 'خمس نقاط: كسر في الورك أو الحوض أو الساق'),
+      chk('trauma', 5, '5 points: serious trauma (for example multiple fractures)', 'خمس نقاط: رضح خطير (مثل كسور متعددة)'),
+      chk('sci', 5, '5 points: spinal cord injury with paralysis', 'خمس نقاط: إصابة نخاع شوكي مع شلل'),
+      chk('stroke', 5, '5 points: stroke', 'خمس نقاط: سكتة دماغية')
+    ],
+    note: { en: 'Risk cut-offs differ by population, so no single band is shown. From the Cronin 2019 paper: 5 or more is high risk for general surgery; in total joint replacement 10 or more was high risk (Krauss, 1078 patients); 12 or more was very high risk in hip fracture. This score estimates risk. It does not choose prophylaxis: follow your local VTE policy and NICE.', ar: 'تختلف حدود الخطر حسب الفئة فلا يُعرض نطاق واحد. من ورقة Cronin 2019: ٥ أو أكثر خطر مرتفع في الجراحة العامة؛ وفي استبدال المفاصل ١٠ أو أكثر خطر مرتفع (Krauss، ١٠٧٨ مريضًا)؛ و١٢ أو أكثر خطر مرتفع جدًا في كسر الورك. هذا المقياس يقدّر الخطر ولا يختار الوقاية: اتبع سياسة الخثار المحلية وإرشادات NICE.' },
+    examples: [
+      { vals: { age: 2, tja: true, bmi25: true }, total: 8 },
+      { vals: { age: 3, fx: true }, total: 8 },
+      { vals: { age: 0, surg: 1 }, total: 1 },
+      { vals: { age: 1, surg: 2, bed: 2, malig: true, vte: true }, total: 10 }
+    ],
+    verify: { level: 2, en: 'Items and point values agree between the StatPearls table of the 2013 model and the Cronin et al 2019 completion guide (Clin Appl Thromb Hemost, with the Caprini group). Differences noted: BMI over 25 (Cronin) vs 25 or more (StatPearls); HIV appears only in Cronin. Cut-offs are population-specific and come from the Cronin paper only. Not in the sources: any recommendation to give or withhold a drug.', ar: 'البنود والنقاط متفقة بين جدول StatPearls للنسخة 2013 ودليل Cronin وزملائه 2019 (مع مجموعة Caprini). الفروق: مؤشر الكتلة أكثر من ٢٥ (Cronin) مقابل ٢٥ أو أكثر (StatPearls)؛ وHIV في Cronin فقط. حدود الخطر خاصة بكل فئة ومن ورقة Cronin وحدها. لا توجد في المصادر توصية بإعطاء دواء أو منعه.' },
+    sources: [
+      { t: 'Cronin M et al. Completion of the Updated Caprini Risk Assessment Model (2013 Version). Clin Appl Thromb Hemost 2019', u: 'https://capriniriskscore.org/wp-content/uploads/2025/02/Completion-of-the-Updated-Caprini-Risk-Assessment-Model-2013-Version.pdf' },
+      { t: 'StatPearls: Caprini Risk Assessment Model 2013 (table)', u: 'https://www.ncbi.nlm.nih.gov/sites/books/NBK616080/table/article-145196.table0/' }
+    ]
+  });
+
+  var dif = function (id, en, ar, top) { return { id: id, label: { en: en, ar: ar }, opts: [opt(0, 'None', 'لا صعوبة'), opt(1, 'Some', 'بعض الصعوبة'), opt(2, top[0], top[1])] }; };
+  defs.push({
+    id: 'sarcf', area: 'frailty',
+    name: { en: 'SARC-F (sarcopenia screen)', ar: 'مقياس SARC-F (فحص قلة العضل)' },
+    intro: { en: 'Five self-reported items, total 0 to 10. A screen for people at risk of sarcopenia, not a diagnosis.', ar: 'خمسة بنود يبلّغ عنها المريض، المجموع ٠ إلى ١٠. فحص لمن هم معرضون لقلة العضل وليس تشخيصًا.' },
+    fields: [
+      dif('str', 'Strength: difficulty lifting and carrying about 4.5 kg (10 lb)', 'القوة: صعوبة رفع وحمل نحو ٤٫٥ كغ (١٠ باوند)', ['A lot or unable', 'صعوبة كبيرة أو عدم القدرة']),
+      dif('walk', 'Assistance walking: difficulty walking across a room', 'المساعدة في المشي: صعوبة المشي عبر غرفة', ['A lot, uses aids, or unable', 'صعوبة كبيرة أو يستخدم وسائل مساعدة أو لا يستطيع']),
+      dif('chair', 'Rise from a chair: difficulty transferring from a chair or bed', 'النهوض من الكرسي: صعوبة الانتقال من كرسي أو سرير', ['A lot or unable without help', 'صعوبة كبيرة أو لا يستطيع دون مساعدة']),
+      dif('stairs', 'Climb stairs: difficulty climbing a flight of 10 stairs', 'صعود الدرج: صعوبة صعود ١٠ درجات', ['A lot or unable', 'صعوبة كبيرة أو عدم القدرة']),
+      { id: 'falls', label: { en: 'Falls: number of falls in the past year', ar: 'السقوط: عدد مرات السقوط في السنة الماضية' }, opts: [opt(0, 'None', 'لا يوجد'), opt(1, '1 to 3 falls', '١ إلى ٣ مرات'), opt(2, '4 or more falls', '٤ مرات أو أكثر')] }
+    ],
+    bands: [
+      { min: 0, max: 3, en: '0 to 3: low risk of sarcopenia.', ar: '٠ إلى ٣: خطر منخفض لقلة العضل.' },
+      { min: 4, max: 10, en: '4 or more: at risk of sarcopenia.', ar: '٤ أو أكثر: معرّض لقلة العضل.' }
+    ],
+    examples: [ { vals: { str: 1, walk: 0, chair: 1, stairs: 2, falls: 0 }, total: 4 }, { vals: { str: 0, walk: 0, chair: 0, stairs: 0, falls: 0 }, total: 0 }, { vals: { str: 2, walk: 2, chair: 2, stairs: 2, falls: 2 }, total: 10 } ],
+    verify: { level: 3, en: 'Items, 0 to 2 scoring and the cut-off of 4 agree in four sources: a PMC validation paper (PMC4799853, range 0 to 10 and score of 4 or more), Physiopedia, a cancer malnutrition and sarcopenia programme PDF, and a US Office on Women\'s Health sheet. The item wording here is a short paraphrase, not the licensed form wording. No worked example was found.', ar: 'البنود وتسجيل ٠ إلى ٢ وحد القطع ٤ متفقة في أربعة مصادر: ورقة تحقق في PMC (PMC4799853، المدى ٠ إلى ١٠ والدرجة ٤ فأكثر) وPhysiopedia وملف برنامج سوء التغذية وقلة العضل في السرطان ونشرة Office on Women\'s Health الأمريكية. صياغة البنود هنا مختصرة وليست نص الاستمارة. لم يُوجد مثال محلول.' },
+    sources: [
+      { t: 'Woo J et al. SARC-F: a symptom score to predict persons with sarcopenia at risk for poor functional outcomes (PMC4799853)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4799853/' },
+      { t: 'Physiopedia, SARC-F', u: 'https://www.physio-pedia.com/SARC-F:_A_Simple_Questionnaire_to_Rapidly_Diagnose_Sarcopenia' },
+      { t: 'Cancer Malnutrition and Sarcopenia programme, SARC-F (Apr 2026)', u: 'https://cancermalnutritionandsarcopenia.org.au/wp-content/uploads/2026/05/SARC-F-Apr26.pdf' },
+      { t: 'US Office on Women\'s Health, Screening for sarcopenia', u: 'https://womenshealth.gov/sites/default/files/_documents/2025/sarcopenia/SarcopeniaScreening.pdf' }
+    ]
+  });
+
   S.pending = [
+    { name: { en: 'Caird modified Kocher criteria (five predictors, with CRP)', ar: 'معايير Kocher المعدّلة من Caird (خمسة عوامل مع CRP)' },
+      note: { en: 'Published probabilities disagree: a children\'s hospital pathway table lists 93.1% for the top row and a review and a PMC update list 98% when all five are present. The original paper (JBJS 2006) was not opened. Kocher with four predictors is live.', ar: 'الاحتمالات المنشورة متضاربة: جدول مسار مستشفى أطفال يذكر ٩٣٫١٪ لأعلى صف، ومراجعة وتحديث في PMC يذكران ٩٨٪ عند وجود العوامل الخمسة. لم تُفتح الورقة الأصلية (JBJS 2006). معايير Kocher بأربعة عوامل معروضة.' } },
     { name: { en: 'Local anaesthetic maximum dose: prilocaine, ropivacaine, levobupivacaine, bupivacaine with adrenaline', ar: 'الجرعة القصوى للمخدر الموضعي: بريلوكايين، روبيفاكايين، ليفوبيوبيفاكايين، بوبيفاكايين مع أدرينالين' },
       note: { en: 'Sources disagree (prilocaine with adrenaline 9 vs 8 mg/kg; bupivacaine with adrenaline 2.5 vs 2 mg/kg) or only one source gives a figure (ropivacaine, levobupivacaine).', ar: 'المصادر تختلف (بريلوكايين مع أدرينالين ٩ مقابل ٨ ملغ/كغ؛ بوبيفاكايين مع أدرينالين ٢٫٥ مقابل ٢) أو يوجد مصدر واحد فقط (روبيفاكايين، ليفوبيوبيفاكايين).' } }
   ];
