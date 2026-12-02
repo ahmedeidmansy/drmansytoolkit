@@ -1166,6 +1166,21 @@
         { t: 'Classifications in Brief: The Snyder classification of SLAP lesions. Clin Orthop Relat Res 2016', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4965366/' },
         { t: 'PMC review of SLAP lesions (PMC6110059)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6110059/' }
       ]
+    },
+    {
+      id: 'rorabeck', region: 'knee',
+      name: { en: 'Lewis and Rorabeck classification (periprosthetic distal femur fracture after total knee replacement)', ar: 'تصنيف لويس ورورابيك (كسر الفخذ البعيد حول مفصل الركبة الاصطناعي)' },
+      note: { en: 'Based on displacement and whether the femoral component is stable. Alternative: Kim et al. (distal bone stock, component position and fixation, reducibility), not listed.', ar: 'يعتمد على الإزاحة وثبات المكوّن الفخذي. بديل: Kim وآخرون (غير مدرج).' },
+      grades: [
+        ['I', 'Undisplaced fracture; prosthesis well fixed', 'كسر غير منزاح؛ المفصل الاصطناعي ثابت'],
+        ['II', 'Displaced fracture (more than 5 mm displacement or more than 5 degrees angulation); prosthesis well fixed', 'كسر منزاح (أكثر من ٥ مم أو زاوية أكثر من ٥ درجات)؛ المفصل ثابت'],
+        ['III', 'Loose prosthesis, whether the fracture is displaced or not', 'مكوّن مرتخٍ سواء كان الكسر منزاحًا أم لا']
+      ],
+      verify: V(2, 'Two sources agree on types I to III: PMC2948125 (supracondylar femoral fractures after TKA) and PMC4092206 (which also gives the 5 mm / 5 degree cut-off for type II). Original: Rorabeck and Taylor, Orthop Clin North Am 1999;30:209.', 'مصدران متفقان على الأنواع I إلى III: PMC2948125 وPMC4092206 (الذي يعطي حد ٥ مم/٥ درجات للنوع II). الأصل: Rorabeck وTaylor 1999.'),
+      sources: [
+        { t: 'PMC2948125: Supracondylar femoral fractures after total knee arthroplasty', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2948125/' },
+        { t: 'PMC4092206: Periprosthetic distal femur fractures, Lewis and Rorabeck', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4092206/' }
+      ]
     }
   ];
 
