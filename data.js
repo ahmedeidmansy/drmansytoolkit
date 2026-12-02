@@ -730,6 +730,57 @@
         { t: 'Classifications in Brief: The Paprosky classification of femoral bone loss. Clin Orthop Relat Res 2017', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5289194/' },
         { t: 'Management of bone loss of the proximal femur in revision hip arthroplasty (PMC4133469), not read for the type table', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4133469/' }
       ]
+    },
+    {
+      id: 'rockwood', region: 'upper',
+      name: { en: 'Rockwood classification (acromioclavicular joint injury)', ar: 'تصنيف روكوود (إصابة المفصل الأخرمي الترقوي)' },
+      note: { en: 'Types I to III are a sequence of increasing displacement and ligament injury; types IV to VI add the direction of clavicle displacement. Reliability between observers is moderate to poor, mostly for low grades.', ar: 'الأنواع I إلى III تسلسل متزايد للإزاحة وإصابة الأربطة؛ والأنواع IV إلى VI تضيف اتجاه إزاحة الترقوة. الاتفاق بين الأطباء متوسط إلى ضعيف، خصوصًا للدرجات المنخفضة.' },
+      grades: [
+        ['I', 'Mild sprain of the AC ligament; radiographs normal, clavicle not elevated', 'التواء خفيف في الرباط الأخرمي الترقوي؛ الأشعة طبيعية والترقوة غير مرتفعة'],
+        ['II', 'AC ligament and capsule torn, CC ligaments sprained; AC joint widened (over about 7 mm) with minimal clavicular elevation (under 25% of acromial height)', 'تمزق الرباط الأخرمي والمحفظة مع التواء الأربطة الغرابية الترقوية؛ المفصل متسع (أكثر من نحو ٧ مم) مع ارتفاع بسيط للترقوة (أقل من ٢٥٪ من ارتفاع الأخرم)'],
+        ['III', 'AC ligament, CC ligaments and capsule torn; clavicle elevated above the acromion, CC distance increased by about 25 to 100% compared with the other side', 'تمزق الأربطة والمحفظة؛ الترقوة مرتفعة فوق الأخرم، والمسافة الغرابية الترقوية متزايدة نحو ٢٥ إلى ١٠٠٪ مقارنة بالجانب الآخر'],
+        ['IV', 'Clavicle displaced posteriorly into the trapezius (best seen on the axillary view); rare', 'الترقوة مزاحة للخلف داخل العضلة شبه المنحرفة (تُرى أفضل على الصورة الإبطية)؛ نادر'],
+        ['V', 'Clavicle markedly elevated, CC distance more than double the other side', 'الترقوة مرتفعة بوضوح والمسافة الغرابية الترقوية أكثر من ضعف الجانب الآخر'],
+        ['VI', 'Clavicle displaced inferiorly, beneath the acromion (VIa) or the coracoid (VIb); rare', 'الترقوة مزاحة للأسفل تحت الأخرم (VIa) أو تحت الناتئ الغرابي (VIb)؛ نادر']
+      ],
+      verify: V(2, 'Two sources agree on all six types: Classifications in Brief (Clin Orthop Relat Res 2017, PMC5174051) and Radiopaedia. The millimetre and percentage cut-offs are from Radiopaedia only. The ISAKOS subdivision of type III (IIIA stable, IIIB unstable) is not shown. Original: Rockwood, 1984.', 'مصدران متفقان على الأنواع الستة: Classifications in Brief وRadiopaedia. حدود المليمترات والنسب من Radiopaedia فقط. تقسيم ISAKOS للنوع III غير معروض. الأصل: Rockwood 1984.'),
+      sources: [
+        { t: 'Classifications in Brief: Rockwood classification of acromioclavicular joint separations. Clin Orthop Relat Res 2017', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5174051/' },
+        { t: 'Radiopaedia: Rockwood classification of acromioclavicular joint injury', u: 'https://radiopaedia.org/articles/rockwood-classification-of-acromioclavicular-joint-injury' }
+      ]
+    },
+    {
+      id: 'herring', region: 'paeds',
+      name: { en: 'Herring lateral pillar classification (Perthes disease)', ar: 'تصنيف هيرينغ للعمود الوحشي (داء بيرثس)' },
+      note: { en: 'Assessed on the AP radiograph during the fragmentation stage. The lateral pillar is the lateral part of the femoral head epiphysis (about the lateral third on the AP view). Group B/C was added in 2004.', ar: 'يُقيَّم على الصورة الأمامية الخلفية في مرحلة التفتت. العمود الوحشي هو الجزء الوحشي من مشاش رأس الفخذ (نحو الثلث الوحشي). أُضيفت المجموعة B/C عام ٢٠٠٤.' },
+      grades: [
+        ['A', 'Lateral pillar not involved; full height kept', 'العمود الوحشي غير مصاب؛ الارتفاع كامل'],
+        ['B', 'Lucency in the lateral pillar with some height loss, more than 50% of original height kept', 'شفافية في العمود الوحشي مع فقد بسيط للارتفاع، مع بقاء أكثر من ٥٠٪ من الارتفاع الأصلي'],
+        ['B/C border', 'Thin or poorly ossified lateral pillar, or about 50% of height kept (or 50% kept but depressed relative to the central pillar)', 'عمود وحشي رقيق أو ضعيف التعظم، أو بقاء نحو ٥٠٪ من الارتفاع (أو ٥٠٪ مع هبوط نسبة للعمود المركزي)'],
+        ['C', 'Less than 50% of lateral pillar height kept', 'بقاء أقل من ٥٠٪ من ارتفاع العمود الوحشي']
+      ],
+      verify: V(2, 'Two sources agree: Classifications in Brief (Clin Orthop Relat Res 2013, PMC3676599) and Radiopaedia. Treatment advice and outcome percentages in the paper are not reproduced. Originals: Herring et al. J Pediatr Orthop 1992; J Bone Joint Surg Am 2004;86:2103 (not opened).', 'مصدران متفقان: Classifications in Brief وRadiopaedia. لم تُنقل توصيات العلاج ونسب النتائج. الأصل: Herring وآخرون 1992 و2004 (لم تُفتح).'),
+      sources: [
+        { t: 'Classifications in Brief: The Herring lateral pillar classification for Legg-Calve-Perthes disease. Clin Orthop Relat Res 2013', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3676599/' },
+        { t: 'Radiopaedia: Herring classification of Perthes disease', u: 'https://radiopaedia.org/articles/herring-classification-of-perthes-disease' }
+      ]
+    },
+    {
+      id: 'goutallier', region: 'upper',
+      name: { en: 'Goutallier classification (fatty infiltration of rotator cuff muscle)', ar: 'تصنيف غوتالييه (التسلل الدهني لعضلات الكفة المدورة)' },
+      note: { en: 'Graded on the oblique-sagittal CT or T1 MRI slice. Grades 3 and 4 are linked to poorer function after repair.', ar: 'يُقيَّم على شريحة سهمية مائلة بالأشعة المقطعية أو الرنين T1. الدرجتان 3 و4 ترتبطان بوظيفة أسوأ بعد الإصلاح.' },
+      grades: [
+        ['0', 'Normal muscle', 'عضلة طبيعية'],
+        ['1', 'Some fatty streaks', 'بعض الخطوط الدهنية'],
+        ['2', 'Less fat than muscle (fat under 50%)', 'الدهن أقل من العضل (أقل من ٥٠٪)'],
+        ['3', 'Fat equals muscle (about 50%)', 'الدهن يساوي العضل (نحو ٥٠٪)'],
+        ['4', 'More fat than muscle (over 50%)', 'الدهن أكثر من العضل (أكثر من ٥٠٪)']
+      ],
+      verify: V(1, 'Read from Radiopaedia. A Classifications in Brief paper (PMC4814439) exists but its text could not be extracted, so this is single source for now. Original: Goutallier et al., Clin Orthop 1994.', 'من Radiopaedia. توجد ورقة Classifications in Brief لكن تعذر استخراج نصها، فيبقى مصدرًا واحدًا حاليًا. الأصل: Goutallier وآخرون 1994.'),
+      sources: [
+        { t: 'Radiopaedia: Goutallier classification of rotator cuff muscle fatty degeneration', u: 'https://radiopaedia.org/articles/goutallier-classification-of-rotator-cuff-muscle-fatty-degeneration' },
+        { t: 'Classifications in Brief: Goutallier classification (text not retrieved)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4814439/' }
+      ]
     }
   ];
 
