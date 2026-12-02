@@ -133,7 +133,7 @@
               ar: 'الأنواع الأعلى ترتبط بزيادة معدل النخر العظمي. أضاف كانالي وكيلي النوع IV لاحقًا.' },
       grades: [
         ['I', 'Nondisplaced', 'غير مزاح'],
-        ['II', 'Subluxation or dislocation of the subtalar joint', 'تحت خلع أو خلع في المفصل تحت الكاحلي'],
+        ['II', 'Subluxation or dislocation of the subtalar joint', 'خلع جزئي أو خلع في المفصل تحت الكاحلي'],
         ['III', 'Dislocation of both the tibiotalar and subtalar joints', 'خلع في المفصلين الظنبوبي الكاحلي وتحت الكاحلي معًا'],
         ['IV', 'Also dislocation of the talonavicular joint (Canale and Kelly)', 'مع خلع في المفصل الكاحلي الزورقي (كانالي وكيلي)']
       ],
@@ -814,6 +814,57 @@
       sources: [
         { t: 'Recommendations for the treatment of osteomyelitis (PMC9428226), Table 2', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9428226/' },
         { t: 'Cierny G, Mader JT, Penninck JJ. The classic: a clinical staging system for adult osteomyelitis. Clin Orthop Relat Res 2003 (text not retrieved)', u: 'https://doi.org/10.1097/01.blo.0000088564.81746.62' }
+      ]
+    },
+    {
+      id: 'outerbridge', region: 'knee',
+      name: { en: 'Outerbridge classification (articular cartilage lesion)', ar: 'تصنيف أوتربريدج (آفة الغضروف المفصلي)' },
+      note: { en: 'Graded on direct visualisation, at arthroscopy or open surgery. Grades III and IV are linked to worse results in the studies cited.', ar: 'يُقيَّم بالرؤية المباشرة بالتنظير أو الجراحة المفتوحة. الدرجتان III وIV ترتبطان بنتائج أسوأ في الدراسات المذكورة.' },
+      grades: [
+        ['0', 'Normal cartilage', 'غضروف طبيعي'],
+        ['I', 'Cartilage softening', 'ليونة الغضروف'],
+        ['II', 'Fragmentation and fissuring up to 0.5 inch (about 1.3 cm) in diameter', 'تفتت وتشقق بقطر حتى ٠٫٥ إنش (نحو ١٫٣ سم)'],
+        ['III', 'Fragmentation and fissuring over 0.5 inch in diameter', 'تفتت وتشقق بقطر أكثر من ٠٫٥ إنش'],
+        ['IV', 'Cartilage erosion down to exposed subchondral bone', 'تآكل الغضروف حتى انكشاف العظم تحت الغضروف']
+      ],
+      verify: V(2, 'Two sources agree on the grade scale 0 to IV: Classifications in Brief (Clin Orthop Relat Res 2018, PMC6259817) and a PMC review of chondral lesions of the knee (PMC10468252), which gives the grade table used here. The 0.5 inch cut-off is from the second source; the Classifications in Brief text read did not state it. Original: Outerbridge, J Bone Joint Surg Br 1961.', 'مصدران متفقان على سلم الدرجات 0 إلى IV: Classifications in Brief ومراجعة PMC للآفات الغضروفية في الركبة التي منها جدول الدرجات. حد ٠٫٥ إنش من المصدر الثاني؛ ولم يذكره النص المقروء من Classifications in Brief. الأصل: Outerbridge 1961.'),
+      sources: [
+        { t: 'Classifications in Brief: Outerbridge classification of chondral lesions. Clin Orthop Relat Res 2018', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6259817/' },
+        { t: 'Treatment of chondral lesions in the knee (PMC10468252), Table 1', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10468252/' }
+      ]
+    },
+    {
+      id: 'risser', region: 'paeds',
+      name: { en: 'Risser staging (skeletal maturity, US system)', ar: 'تقسيم ريسر (النضج الهيكلي، النظام الأمريكي)' },
+      note: { en: 'Ossification and fusion of the iliac crest apophysis on a frontal radiograph, used to estimate remaining growth in adolescent idiopathic scoliosis. The French system divides the crest into thirds. Limits: peak height velocity occurs at stage 0, and trunk growth can continue through stage 4.', ar: 'تعظم والتحام مشاش العرف الحرقفي على صورة أمامية، لتقدير النمو المتبقي في الجنف مجهول السبب عند المراهقين. النظام الفرنسي يقسم العرف إلى أثلاث. المحدوديات: ذروة سرعة النمو تحدث عند المرحلة 0 والنمو الجذعي قد يستمر حتى المرحلة 4.' },
+      grades: [
+        ['0', 'No ossification centre at the iliac crest apophysis', 'لا مركز تعظم في مشاش العرف الحرقفي'],
+        ['1', 'Ossification of under 25% of the iliac crest', 'تعظم أقل من ٢٥٪ من العرف الحرقفي'],
+        ['2', 'Ossification of 25 to 50%', 'تعظم ٢٥ إلى ٥٠٪'],
+        ['3', 'Ossification of 50 to 75%', 'تعظم ٥٠ إلى ٧٥٪'],
+        ['4', 'Ossification of over 75%', 'تعظم أكثر من ٧٥٪'],
+        ['5', 'Complete ossification and fusion of the apophysis', 'تعظم كامل والتحام المشاش']
+      ],
+      verify: V(2, 'Two sources agree on the six stages (0 to 5): Radiopaedia and In Brief: The Risser Classification (Clin Orthop Relat Res 2012, PMC3392381). The quarter percentages for the US system are from Radiopaedia; the second source states stage 0 and stage 5 and the French thirds. Original: Risser, 1958.', 'مصدران متفقان على المراحل الست: Radiopaedia وIn Brief في CORR. نسب الأرباع للنظام الأمريكي من Radiopaedia؛ والمصدر الثاني يذكر المرحلتين 0 و5 وأثلاث النظام الفرنسي. الأصل: Risser 1958.'),
+      sources: [
+        { t: 'Radiopaedia: Risser staging system for skeletal maturity', u: 'https://radiopaedia.org/articles/risser-staging-system-for-skeletal-maturity' },
+        { t: 'In Brief: The Risser classification, a classic tool for the clinician treating adolescent idiopathic scoliosis. Clin Orthop Relat Res 2012', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3392381/' }
+      ]
+    },
+    {
+      id: 'eatonlittler', region: 'upper',
+      name: { en: 'Eaton-Littler classification (thumb carpometacarpal arthritis)', ar: 'تصنيف إيتون وليتلر (التهاب مفصل الإبهام الرسغي المشطي)' },
+      note: { en: 'Four radiographic stages on a true lateral view of the trapeziometacarpal joint. Stage IV is as modified by Eaton and Glickel.', ar: 'أربع مراحل شعاعية على صورة جانبية حقيقية للمفصل شبه المنحرف المشطي. المرحلة IV كما عدّلها Eaton وGlickel.' },
+      grades: [
+        ['I', 'Normal or subtly widened joint space (synovitis, effusion or laxity)', 'مسافة مفصلية طبيعية أو متسعة قليلًا (التهاب زليل أو انصباب أو رخاوة)'],
+        ['II', 'Slight joint space narrowing, sclerosis or cysts; osteophytes or loose bodies under 2 mm; subluxation under one third', 'تضيق خفيف للمسافة المفصلية مع تصلب أو أكياس؛ نابتات أو أجسام سائبة أقل من ٢ مم؛ خلع جزئي أقل من الثلث'],
+        ['III', 'Advanced narrowing, sclerosis and cysts; osteophytes or loose bodies over 2 mm; subluxation over one third', 'تضيق متقدم مع تصلب وأكياس؛ نابتات أو أجسام سائبة أكثر من ٢ مم؛ خلع جزئي أكثر من الثلث'],
+        ['IV', 'Changes of stage III plus scaphotrapezial (triscaphe) arthritis', 'تغيرات المرحلة III مع التهاب مفصل الزورقي وشبه المنحرف']
+      ],
+      verify: V(2, 'Two sources agree on the four stages: Classifications in Brief (Clin Orthop Relat Res 2016, PMC5085928) and Radiopaedia. The 2 mm and one-third cut-offs for stages II and III are from Radiopaedia only. Originals: Eaton and Littler, J Bone Joint Surg Am 1973; Eaton and Glickel 1987.', 'مصدران متفقان على المراحل الأربع: Classifications in Brief وRadiopaedia. حدا ٢ مم والثلث للمرحلتين II وIII من Radiopaedia فقط. الأصل: Eaton وLittler 1973 وEaton وGlickel 1987.'),
+      sources: [
+        { t: 'Classifications in Brief: The Eaton-Littler classification of thumb carpometacarpal joint arthrosis. Clin Orthop Relat Res 2016', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5085928/' },
+        { t: 'Radiopaedia: Eaton-Littler classification of thumb carpometacarpal joint osteoarthritis', u: 'https://radiopaedia.org/articles/eaton-littler-classification-of-thumb-carpometacarpal-joint-osteoarthritis' }
       ]
     }
   ];
