@@ -25,6 +25,10 @@ SINS, TLICS, SLIC, RUST (two sources), Beighton, Nottingham Hip Fracture Score (
 
 BMI (NHS, NHS inform, NICE NG246), body surface area (StatPearls, eviQ, Radiopaedia), Cockcroft-Gault (NHS GGC, MSF 2022), Nadler blood volume and Gross allowable blood loss (two transcriptions each plus a PMC review; original papers not opened), local anaesthetic maximum dose (WFSA 2007, e-safe-anaesthesia, emc SmPCs). Where sources disagree the lower figure is shown and the disagreement is stated. Prilocaine, ropivacaine, levobupivacaine and bupivacaine with adrenaline are on the Not yet verified page because sources disagree or only one gives a figure. Expected values in test/formulas.test.js were computed independently of the site code.
 
+## Batch 4 disease scores (2 Dec 2026)
+
+LRINEC (original abstract, systematic review PMC5449710, Colorado protocol, emed.ie), Wells DVT two-level (NICE CKS, NHS Dumfries and Galloway, NHS Dorset, plus the three-level variant for comparison), ICM 2018 periprosthetic joint infection definition (PMC9533249, SICOT-J, Scientific Reports, Parvizi 2018 abstract). ICM and Wells outputs are tested in test/formulas.test.js and test/scores.test.js.
+
 ## Re-audit of the first six (2 Dec 2026)
 
 - MESS: point values agree in four sources. Ischaemia wording now follows the Johansen 1990 Table II transcription. Threshold "7 or more". Low sensitivity in the Bosse 2001 prospective study is now stated beside the result.

@@ -350,6 +350,113 @@
     ]
   }); laDef = defs[defs.length - 1]; prep(laDef);
 
+  // ===== Batch 4: disease scores =====
+  defs.push({
+    id: 'lrinec', area: 'infection',
+    name: { en: 'LRINEC (Laboratory Risk Indicator for Necrotising Fasciitis)', ar: 'مقياس LRINEC (المؤشر المخبري لخطر التهاب اللفافة التنخري)' },
+    intro: { en: 'Six admission blood tests, total 0 to 13, in a patient with a severe soft tissue infection. A screening aid only: a low score does not exclude necrotising fasciitis, and the decision to explore is clinical.', ar: 'ست فحوص دم عند القبول، المجموع من ٠ إلى ١٣، لمريض مصاب بعدوى شديدة في الأنسجة الرخوة. أداة مساعدة للفحص فقط: الدرجة المنخفضة لا تستبعد التهاب اللفافة التنخري، والقرار بالاستكشاف سريري.' },
+    fields: [
+      { id: 'crp', label: { en: 'C-reactive protein (mg/L)', ar: 'البروتين التفاعلي C (ملغ/لتر)' }, opts: [opt(4, '150 or more', '١٥٠ أو أكثر'), opt(0, 'Under 150', 'أقل من ١٥٠')] },
+      { id: 'wbc', label: { en: 'White cell count (x10^9/L)', ar: 'تعداد كريات الدم البيضاء (×10^9/لتر)' }, opts: [opt(0, 'Under 15', 'أقل من ١٥'), opt(1, '15 to 25', '١٥ إلى ٢٥'), opt(2, 'Over 25', 'أكثر من ٢٥')] },
+      { id: 'hb', label: { en: 'Haemoglobin (g/dL)', ar: 'الهيموغلوبين (غ/ديسيلتر)' }, opts: [opt(0, 'Over 13.5', 'أكثر من ١٣٫٥'), opt(1, '11 to 13.5', '١١ إلى ١٣٫٥'), opt(2, 'Under 11', 'أقل من ١١')] },
+      { id: 'na', label: { en: 'Sodium (mmol/L)', ar: 'الصوديوم (ملمول/لتر)' }, opts: [opt(2, 'Under 135', 'أقل من ١٣٥'), opt(0, '135 or more', '١٣٥ أو أكثر')] },
+      { id: 'cr', label: { en: 'Creatinine (micromol/L)', ar: 'الكرياتينين (ميكرومول/لتر)' }, opts: [opt(2, 'Over 141', 'أكثر من ١٤١'), opt(0, '141 or less', '١٤١ أو أقل')] },
+      { id: 'glu', label: { en: 'Glucose (mmol/L)', ar: 'الغلوكوز (ملمول/لتر)' }, opts: [opt(1, 'Over 10', 'أكثر من ١٠'), opt(0, '10 or less', '١٠ أو أقل')] }
+    ],
+    bands: [
+      { min: 0, max: 5, en: '5 or less: low risk (under 50% probability of necrotising fasciitis in the 2004 derivation series). Does not exclude it.', ar: '٥ أو أقل: خطر منخفض (احتمال أقل من ٥٠٪ في سلسلة الاشتقاق ٢٠٠٤). لا يستبعد التشخيص.' },
+      { min: 6, max: 7, en: '6 to 7: intermediate risk. The original authors recommend careful evaluation for necrotising fasciitis at 6 or more.', ar: '٦ إلى ٧: خطر متوسط. يوصي المؤلفون الأصليون بتقييم دقيق لالتهاب اللفافة التنخري عند ٦ أو أكثر.' },
+      { min: 8, max: 13, en: '8 or more: high risk (over 75% probability in the 2004 derivation series).', ar: '٨ أو أكثر: خطر مرتفع (احتمال أكثر من ٧٥٪ في سلسلة الاشتقاق ٢٠٠٤).' }
+    ],
+    note: { en: 'Later validation studies found lower sensitivity than the original paper; use alongside clinical findings and imaging, never alone.', ar: 'وجدت دراسات التحقق اللاحقة حساسية أقل من الورقة الأصلية؛ تُستخدم مع الموجودات السريرية والتصوير وليس بمفردها.' },
+    examples: [
+      { vals: { crp: 4, wbc: 2, hb: 2, na: 2, cr: 2, glu: 1 }, total: 13 },
+      { vals: { crp: 4, wbc: 1, hb: 1, na: 0, cr: 0, glu: 0 }, total: 6 },
+      { vals: { crp: 0, wbc: 0, hb: 0, na: 0, cr: 0, glu: 0 }, total: 0 }
+    ],
+    verify: { level: 3, en: 'Point values agree in three sources (systematic review PMC5449710, University of Colorado trauma protocol, emed.ie); the original paper abstract (Wong 2004, Crit Care Med) confirms the threshold of 6 or more. CRP is written "150 or more" in two sources and "over 150" in the review, so exactly 150 is scored 4 as in the original. The review table of the "modified" score contains a unit error (mg/dL), which I did not use. No published worked example found; examples are boundary and sum checks.', ar: 'قيم النقاط متفقة في ثلاثة مصادر (مراجعة منهجية PMC5449710 وبروتوكول جامعة كولورادو وemed.ie)، وملخص الورقة الأصلية (Wong 2004) يؤكد حد ٦ أو أكثر. كُتب CRP "١٥٠ أو أكثر" في مصدرين و"أكثر من ١٥٠" في المراجعة، فيُحتسب ١٥٠ بالضبط ٤ كما في الأصل. جدول النسخة "المعدّلة" في المراجعة فيه خطأ وحدات (ملغ/ديسيلتر) لم أستخدمه. لم يُوجد مثال محلول منشور؛ الأمثلة اختبارات حدود ومجاميع.' },
+    sources: [
+      { t: 'Wong CH et al. The LRINEC score. Crit Care Med 2004;32:1535-41 (PubMed abstract)', u: 'https://pubmed.ncbi.nlm.nih.gov/15241098/' },
+      { t: 'LRINEC score for the assessment of early necrotising fasciitis: a systematic review (PMC5449710)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5449710/' },
+      { t: 'University of Colorado, Trauma and acute care surgery protocol: LRINEC', u: 'https://medschool.cuanschutz.edu/docs/librariesprovider74/trauma-and-acute-care-surgery-pdfs/trauma-protocols/lrinec.pdf?sfvrsn=632041b9_2' },
+      { t: 'emed.ie, Necrotising fasciitis', u: 'https://emed.ie/Infections/Nec-Fasc.php' }
+    ]
+  });
+
+  defs.push({
+    id: 'wells', area: 'vte',
+    name: { en: 'Wells score for DVT (two-level, NICE)', ar: 'مقياس Wells للخثار الوريدي العميق (مستويان، NICE)' },
+    intro: { en: 'Pre-test probability of deep vein thrombosis in a person with a suspected DVT. Tick what applies.', ar: 'الاحتمال المسبق للخثار الوريدي العميق لدى شخص يُشتبه بإصابته. علّم على ما ينطبق.' },
+    fields: [
+      chk('ca', 1, 'Active cancer (treatment ongoing, within the last 6 months, or palliative)', 'سرطان نشط (علاج جارٍ أو خلال آخر ٦ أشهر أو تلطيفي)'),
+      chk('par', 1, 'Paralysis, paresis or recent plaster immobilisation of the legs', 'شلل أو خزل أو تثبيت حديث بالجبس للساقين'),
+      chk('bed', 1, 'Recently bedridden for 3 days or more, or major surgery within the last 12 weeks needing general or regional anaesthesia', 'ملازمة الفراش ٣ أيام أو أكثر حديثًا، أو جراحة كبرى خلال آخر ١٢ أسبوعًا بتخدير عام أو ناحي'),
+      chk('tend', 1, 'Localised tenderness along the distribution of the deep venous system', 'ألم موضعي على امتداد الجهاز الوريدي العميق'),
+      chk('calf', 1, 'Calf swelling at least 3 cm larger than the asymptomatic leg', 'تورم الربلة أكبر بـ ٣ سم على الأقل من الساق السليمة'),
+      chk('pit', 1, 'Pitting oedema confined to the symptomatic leg', 'وذمة انطباعية محصورة في الساق المصابة'),
+      chk('coll', 1, 'Collateral superficial veins (non-varicose)', 'أوردة سطحية رديفة (غير دوالية)'),
+      chk('prev', 1, 'Previously documented DVT', 'خثار وريدي عميق موثق سابقًا'),
+      chk('alt', -2, 'An alternative diagnosis is at least as likely as DVT (subtract 2)', 'تشخيص بديل بنفس احتمال الخثار على الأقل (اطرح ٢)')
+    ],
+    bands: [
+      { min: -2, max: 1, en: 'DVT unlikely (1 point or less). NICE CKS: offer a D-dimer test, with the result available within 4 hours if possible; consider an alternative diagnosis.', ar: 'الخثار غير محتمل (نقطة واحدة أو أقل). إرشاد NICE CKS: يُطلب فحص D-dimer ويُفضّل أن تصدر النتيجة خلال ٤ ساعات؛ ويُنظر في تشخيص بديل.' },
+      { min: 2, max: 8, en: 'DVT likely (2 points or more). NICE CKS: offer a proximal leg vein ultrasound scan, with the result available within 4 hours if possible.', ar: 'الخثار محتمل (نقطتان أو أكثر). إرشاد NICE CKS: يُطلب تصوير فوق صوتي لأوردة الساق القريبة ويُفضّل أن تصدر النتيجة خلال ٤ ساعات.' }
+    ],
+    note: { en: 'The Society for Vascular Medicine page adds an "entire leg swollen" item and uses three levels; this page follows the NICE two-level version.', ar: 'تضيف صفحة Society for Vascular Medicine بند "تورم الساق كاملة" وتستخدم ثلاثة مستويات؛ هذه الصفحة تتبع نسخة NICE ذات المستويين.' },
+    examples: [
+      { vals: { ca: true, tend: true, calf: true }, total: 3 },
+      { vals: { ca: true, tend: true, alt: true }, total: 0 },
+      { vals: { ca: true, par: true, bed: true, tend: true, calf: true, pit: true, coll: true, prev: true }, total: 8 }
+    ],
+    verify: { level: 3, en: 'The eight one-point items, the minus-two item and the cut-off (2 or more = likely) agree in three UK sources (NICE CKS, NHS Dumfries and Galloway, NHS Dorset appendix) and, apart from one extra item and the three-level banding, the Society for Vascular Medicine. NICE CKS states NICE recommends the two-level version, which is used here. Pathway text is quoted from NICE CKS only.', ar: 'البنود الثمانية بنقطة واحدة وبند الناقص اثنين وحد القطع (٢ أو أكثر = محتمل) متفقة في ثلاثة مصادر بريطانية (NICE CKS وNHS Dumfries and Galloway وملحق NHS Dorset)، وكذلك Society for Vascular Medicine عدا بند إضافي وتقسيم ثلاثي. تذكر NICE CKS أن NICE توصي بنسخة المستويين المستخدمة هنا. نص المسار مقتبس من NICE CKS فقط.' },
+    sources: [
+      { t: 'NICE CKS, Deep vein thrombosis: management (two-level Wells score)', u: 'https://cks.nice.org.uk/topics/deep-vein-thrombosis/management/management/' },
+      { t: 'NHS Dumfries and Galloway, Right Decisions: DVT', u: 'https://www.rightdecisions.scot.nhs.uk/dgrefhelp-nhs-dumfries-galloway/general-medicine/dvt/' },
+      { t: 'NHS Dorset, Appendix C: two-level Wells score tables', u: 'https://nhsdorset.nhs.uk/Downloads/aboutus/finance/03_CVDS_0036%20Community%20DVT/03_CVDS_0036%20Appendix%20C%20Wells%20Score%20Tables.pdf' },
+      { t: 'Society for Vascular Medicine, Wells score (three-level variant, for comparison)', u: 'https://mydeepveinthrombosis.com/dvt-risk-stratification-wells-score/' }
+    ]
+  });
+
+  defs.push({
+    id: 'icmpji', area: 'infection', noPoints: true,
+    name: { en: 'Periprosthetic joint infection, 2018 ICM definition (hip and knee)', ar: 'تعريف ICM لعام 2018 لعدوى المفصل الاصطناعي (الورك والركبة)' },
+    intro: { en: 'Tick what is present. Any major criterion means infected. Otherwise the pre-operative minor criteria are added up (CRP or D-dimer 2, ESR 1, synovial WBC or LE 3, alpha-defensin 3, synovial PMN 2, synovial CRP 1). If the result is not clear, tick "intraoperative findings assessed" and add those (histology 3, purulence 3, one positive culture 2).', ar: 'علّم على الموجود. أي معيار رئيسي يعني وجود عدوى. وإلا تُجمع المعايير الصغرى قبل العملية (CRP أو D-dimer ٢، ESR ١، كريات بيضاء أو LE في السائل الزليلي ٣، ألفا-ديفنسين ٣، PMN في السائل ٢، CRP في السائل ١). إذا لم تكن النتيجة حاسمة علّم "تم تقييم الموجودات أثناء العملية" وأضف (نسيج مرضي ٣، قيح ٣، زرع إيجابي واحد ٢).' },
+    fields: [
+      chk('maj1', 0, 'Major: two positive cultures with the same organism', 'رئيسي: زرعان إيجابيان لنفس الكائن'),
+      chk('maj2', 0, 'Major: sinus tract communicating with the joint, or the prosthesis is visible', 'رئيسي: ناسور يتصل بالمفصل أو الجهاز الاصطناعي مرئي'),
+      chk('crp', 2, 'Serum CRP over 10 mg/L or D-dimer over 860 ng/mL (2)', 'CRP المصل أكثر من ١٠ ملغ/لتر أو D-dimer أكثر من ٨٦٠ نانوغرام/مل (٢)'),
+      chk('esr', 1, 'Serum ESR over 30 mm/h (1)', 'سرعة الترسيب في المصل أكثر من ٣٠ ملم/ساعة (١)'),
+      chk('swbc', 3, 'Synovial WBC over 3000 cells/microlitre or leukocyte esterase ++ (3)', 'كريات بيضاء في السائل الزليلي أكثر من ٣٠٠٠/ميكرولتر أو LE ++ (٣)'),
+      chk('adef', 3, 'Positive alpha-defensin (signal-to-cut-off ratio over 1) (3)', 'ألفا-ديفنسين إيجابي (نسبة الإشارة إلى الحد أكثر من ١) (٣)'),
+      chk('spmn', 2, 'Synovial PMN over 80 percent (2)', 'نسبة PMN في السائل الزليلي أكثر من ٨٠٪ (٢)'),
+      chk('scrp', 1, 'Synovial CRP over 6.9 mg/L (1)', 'CRP في السائل الزليلي أكثر من ٦٫٩ ملغ/لتر (١)'),
+      chk('intra', 0, 'Intraoperative findings assessed (also use if the aspirate was a dry tap)', 'تم تقييم الموجودات أثناء العملية (يُستخدم أيضًا عند عدم الحصول على سائل)'),
+      chk('hist', 3, 'Intraoperative: positive histology (3)', 'أثناء العملية: نسيج مرضي إيجابي (٣)'),
+      chk('pus', 3, 'Intraoperative: purulence (3)', 'أثناء العملية: قيح (٣)'),
+      chk('cult', 2, 'Intraoperative: one positive culture (2)', 'أثناء العملية: زرع إيجابي واحد (٢)')
+    ],
+    calc: function (v) {
+      var pre = ['crp', 'esr', 'swbc', 'adef', 'spmn', 'scrp'].reduce(function (a, k) { return a + (v[k] ? { crp: 2, esr: 1, swbc: 3, adef: 3, spmn: 2, scrp: 1 }[k] : 0); }, 0);
+      var op = ['hist', 'pus', 'cult'].reduce(function (a, k) { return a + (v[k] ? { hist: 3, pus: 3, cult: 2 }[k] : 0); }, 0);
+      var en, ar;
+      if (v.maj1 || v.maj2) { en = 'Infected: a major criterion is present.'; ar = 'عدوى: يوجد معيار رئيسي.'; return { total: null, text: { en: en + ' ' + CHECK.en, ar: ar + ' ' + CHECK.ar } }; }
+      var tot = pre + ((v.intra || op > 0) ? op : 0), used = v.intra || op > 0;
+      if (!used) {
+        if (pre >= 6) { en = 'Infected'; ar = 'عدوى'; } else if (pre >= 2) { en = 'Possibly infected: the pre-operative score is inconclusive. Add intraoperative findings when available'; ar = 'عدوى محتملة: درجة ما قبل العملية غير حاسمة. أضف الموجودات أثناء العملية عند توفرها'; } else { en = 'Not infected'; ar = 'لا عدوى'; }
+        return { total: pre, max: 12, text: { en: 'Pre-operative minor score ' + pre + ' of 12: ' + en + '. ' + CHECK.en, ar: 'درجة المعايير الصغرى قبل العملية ' + pre + ' من ١٢: ' + ar + '. ' + CHECK.ar } };
+      }
+      if (tot >= 6) { en = 'Infected'; ar = 'عدوى'; } else if (tot >= 4) { en = 'Inconclusive'; ar = 'غير حاسم'; } else { en = 'Not infected'; ar = 'لا عدوى'; }
+      return { total: tot, max: 20, text: { en: 'Pre-operative ' + pre + ' plus intraoperative ' + op + ' = ' + tot + ': ' + en + ' (6 or more infected, 4 to 5 inconclusive, 3 or less not infected). ' + CHECK.en, ar: 'قبل العملية ' + pre + ' + أثناء العملية ' + op + ' = ' + tot + ': ' + ar + ' (٦ أو أكثر عدوى، ٤ إلى ٥ غير حاسم، ٣ أو أقل لا عدوى). ' + CHECK.ar } };
+    },
+    verify: { level: 3, en: 'Criteria, weights and cut-offs agree in three sources: a Bone Joint J comparison paper (PMC9533249), SICOT-J table 2, and the Scientific Reports table (the 2018 ICM definition, Parvizi et al. J Arthroplasty 2018). CRP is ">1 mg/dL" in SICOT-J and ">10 mg/L" elsewhere (same value). The sources read give one set of thresholds; I did not verify whether the original paper sets different thresholds for early postoperative or acute haematogenous infection, so check the original for those. This is a diagnostic definition, not a treatment guide. Other definitions (EBJIS 2021, MSIS, IDSA) are not included yet.', ar: 'المعايير والأوزان وحدود القطع متفقة في ثلاثة مصادر: ورقة مقارنة (PMC9533249) وجدول ٢ في SICOT-J وجدول Scientific Reports (تعريف ICM لعام 2018، Parvizi وزملاؤه). يُكتب CRP "أكثر من ١ ملغ/ديسيلتر" في SICOT-J و"أكثر من ١٠ ملغ/لتر" في غيره (القيمة نفسها). تعرض المصادر المقروءة مجموعة حدود واحدة؛ لم أتحقق إن كانت الورقة الأصلية تضع حدودًا مختلفة للعدوى المبكرة بعد العملية أو الدموية الحادة، فراجع الأصل. هذا تعريف تشخيصي وليس دليل علاج. التعريفات الأخرى (EBJIS 2021 وMSIS وIDSA) غير مضافة بعد.' },
+    sources: [
+      { t: 'Parvizi J et al. The 2018 definition of periprosthetic hip and knee infection. J Arthroplasty 2018 (abstract)', u: 'https://europepmc.org/article/MED/29551303' },
+      { t: 'Diagnosing periprosthetic joint infections: a comparison of EBJIS 2021, ICM 2018 and IDSA 2013 (PMC9533249)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9533249/' },
+      { t: 'SICOT-J 2021, Diagnosis and management of infected arthroplasty, Table 2', u: 'https://www.sicot-j.org/articles/sicotj/full_html/2021/01/sicotj210017/T2.html' },
+      { t: 'Scientific Reports 2021, Table 1: evidence-based definition of PJI', u: 'https://www.nature.com/articles/s41598-020-80547-z/tables/1' }
+    ]
+  });
+
   S.pending = [
     { name: { en: 'Local anaesthetic maximum dose: prilocaine, ropivacaine, levobupivacaine, bupivacaine with adrenaline', ar: 'الجرعة القصوى للمخدر الموضعي: بريلوكايين، روبيفاكايين، ليفوبيوبيفاكايين، بوبيفاكايين مع أدرينالين' },
       note: { en: 'Sources disagree (prilocaine with adrenaline 9 vs 8 mg/kg; bupivacaine with adrenaline 2.5 vs 2 mg/kg) or only one source gives a figure (ropivacaine, levobupivacaine).', ar: 'المصادر تختلف (بريلوكايين مع أدرينالين ٩ مقابل ٨ ملغ/كغ؛ بوبيفاكايين مع أدرينالين ٢٫٥ مقابل ٢) أو يوجد مصدر واحد فقط (روبيفاكايين، ليفوبيوبيفاكايين).' } }

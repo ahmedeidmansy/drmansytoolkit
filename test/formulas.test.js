@@ -44,4 +44,14 @@ has(run('lamax', { drug: 3, w: 70, conc: 0.5 }), /Check against your local formu
   const v = { bmi: { h: 175, w: 80 }, bsa: { h: 170, w: 70 }, crcl: { sex: 1, age: 60, w: 80, scr: 100 }, abl: { sex: 1, h: 175, w: 80, hi: 40, hf: 30 }, lamax: { drug: 1, w: 70, conc: 1 } }[id];
   assert.ok(run(id, v).text.ar.length > 20, id + ' Arabic output');
 });
+// ICM 2018 PJI definition
+const P = v => run('icmpji', v);
+has(P({ maj2: true }), /Infected: a major criterion/);
+has(P({ crp: true, esr: true, swbc: true }), /score 6 of 12: Infected/);
+has(P({ crp: true, esr: true }), /score 3 of 12: Possibly infected/);
+has(P({ esr: true }), /score 1 of 12: Not infected/);
+has(P({ crp: true, esr: true, hist: true }), /Pre-operative 3 plus intraoperative 3 = 6: Infected/);
+has(P({ crp: true, intra: true, cult: true }), /= 4: Inconclusive/);
+has(P({ esr: true, intra: true, cult: true }), /= 3: Not infected/);
+has(P({ swbc: true, adef: true, spmn: true, scrp: true, crp: true, esr: true }), /score 12 of 12/);
 console.log('formula tests passed');
