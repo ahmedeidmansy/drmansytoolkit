@@ -435,6 +435,78 @@
         { t: 'Radiopaedia: Weber classification of ankle fractures', u: 'https://radiopaedia.org/articles/weber-classification-of-ankle-fractures' },
         { t: 'BOFAS Hyperbook: Fractures (not yet read in full)', u: 'https://www.bofas.org.uk/hyperbook/radiology/5-fractures' }
       ]
+    },
+    {
+      id: 'letournel', region: 'pelvis',
+      name: { en: 'Judet and Letournel classification (acetabular fracture)', ar: 'تصنيف جوديه ولتورنيل (كسر الحُق)' },
+      note: { en: 'Five elementary patterns (two main fragments) and five associated patterns (combinations). Read on the AP view and the two 45 degree Judet views. Posterior wall, both-column and transverse plus posterior wall are the most frequent.', ar: 'خمسة أنماط أساسية (قطعتان رئيسيتان) وخمسة أنماط مركبة (تركيبات). تُقرأ على الصورة الأمامية الخلفية وصورتي جوديه المائلتين ٤٥ درجة. الأشيع: الجدار الخلفي والعمودان معًا والمستعرض مع الجدار الخلفي.' },
+      grades: [
+        ['Elementary 1', 'Posterior wall: detaches the posterior articular surface and/or weight-bearing dome, sparing the quadrilateral plate', 'الجدار الخلفي: يفصل السطح المفصلي الخلفي و/أو قبة تحمل الوزن مع سلامة الصفيحة الرباعية'],
+        ['Elementary 2', 'Posterior column: crosses the obturator foramen, detaching the posterior wall and most of the ischium', 'العمود الخلفي: يعبر الثقبة السدادية ويفصل الجدار الخلفي ومعظم الورك الإسكي'],
+        ['Elementary 3', 'Anterior wall: segmental fracture of the middle third of the anterior column; fracture line exits at the superior pubic ramus', 'الجدار الأمامي: كسر مقطعي في الثلث الأوسط للعمود الأمامي؛ يخرج الخط عند الفرع العاني العلوي'],
+        ['Elementary 4', 'Anterior column: crosses the obturator foramen, detaching the anterior wall and most of the pubis; exits at the ischiopubic ramus', 'العمود الأمامي: يعبر الثقبة السدادية ويفصل الجدار الأمامي ومعظم العانة؛ يخرج عند الفرع الإسكي العاني'],
+        ['Elementary 5', 'Transverse: separates the ischiopubic and iliac portions across both columns; obturator ring stays intact', 'مستعرض: يفصل الجزأين الإسكي العاني والحرقفي عبر العمودين؛ تبقى الحلقة السدادية سليمة'],
+        ['Associated 1', 'Posterior column plus posterior wall', 'العمود الخلفي مع الجدار الخلفي'],
+        ['Associated 2', 'Transverse plus posterior wall (about 20% of acetabular fractures)', 'مستعرض مع الجدار الخلفي (نحو ٢٠٪ من كسور الحُق)'],
+        ['Associated 3', 'T-shaped: transverse fracture plus an inferior vertical split (stem of the T)', 'شكل T: كسر مستعرض مع شق عمودي سفلي (ساق الحرف T)'],
+        ['Associated 4', 'Anterior column or wall plus posterior hemitransverse', 'العمود أو الجدار الأمامي مع مستعرض خلفي نصفي'],
+        ['Associated 5', 'Both columns: the acetabulum is completely disconnected from the axial skeleton; most common associated type', 'العمودان معًا: ينفصل الحُق تمامًا عن الهيكل المحوري؛ الأشيع بين المركبة']
+      ],
+      verify: V(2, 'Two sources agree on all ten patterns: Radiopaedia and StatPearls (Acetabular fractures, NBK544315). A Classifications in Brief paper (PMC3889427) exists but its text could not be retrieved. Original: Letournel and Judet, 1981 (not opened). The numbering is only for display; the source lists names, not numbers.', 'مصدران متفقان على الأنماط العشرة: Radiopaedia وStatPearls. توجد ورقة Classifications in Brief لكن تعذر جلب نصها. الأصل: Letournel وJudet 1981 (لم تُفتح). الترقيم للعرض فقط؛ المصادر تذكر الأسماء لا الأرقام.'),
+      sources: [
+        { t: 'Radiopaedia: Judet and Letournel classification for acetabular fractures', u: 'https://radiopaedia.org/articles/judet-and-letournel-classification-for-acetabular-fractures' },
+        { t: 'StatPearls: Acetabular fractures (NBK544315)', u: 'https://www.ncbi.nlm.nih.gov/sites/books/NBK544315/' },
+        { t: 'Classifications in Brief: Letournel classification for acetabular fractures (text not retrieved)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3889427/' }
+      ]
+    },
+    {
+      id: 'tile', region: 'pelvis',
+      name: { en: 'Tile classification (pelvic ring injury)', ar: 'تصنيف تايل (إصابة حلقة الحوض)' },
+      note: { en: 'Based on stability of the posterior arch (the sacroiliac complex). Compare Young-Burgess, which is based on the mechanism.', ar: 'يعتمد على ثبات القوس الخلفي (المركب العجزي الحرقفي). قارن مع يونغ وبيرجس المبني على الآلية.' },
+      grades: [
+        ['A', 'Stable, posterior arch intact. A1 avulsion injury; A2 iliac wing or anterior arch fracture from a direct blow; A3 transverse sacrococcygeal fracture', 'ثابت، القوس الخلفي سليم. A1 كسر قلع؛ A2 كسر جناح الحرقفة أو القوس الأمامي بضربة مباشرة؛ A3 كسر عجزي عصعصي مستعرض'],
+        ['B', 'Partially stable, incomplete disruption of the posterior arch. B1 open book (external rotation); B2 lateral compression (internal rotation; B2-1 ipsilateral, B2-2 contralateral or bucket handle); B3 bilateral', 'ثابت جزئيًا، تمزق غير كامل للقوس الخلفي. B1 كتاب مفتوح (دوران خارجي)؛ B2 انضغاط جانبي (دوران داخلي؛ B2-1 في الجانب نفسه، B2-2 في الجانب المقابل أو مقبض الدلو)؛ B3 ثنائي الجانب'],
+        ['C', 'Unstable, complete disruption of the posterior arch. C1 unilateral (iliac fracture, sacroiliac fracture-dislocation or sacral fracture); C2 bilateral with one side B and one side C; C3 bilateral C', 'غير ثابت، تمزق كامل للقوس الخلفي. C1 أحادي (كسر حرقفة أو كسر خلع عجزي حرقفي أو كسر عجز)؛ C2 ثنائي مع جانب B وجانب C؛ C3 ثنائي C']
+      ],
+      verify: V(1, 'Read from Radiopaedia (Tile classification of pelvic fractures). Original: Tile M, J Bone Joint Surg Br 1988 and Fractures of the Pelvis and Acetabulum; a PubMed abstract (10795049) and other pages were found but not read as second sources. Single source for now.', 'من Radiopaedia. الأصل: Tile JBJS Br 1988 وكتاب Fractures of the Pelvis and Acetabulum. وُجدت صفحات أخرى لم تُقرأ كمصدر ثانٍ. مصدر واحد حاليًا.'),
+      sources: [
+        { t: 'Radiopaedia: Tile classification of pelvic fractures', u: 'https://radiopaedia.org/articles/tile-classification-of-pelvic-fractures' },
+        { t: 'Tile M. Acute pelvic fractures: I. Causation and classification. J Am Acad Orthop Surg 1996 (abstract, not read for the subtypes)', u: 'https://pubmed.ncbi.nlm.nih.gov/10795049/' }
+      ]
+    },
+    {
+      id: 'tscherne', region: 'trauma',
+      name: { en: 'Tscherne and Oestern classification (soft tissue injury with fracture)', ar: 'تصنيف تشيرنه وأوسترن (إصابة النسج الرخوة مع الكسر)' },
+      note: { en: 'Grades the soft tissue injury, closed (C) and open (O), in four grades each. No management is dictated by the grade alone; higher grades relate to worse outcomes and more infection in the studies cited.', ar: 'يصنف إصابة النسج الرخوة في الكسر المغلق (C) والمفتوح (O) بأربع درجات لكل منهما. لا يحدد العلاج بالدرجة وحدها؛ الدرجات الأعلى ترتبط بنتائج أسوأ وعدوى أكثر في الدراسات المذكورة.' },
+      grades: [
+        ['C0', 'Closed, low energy, spiral fracture; none to minimal soft tissue damage', 'مغلق، طاقة منخفضة، كسر حلزوني؛ أذية نسج رخوة معدومة إلى قليلة'],
+        ['C1', 'Closed, mild to moderate energy (for example rotational ankle fracture-dislocation); superficial abrasion or contusion', 'مغلق، طاقة خفيفة إلى متوسطة (مثل كسر خلع دوراني للكاحل)؛ سحجة أو رض سطحي'],
+        ['C2', 'Closed, high energy, transverse or segmental complex fracture; deep abrasions, impending compartment syndrome', 'مغلق، طاقة عالية، كسر مستعرض أو مقطعي معقد؛ سحجات عميقة، متلازمة حجرات وشيكة'],
+        ['C3', 'Closed, high energy, complex; extensive skin contusion, myonecrosis, degloving, vascular injury or compartment syndrome', 'مغلق، طاقة عالية، معقد؛ رض جلدي واسع، تنخر عضلي، سلخ، إصابة وعائية أو متلازمة حجرات'],
+        ['O1', 'Open, indirect trauma; skin laceration, none to minimal contamination', 'مفتوح، رض غير مباشر؛ تمزق جلدي، تلوث معدوم إلى قليل'],
+        ['O2', 'Open, direct trauma; skin laceration, circumferential contusion, moderate contamination', 'مفتوح، رض مباشر؛ تمزق جلدي، رض محيطي، تلوث متوسط'],
+        ['O3', 'Open, comminuted, farm injuries or high-velocity gunshot; extensive damage, major vascular or nerve injury, compartment syndrome', 'مفتوح، مفتت، إصابات مزارع أو إطلاق نار عالي السرعة؛ أذية واسعة وإصابة وعائية أو عصبية كبيرة، متلازمة حجرات'],
+        ['O4', 'Open, subtotal or complete amputation', 'مفتوح، بتر شبه كامل أو كامل']
+      ],
+      verify: V(1, 'Read from Classifications in Brief (Clin Orthop Relat Res 2017, PMC5213932). Other pages (Orthobullets, Orthofracs, Epomedicine) were found but their tables could not be extracted here, so it is single source for now. Original: Oestern and Tscherne 1983.', 'من Classifications in Brief (CORR 2017). وُجدت صفحات أخرى لكن لم يمكن استخراج جداولها، فيبقى مصدرًا واحدًا حاليًا. الأصل: Oestern وTscherne 1983.'),
+      sources: [
+        { t: 'Classifications in Brief: The Tscherne classification of soft tissue injury. Clin Orthop Relat Res 2017', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5213932/' }
+      ]
+    },
+    {
+      id: 'lawrencebotte', region: 'ankle',
+      name: { en: 'Lawrence and Botte classification (proximal fifth metatarsal fracture, including Jones)', ar: 'تصنيف لورنس وبوت (كسر المشط الخامس القريب بما فيه كسر جونز)' },
+      note: { en: 'Three zones by site. Zone 1 usually heals well without surgery; zones 2 and 3 are prone to delayed union and nonunion.', ar: 'ثلاث مناطق حسب الموضع. المنطقة 1 تلتئم عادةً دون جراحة؛ والمنطقتان 2 و3 معرضتان لتأخر الالتئام وعدمه.' },
+      grades: [
+        ['Zone 1', 'Tuberosity (styloid process) avulsion fracture, from the lateral cortex. Most common', 'كسر قلع في الحدبة (الناتئ الإبري)، من القشرة الوحشية. الأشيع'],
+        ['Zone 2', 'Jones fracture: distal tuberosity at the metaphyseal-diaphyseal junction, reaching the 4th-5th intermetatarsal articulation', 'كسر جونز: الحدبة البعيدة عند الملتقى المشاشي الجسمي، ويصل إلى المفصل بين المشطين الرابع والخامس'],
+        ['Zone 3', 'Proximal diaphyseal (stress) fracture, within about 1.5 cm distal to the 4th-5th intermetatarsal articulation', 'كسر جسمي قريب (إجهادي)، ضمن نحو ١٫٥ سم بعد المفصل بين المشطين الرابع والخامس']
+      ],
+      verify: V(2, 'Two sources agree on the zones: Radiopaedia (Dameron-Lawrence-Botte) and a PMC review (PMC5251206). The 1.5 cm figure for zone 3 is from Radiopaedia only. Original: Lawrence and Botte, Foot Ankle 1993;14:358.', 'مصدران متفقان على المناطق: Radiopaedia ومراجعة PMC. رقم ١٫٥ سم للمنطقة 3 من Radiopaedia فقط. الأصل: Lawrence وBotte Foot Ankle 1993.'),
+      sources: [
+        { t: 'Radiopaedia: Dameron-Lawrence-Botte classification of proximal 5th metatarsal fractures', u: 'https://radiopaedia.org/articles/dameron-lawrence-botte-classification-of-proximal-5th-metatarsal-fractures' },
+        { t: 'Proximal fifth metatarsal fractures: anatomy, classification, treatment and complications (PMC5251206)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5251206/' }
+      ]
     }
   ];
 
