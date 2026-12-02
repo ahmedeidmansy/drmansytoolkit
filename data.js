@@ -781,6 +781,40 @@
         { t: 'Radiopaedia: Goutallier classification of rotator cuff muscle fatty degeneration', u: 'https://radiopaedia.org/articles/goutallier-classification-of-rotator-cuff-muscle-fatty-degeneration' },
         { t: 'Classifications in Brief: Goutallier classification (text not retrieved)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4814439/' }
       ]
+    },
+    {
+      id: 'loder', region: 'paeds',
+      name: { en: 'Loder classification (slipped capital femoral epiphysis, stability)', ar: 'تصنيف لودر (انزلاق مشاش رأس الفخذ، الثبات)' },
+      note: { en: 'Based on whether the child can bear weight on the affected side. It predicts the risk of osteonecrosis. Other SCFE systems (Southwick slip angle, temporal) are not listed here.', ar: 'يعتمد على قدرة الطفل على تحميل الوزن على الجانب المصاب. يتنبأ بخطر النخر العظمي. أنظمة أخرى (زاوية الانزلاق لساوثويك، الزمني) غير مدرجة.' },
+      grades: [
+        ['Stable', 'Able to bear weight on the affected side, with or without crutches. Osteonecrosis risk under about 10%', 'قادر على تحميل الوزن على الجانب المصاب مع عكازات أو دونها. خطر النخر أقل من نحو ١٠٪'],
+        ['Unstable', 'Unable to bear weight even with crutches. Osteonecrosis reported in up to about 50% in the sources, 47% in the original 1993 series', 'غير قادر على تحميل الوزن حتى بالعكازات. أُبلغ عن النخر حتى نحو ٥٠٪ في المصادر و٤٧٪ في سلسلة ١٩٩٣ الأصلية']
+      ],
+      verify: V(2, 'Two sources agree: StatPearls (Slipped capital femoral epiphysis, NBK538302) and PM&R KnowledgeNow. Original: Loder et al., J Bone Joint Surg Am 1993;75:1134 (listed, not opened; the 47% figure is as quoted by StatPearls).', 'مصدران متفقان: StatPearls وPM&R KnowledgeNow. الأصل: Loder وآخرون JBJS Am 1993 (مدرج ولم يُفتح؛ رقم ٤٧٪ كما ينقله StatPearls).'),
+      sources: [
+        { t: 'StatPearls: Slipped capital femoral epiphysis (NBK538302)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK538302/' },
+        { t: 'PM&R KnowledgeNow: Slipped capital femoral epiphysis', u: 'https://now.aapmr.org/slipped-capital-femoral-epiphysis/' },
+        { t: 'Loder RT et al. Acute slipped capital femoral epiphysis: the importance of physeal stability. J Bone Joint Surg Am 1993;75:1134-1140', u: 'https://journals.lww.com/jbjsjournal/abstract/1993/08000/acute_slipped_capital_femoral_epiphysis__the.2.aspx' }
+      ]
+    },
+    {
+      id: 'ciernymader', region: 'trauma',
+      name: { en: 'Cierny-Mader classification (adult osteomyelitis)', ar: 'تصنيف سييرني وميدر (التهاب العظم والنقي عند البالغين)' },
+      note: { en: 'Combines an anatomical stage (1 to 4) with a host class (A, B, C), for example 3B. Described in 1984.', ar: 'يجمع مرحلة تشريحية (١ إلى ٤) مع فئة المضيف (A أو B أو C)، مثل 3B. وُصف عام ١٩٨٤.' },
+      grades: [
+        ['Stage 1 Medullary', 'Infection restricted to the bone marrow', 'العدوى محصورة في نقي العظم'],
+        ['Stage 2 Superficial', 'Infection restricted to cortical bone', 'العدوى محصورة في القشرة'],
+        ['Stage 3 Localized', 'Infection with clearly defined edges and preserved bone stability', 'عدوى بحدود واضحة مع بقاء ثبات العظم'],
+        ['Stage 4 Diffuse', 'Infection spread through the whole bone circumference, with instability before or after debridement', 'عدوى منتشرة في كامل محيط العظم مع عدم ثبات قبل التنضير أو بعده'],
+        ['Host A', 'Healthy host, no comorbidity', 'مضيف سليم دون أمراض مرافقة'],
+        ['Host B (Bl local, Bs systemic)', 'Local compromise (for example smoking, chronic lymphoedema, venous stasis, large scars, radiotherapy fibrosis) or systemic compromise (for example diabetes, malnutrition, renal or hepatic failure, chronic hypoxia, neoplasm, extremes of age)', 'ضعف موضعي (مثل التدخين والوذمة اللمفية المزمنة والركود الوريدي والندوب الكبيرة وتليف الأشعة) أو ضعف جهازي (مثل السكري وسوء التغذية والفشل الكلوي أو الكبدي ونقص الأكسجة المزمن والأورام وأقصى الأعمار)'],
+        ['Host C', 'Poor clinical condition: treatment is a higher risk than the osteomyelitis itself', 'حالة سريرية سيئة: العلاج أخطر من التهاب العظم نفسه']
+      ],
+      verify: V(1, 'Read from one review (Recommendations for the treatment of osteomyelitis, PMC9428226). The original (Cierny and Mader, Clin Orthop 2003 reprint of the 1985 paper) was found as a link but its text was not available here. Single source for now.', 'من مراجعة واحدة. الأصل (Cierny وMader، CORR) وُجد كرابط ولم يتوفر نصه هنا. مصدر واحد حاليًا.'),
+      sources: [
+        { t: 'Recommendations for the treatment of osteomyelitis (PMC9428226), Table 2', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9428226/' },
+        { t: 'Cierny G, Mader JT, Penninck JJ. The classic: a clinical staging system for adult osteomyelitis. Clin Orthop Relat Res 2003 (text not retrieved)', u: 'https://doi.org/10.1097/01.blo.0000088564.81746.62' }
+      ]
     }
   ];
 
