@@ -1529,6 +1529,84 @@
         { t: 'AIDI: Avascular Necrosis and Growth Arrest after DDH', u: 'http://gait.aidi.udel.edu/educate/avn.htm' }
       ]
     },
+    {
+      id: 'enneking', region: 'general',
+      name: { en: 'Enneking surgical staging (musculoskeletal tumours)', ar: 'التدريج الجراحي لإنكينغ (أورام الجهاز العضلي الهيكلي)' },
+      note: { en: 'The 1980 Musculoskeletal Tumour Society system: grade (G1 low, G2 high), compartment (T1 intra, T2 extra) and metastasis (M0, M1) combine into stages IA, IB, IIA, IIB and III. It links stage to the required surgical margin. It does not cover marrow-origin tumours (lymphoma, myeloma, Ewing) or skull tumours. Benign tumours are staged separately as latent (1), active (2) and aggressive (3).',
+              ar: 'نظام جمعية أورام الجهاز العضلي الهيكلي لعام ١٩٨٠: الدرجة (G1 منخفضة، G2 عالية) والحيز (T1 داخله، T2 خارجه) والنقائل (M0، M1) تتجمع في مراحل IA وIB وIIA وIIB وIII. ويربط المرحلة بهامش الاستئصال المطلوب. لا يشمل أورام نخاع العظم (اللمفوما والورم النقوي وEwing) أو أورام الجمجمة. الأورام الحميدة تُدرج منفصلة: كامنة (1) ونشطة (2) وعدوانية (3).' },
+      grades: [
+        ['IA', 'Low-grade (G1), intracompartmental (T1), no metastases', 'منخفضة الدرجة (G1)، داخل الحيز (T1)، بلا نقائل'],
+        ['IB', 'Low-grade (G1), extracompartmental (T2), no metastases', 'منخفضة الدرجة (G1)، خارج الحيز (T2)، بلا نقائل'],
+        ['IIA', 'High-grade (G2), intracompartmental (T1), no metastases', 'عالية الدرجة (G2)، داخل الحيز (T1)، بلا نقائل'],
+        ['IIB', 'High-grade (G2), extracompartmental (T2), no metastases', 'عالية الدرجة (G2)، خارج الحيز (T2)، بلا نقائل'],
+        ['III', 'Any grade, any site, with regional or distant metastases (M1)', 'أي درجة وأي موضع مع نقائل موضعية أو بعيدة (M1)'],
+        ['B1', 'Benign, latent: well-demarcated margin, inactive', 'حميدة كامنة: حدود واضحة، غير نشطة'],
+        ['B2', 'Benign, active: growing, may expand the cortex', 'حميدة نشطة: نامية، قد توسع القشرة'],
+        ['B3', 'Benign, aggressive: breaches the cortex into soft tissue', 'حميدة عدوانية: تخترق القشرة إلى الأنسجة الرخوة']
+      ],
+      verify: V(2, 'Stages IA to III with the G, T and M components agree between the original 1980 paper (Enneking, Spanier and Goodman, Clin Orthop Relat Res 153:106-120, Table 3) and Radiopaedia (Enneking surgical staging system). The benign latent/active/aggressive categories are from the same 1980 paper and the Classifications in Brief review (PMC2882012).', 'المراحل IA إلى III بمكوناتها G وT وM متفقة بين الورقة الأصلية لعام ١٩٨٠ (الجدول 3) وRadiopaedia. فئات الحميدة كامنة/نشطة/عدوانية من الورقة نفسها ومن مراجعة Classifications in Brief.'),
+      sources: [
+        { t: 'Enneking WF et al. A system for the surgical staging of musculoskeletal sarcoma. Clin Orthop Relat Res 1980;153:106-20', u: 'https://www.ortho.ufl.edu/sites/default/files/2023-10/Enneking-Staging-1980.pdf' },
+        { t: 'Radiopaedia: Enneking surgical staging system', u: 'https://radiopaedia.org/articles/enneking-surgical-staging-system' }
+      ]
+    },
+    {
+      id: 'seddonsunderland', region: 'general',
+      name: { en: 'Seddon and Sunderland classification (peripheral nerve injury)', ar: 'تصنيف سيدون وسندرلاند (إصابات الأعصاب الطرفية)' },
+      note: { en: 'Seddon (1943) gives three grades; Sunderland (1951) refines them into five degrees by which connective tissue layers are injured, and that layering drives the prognosis and the timing of repair. Grade I and II injuries recover spontaneously; grade IV and V do not and need surgery. MacKinnon and Dellon later added a grade VI for mixed injuries along the same nerve.',
+              ar: 'يذكر سيدون (١٩٤٣) ثلاث درجات؛ ويفصلها سندرلاند (١٩٥١) إلى خمس درجات بحسب طبقات النسيج الضام المصابة، وتلك الطبقات توجه الإنذار وتوقيت الإصلاح. الدرجتان I وII تشفيان تلقائيًا؛ والدرجتان IV وV لا تشفيان وتحتاجان جراحة. أضاف MacKinnon وDellon لاحقًا درجة VI للإصابات المختلطة على طول العصب نفسه.' },
+      grades: [
+        ['I', 'Neurapraxia: focal demyelination, conduction block, connective tissues intact; recovery in days to 12 weeks', 'خدار عصبي: إزالة ميالين بؤرية وحصار توصيل مع سلامة النسيج الضام؛ يشفى خلال أيام إلى ١٢ أسبوعًا'],
+        ['II', 'Axonotmesis: axon damaged, endoneurium intact; Wallerian degeneration but orderly regrowth, usually good recovery', 'انقطاع المحور: المحور مصاب والغلاف العصبي الداخلي سليم؛ تنكس والري مع إعادة نمو منتظمة وشفاء جيد عادة'],
+        ['III', 'Axon and endoneurium damaged, perineurium intact; misdirected regrowth, incomplete recovery; may need surgery', 'المحور والغلاف الداخلي مصابان والغلاف الحزمي سليم؛ إعادة نمو موجهة خطأ وشفاء ناقص؛ وقد تحتاج جراحة'],
+        ['IV', 'Axon, endoneurium and perineurium damaged, epineurium intact (in-continuity neuroma); no useful recovery without surgery', 'المحور والغلافان الداخلي والحزمي مصابة والغلاف الخارجي سليم (ورم عصبي متصل)؛ لا شفاء نافع دون جراحة'],
+        ['V', 'Neurotmesis: complete nerve transection; no recovery without repair', 'انقطاع العصب التام: لا شفاء دون إصلاح'],
+        ['VI', 'Mixed grades along the same nerve (MacKinnon-Dellon addition)', 'درجات مختلطة على طول العصب نفسه (إضافة MacKinnon-Dellon)']
+      ],
+      verify: V(2, 'The Seddon-to-Sunderland mapping and all five degrees plus the MacKinnon-Dellon grade VI agree between PMC4408553 (Peripheral Nerve Trauma: Mechanisms of Injury and Recovery, Table 2) and PMC4126136 (Peripheral nerve injury grading on MR neurography), including which connective tissue layer is lost at each degree.', 'المقابلة بين سيدون وسندرلاند والدرجات الخمس ودرجة MacKinnon-Dellon VI متفقة بين PMC4408553 (الجدول 2) وPMC4126136، بما في ذلك طبقة النسيج الضام المفقودة في كل درجة.'),
+      sources: [
+        { t: 'Peripheral Nerve Trauma: Mechanisms of Injury and Recovery (Table 2)', u: PMC('PMC4408553') },
+        { t: 'Peripheral nerve injury grading simplified on MR neurography (Indian J Radiol Imaging 2014)', u: PMC('PMC4126136') }
+      ]
+    },
+    {
+      id: 'asia', region: 'spine',
+      name: { en: 'ASIA Impairment Scale (spinal cord injury)', ar: 'مقياس ASIA للقصور (إصابة الحبل الشوكي)' },
+      note: { en: 'AIS A to E from the International Standards for Neurological Classification of Spinal Cord Injury. The sacral segments S4-S5 decide complete versus incomplete: any sacral sensory sparing (light touch, pin prick, deep anal pressure) or voluntary anal contraction makes the injury incomplete. Grade C versus D hinges on whether half the key muscles below the level reach grade 3 power.',
+              ar: 'AIS من A إلى E من المعايير الدولية للتصنيف العصبي لإصابة الحبل الشوكي. المقاطع العجزية S4-S5 هي ما يفصل الكامل عن الناقص: أي إحساس عجزي محفوظ (لمس خفيف أو وخز دبوس أو ضغط شرجي عميق) أو انقباض شرجي إرادي يجعل الإصابة ناقصة. الفرق بين C وD يقوم على بلوغ نصف العضلات المفتاحية تحت المستوى قوة درجة ٣.' },
+      grades: [
+        ['A', 'Complete: no motor or sensory function in the sacral segments S4-S5', 'كاملة: لا وظيفة حركية أو حسية في المقاطع العجزية S4-S5'],
+        ['B', 'Incomplete: sensory but not motor function preserved below the neurological level, including S4-S5', 'ناقصة: وظيفة حسية دون حركية محفوظة تحت المستوى العصبي بما فيها S4-S5'],
+        ['C', 'Incomplete: motor function preserved below the level; more than half of key muscles below the level grade under 3', 'ناقصة: وظيفة حركية محفوظة تحت المستوى؛ وأكثر من نصف العضلات المفتاحية تحت المستوى أقل من درجة ٣'],
+        ['D', 'Incomplete: motor function preserved below the level; at least half of key muscles below the level grade 3 or more', 'ناقصة: وظيفة حركية محفوظة تحت المستوى؛ ونصف العضلات المفتاحية تحت المستوى على الأقل درجة ٣ فأكثر'],
+        ['E', 'Normal: motor and sensory function normal', 'طبيعية: الوظيفة الحركية والحسية طبيعية']
+      ],
+      verify: V(2, 'The five AIS grades and their definitions agree between the MSD Manual spinal injury impairment scale table and the NICHD spinal cord injury page; both follow the ASIA/ISCoS International Standards (2019 revision, PMC8152171).', 'درجات AIS الخمس وتعريفاتها متفقة بين جدول MSD Manual وصفحة NICHD؛ وكلاهما يتبع المعايير الدولية ASIA/ISCoS (مراجعة ٢٠١٩).'),
+      sources: [
+        { t: 'MSD Manual Professional: Spinal Injury Impairment Scale (ASIA/ISCoS)', u: 'https://www.msdmanuals.com/professional/multimedia/table/spinal-injury-impairment-scale' },
+        { t: 'NICHD: How is spinal cord injury diagnosed (AIS grades)', u: 'https://www.nichd.nih.gov/health/topics/spinalinjury/conditioninfo/diagnosed' }
+      ]
+    },
+    {
+      id: 'steinberg', region: 'hip',
+      name: { en: 'Steinberg (University of Pennsylvania) staging (osteonecrosis of the femoral head)', ar: 'تدريج ستاينبرغ (جامعة بنسلفانيا) لتنخر رأس عظمة الفخذ' },
+      note: { en: 'Adds extent to stage: stages I to V are subclassified A (mild, under 15 percent head involvement), B (moderate, 15 to 30 percent) and C (severe, over 30 percent); stage IV uses surface collapse and depression depth (under 2 mm mild, 2 to 4 moderate, over 4 severe). More detail than Ficat or ARCO, at the cost of more measurement work.',
+              ar: 'يضيف الامتداد إلى المرحلة: المراحل I إلى V تُقسم A (خفيف، إصابة أقل من ١٥٪ من الرأس) وB (متوسط، ١٥ إلى ٣٠٪) وC (شديد، أكثر من ٣٠٪)؛ والمرحلة IV تستخدم انهيار السطح وعمق الانخساف (أقل من ٢ ملم خفيف، ٢ إلى ٤ متوسط، أكثر من ٤ شديد). أدق من Ficat وARCO على حساب جهد قياس أكبر.' },
+      grades: [
+        ['0', 'Normal or non-diagnostic radiograph, MRI and bone scan in an at-risk hip', 'أشعة ورنين ومسح عظمي طبيعية أو غير مميزة في ورك معرض للخطر'],
+        ['I', 'Normal radiograph; abnormal bone scan or MRI', 'أشعة طبيعية؛ مسح عظمي أو رنين غير طبيعي'],
+        ['II', 'Cystic and sclerotic changes in the femoral head', 'تغيرات كيسية وتصلبية في رأس الفخذ'],
+        ['III', 'Subchondral lucency or crescent sign (subchondral collapse)', 'صفاء تحت الغضروف أو علامة الهلال (انهيار تحت الغضروف)'],
+        ['IV', 'Flattening of the femoral head (depression: mild under 2 mm, moderate 2 to 4 mm, severe over 4 mm)', 'تسطح رأس الفخذ (الانخساف: خفيف أقل من ٢ ملم، متوسط ٢ إلى ٤، شديد أكثر من ٤)'],
+        ['V', 'Joint space narrowing with or without acetabular involvement', 'تضيق المسافة المفصلية مع إصابة الحُق أو دونها'],
+        ['VI', 'Advanced degenerative changes', 'تغيرات تنكسية متقدمة']
+      ],
+      verify: V(2, 'Stages 0 to VI agree between Radiopaedia (Steinberg staging of osteonecrosis of the femoral head) and StatPearls Table 3 (Steinberg staging system, Osteonecrosis Imaging). The A/B/C extent subclassification is detailed by Radiopaedia from the Steinberg system; StatPearls lists the stages without the subclassification and does not contradict it.', 'المراحل 0 إلى VI متفقة بين Radiopaedia والجدول 3 في StatPearls. التقسيم الفرعي A/B/C مفصل في Radiopaedia عن نظام ستاينبرغ؛ ويسرد StatPearls المراحل دون التقسيم الفرعي دون أن يناقضه.'),
+      sources: [
+        { t: 'Radiopaedia: Steinberg staging of osteonecrosis of the femoral head', u: 'https://radiopaedia.org/articles/steinberg-staging-of-osteonecrosis-of-the-femoral-head' },
+        { t: 'StatPearls: Osteonecrosis Imaging, Table 3 (Steinberg staging)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK604199/table/article-155093.table2/' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
@@ -1548,7 +1626,8 @@
       paeds: { en: 'Paediatric', ar: 'الأطفال' },
       pelvis: { en: 'Pelvis', ar: 'الحوض' },
       spine: { en: 'Spine', ar: 'العمود الفقري' },
-      leg: { en: 'Tibia and fibula', ar: 'الساق (الظنبوب والشظية)' }
+      leg: { en: 'Tibia and fibula', ar: 'الساق (الظنبوب والشظية)' },
+      general: { en: 'General (tumour, nerve, other)', ar: 'عام (أورام وأعصاب وغيرها)' }
     }
   };
 })(typeof window !== 'undefined' ? window : globalThis);
