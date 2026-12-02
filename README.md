@@ -1,0 +1,38 @@
+# Ortho Toolkit
+
+Free, open-source orthopaedic scores, decision rules and classifications. English and Arabic (one language per screen). Opens from a plain link on any phone, no install, works offline after the first load.
+
+**Live site:** https://ahmedeidmansy.github.io/ortho-toolkit/
+
+Author: Ahmed Mansy ([@ahmedeidmansy](https://github.com/ahmedeidmansy)). Licence: MIT.
+
+> For education and reference only. Not a substitute for clinical judgment. Always check the original source. The site collects and stores no data: everything runs in your browser.
+
+## What is included
+
+**Calculators** (tick or enter each item, get the total and the published interpretation):
+Mirels score, MESS, Kocher criteria (paediatric hip), Ottawa ankle rules, QuickDASH, Oswestry Disability Index.
+
+**Classifications** (tap a type to see it): Garden, Pauwels, Vancouver (periprosthetic femur), Gustilo-Anderson, Schatzker, Kellgren-Lawrence, Lauge-Hansen, Hawkins, Sanders, Mason, Neer (fragment definition), Lichtman, Gartland, Salter-Harris, Young-Burgess (overview).
+
+Every item lists its sources in the page. See [SOURCES.md](SOURCES.md) for the full list and for what was left out and why.
+
+## Rules for content
+
+- Each item comes from a published source, listed per item. No content from memory alone.
+- Formula and source are shown. No dosing or treatment advice.
+- No patient data, ever.
+- Questionnaire wording (QuickDASH, ODI) is not reproduced. The calculators take the item scores from the completed form.
+
+## Run locally
+
+```
+python3 -m http.server 8000     # then open http://localhost:8000
+node test/calc.test.js          # calculator tests
+```
+
+Plain HTML, CSS and JavaScript. No build step.
+
+## Contributing
+
+Pull requests are welcome. A new item needs a citable source (original paper or a standard reference) and the same item in Arabic. For calculators, add tests in `test/calc.test.js`.
