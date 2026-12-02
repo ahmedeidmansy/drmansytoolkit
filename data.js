@@ -126,7 +126,7 @@
         ['SER 2', 'Stage 2: oblique or spiral fracture of the distal fibula', 'المرحلة ٢: كسر مائل أو لولبي في الشظية السفلية'],
         ['SER 3', 'Stage 3: injury of the posterior inferior tibiofibular ligament or avulsion of the posterior malleolus', 'المرحلة ٣: إصابة الرباط الظنبوبي الشظوي الخلفي السفلي أو اقتلاع الكعب الخلفي'],
         ['SER 4', 'Stage 4: medial malleolus fracture or deltoid ligament injury', 'المرحلة ٤: كسر الكعب الإنسي أو إصابة الرباط الدالي'],
-        ['SAD 1', 'Supination adduction, stage 1: transverse fracture of the distal fibula', 'استلقاء مع تقريب، المرحلة ١: كسر مستعرض في الشظية السفلية'],
+        ['SAD 1', 'Supination adduction, stage 1: transverse (avulsion) fracture of the distal fibula below the syndesmosis, or rupture of the lateral collateral ligaments', 'استلقاء مع تقريب، المرحلة ١: كسر مستعرض (اقتلاعي) في الشظية السفلية تحت النقير، أو تمزق الأربطة الجانبية الوحشية'],
         ['SAD 2', 'Stage 2: vertical fracture of the medial malleolus', 'المرحلة ٢: كسر رأسي في الكعب الإنسي'],
         ['PER 1', 'Pronation external rotation, stage 1: medial malleolus fracture or deltoid ligament injury', 'انبطاح مع دوران خارجي، المرحلة ١: كسر الكعب الإنسي أو إصابة الرباط الدالي'],
         ['PER 2', 'Stage 2: injury of the anterior inferior tibiofibular ligament', 'المرحلة ٢: إصابة الرباط الظنبوبي الشظوي الأمامي السفلي'],
@@ -136,10 +136,11 @@
         ['PAB 2', 'Stage 2: injury of the anterior inferior tibiofibular ligament', 'المرحلة ٢: إصابة الرباط الظنبوبي الشظوي الأمامي السفلي'],
         ['PAB 3', 'Stage 3: transverse or comminuted fibula fracture above the tibial plafond', 'المرحلة ٣: كسر مستعرض أو مفتت في الشظية فوق سقف الظنبوب']
       ],
-      verify: V(1, 'The two sources agree on the supination-external rotation and pronation-external rotation sequences in outline but differ on some stages: supination-adduction stage 1, pronation-abduction stages 2 and 3, and pronation-external rotation stage 3 and 4 details. Not treated as verified. Check an original or textbook table before relying on a stage detail.', 'يتفق المصدران في الإطار العام لتسلسلي الدوران الخارجي لكنهما يختلفان في بعض المراحل: الكب-التقريب المرحلة 1 والكب-الإبعاد المرحلتان 2 و3 وتفاصيل الكب مع الدوران الخارجي. غير موثق. راجع الأصل أو جدولًا مرجعيًا قبل الاعتماد على تفصيل مرحلة.'),
+      verify: V(2, 'Every stage shown agrees between the Classifications in Brief review (PMC4562928, 2015) and LITFL, whose tables reproduce Lauge-Hansen 1950 (stage 1 supination-adduction as a lateral ligament rupture or transverse lateral malleolus fracture below the syndesmosis; pronation-abduction stage 2 AITFL and stage 3 transverse or comminuted fibula above the plafond; pronation-external rotation stages as listed). Radiopaedia differs on a few stage details (supination-adduction stage 1 wording and some pronation stage groupings); where it differs, the wording of the two agreeing sources is shown. Lauge-Hansen described a fifth category (pronation-dorsiflexion), not listed here. LITFL and the review both note reproducibility limits: some fractures do not fit the model and the true foot position is often uncertain.', 'كل مرحلة معروضة متفقة بين مراجعة Classifications in Brief (PMC4562928 لعام 2015) وLITFL اللذين ينقلان جداول Lauge-Hansen الأصلية لعام 1950 (الكب-التقريب المرحلة 1: تمزق الرباط الجانبي أو كسر مستعرض بالكعب الوحشي تحت النقير؛ الكب-الإبعاد المرحلة 2: الرباط الظنبوبي الشظوي الأمامي، والمرحلة 3: كسر شظوي مستعرض أو مفتت فوق السقف؛ ومراحل الانبطاح مع الدوران الخارجي كما هي مدرجة). يختلف Radiopaedia في بعض تفاصيل المراحل (صياغة الكب-التقريب المرحلة 1 وبعض تجميعات مراحل الانبطاح)؛ وعند الاختلاف تُعرض صياغة المصدرين المتفقين. وصف Lauge-Hansen فئة خامسة (الانبطاح مع الثني الظهري) غير مدرجة هنا. يشير LITFL والمراجعة إلى حدود الثبات: بعض الكسور لا تنطبق على النموذج ووضع القدم الحقيقي غير مؤكد غالبًا.'),
       sources: [
         { t: 'Lauge-Hansen Classification of Ankle Fractures. ' + CIB + ' 2015', u: PMC('PMC4562928') },
-        { t: 'Radiopaedia: Lauge-Hansen classification of ankle injury (stage details differ in places)', u: 'https://radiopaedia.org/articles/lauge-hansen-classification-of-ankle-injury' }
+        { t: 'LITFL: Lauge-Hansen classification of ankle injury (reproduces the 1950 tables)', u: 'https://litfl.com/lauge-hansen-classification-of-ankle-injury/' },
+        { t: 'Radiopaedia: Lauge-Hansen classification of ankle injury (differs on some stage details - see verification)', u: 'https://radiopaedia.org/articles/lauge-hansen-classification-of-ankle-injury' }
       ]
     },
     {
