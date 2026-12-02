@@ -39,6 +39,8 @@ DAS28-ESR (das-score.nl two pages, Merck Manual calculator citing Aletaha 2005; 
 
 Insall-Salvati ratio (Radiopaedia, PMC9397114, Scientific Reports 2024 table). Caton-Deschamps is on the Not yet verified page: cut-offs conflict.
 
+Glasgow Coma Scale (Merck Manual, StatPearls, University of Ulster standard).
+
 ## Re-audit of the first six (2 Dec 2026)
 
 - MESS: point values agree in four sources. Ischaemia wording now follows the Johansen 1990 Table II transcription. Threshold "7 or more". Low sensitivity in the Bosse 2001 prospective study is now stated beside the result.

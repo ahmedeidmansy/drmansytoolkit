@@ -603,6 +603,30 @@
     ]
   }); prep(defs[defs.length - 1]);
 
+  defs.push({
+    id: 'gcs', area: 'trauma',
+    name: { en: 'Glasgow Coma Scale', ar: 'مقياس غلاسكو للغيبوبة' },
+    intro: { en: 'Eye, verbal and motor response, total 3 to 15. For adults and for children over 5 years. Choose the best response observed.', ar: 'الاستجابة العينية واللفظية والحركية، المجموع من ٣ إلى ١٥. للبالغين وللأطفال فوق ٥ سنوات. اختر أفضل استجابة ملاحظة.' },
+    fields: [
+      { id: 'e', label: { en: 'Eye opening', ar: 'فتح العينين' }, opts: [opt(4, 'Spontaneous', 'تلقائي'), opt(3, 'To verbal command', 'للأمر اللفظي'), opt(2, 'To pain', 'للألم'), opt(1, 'None', 'لا يوجد')] },
+      { id: 'v', label: { en: 'Verbal response', ar: 'الاستجابة اللفظية' }, opts: [opt(5, 'Oriented', 'متوجه'), opt(4, 'Confused', 'مشوش'), opt(3, 'Inappropriate words', 'كلمات غير مناسبة'), opt(2, 'Incomprehensible sounds', 'أصوات غير مفهومة'), opt(1, 'None', 'لا يوجد')] },
+      { id: 'm', label: { en: 'Motor response', ar: 'الاستجابة الحركية' }, opts: [opt(6, 'Obeys commands', 'يطيع الأوامر'), opt(5, 'Localises pain', 'يحدد موضع الألم'), opt(4, 'Withdraws from pain', 'ينسحب من الألم'), opt(3, 'Abnormal flexion (decorticate)', 'ثني غير طبيعي'), opt(2, 'Extension (decerebrate)', 'بسط غير طبيعي'), opt(1, 'None', 'لا يوجد')] }
+    ],
+    bands: [
+      { min: 3, max: 8, en: '3 to 8: severe. (Merck Manual: scores below 8 are typically regarded as coma.)', ar: '٣ إلى ٨: شديد. (Merck Manual: الدرجات أقل من ٨ تُعد غيبوبة عادةً.)' },
+      { min: 9, max: 12, en: '9 to 12: moderate.', ar: '٩ إلى ١٢: متوسط.' },
+      { min: 13, max: 15, en: '13 to 15: mild.', ar: '١٣ إلى ١٥: خفيف.' }
+    ],
+    note: { en: 'If the patient cannot give a verbal response (for example intubated), this total is not valid: record the eye and motor scores and mark verbal as not testable. In young children use a paediatric version. Do not use the total alone to decide on imaging or surgery.', ar: 'إذا تعذرت الاستجابة اللفظية (مثل المريض المنبوب) فلا يصح هذا المجموع: سجّل درجتي العين والحركة وعلّم اللفظي بأنه غير قابل للتقييم. للأطفال الصغار استخدم نسخة الأطفال. لا تعتمد على المجموع وحده لقرار التصوير أو الجراحة.' },
+    examples: [ { vals: { e: 4, v: 5, m: 6 }, total: 15 }, { vals: { e: 1, v: 1, m: 1 }, total: 3 }, { vals: { e: 3, v: 4, m: 5 }, total: 12 }, { vals: { e: 2, v: 2, m: 4 }, total: 8 } ],
+    verify: { level: 3, en: 'All 14 response descriptors and scores agree in three sources: Merck Manual Professional table, StatPearls (NBK513298), and the University of Ulster international standard document (GCS standard, post peer review). The severity bands 3 to 8, 9 to 12, 13 to 15 appear in StatPearls and the Ulster document; Merck words it as below 8 for coma, shown above. The advice about intubated and young patients is from StatPearls.', ar: 'الأوصاف الأربعة عشر ودرجاتها متفقة في ثلاثة مصادر: جدول Merck Manual Professional وStatPearls (NBK513298) ووثيقة المعيار الدولي من جامعة أولستر. نطاقات الشدة ٣ إلى ٨ و٩ إلى ١٢ و١٣ إلى ١٥ في StatPearls ووثيقة أولستر؛ وMerck يصيغها "أقل من ٨" للغيبوبة كما يظهر أعلاه. نصيحة المرضى المنبوبين والصغار من StatPearls.' },
+    sources: [
+      { t: 'Merck Manual Professional: Glasgow Coma Scale table', u: 'https://www.merckmanuals.com/professional/multimedia/table/glasgow-coma-scale' },
+      { t: 'StatPearls: Glasgow Coma Scale (NBK513298)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK513298/' },
+      { t: 'University of Ulster: The Glasgow Coma Scale, an international standard for education and practice', u: 'https://pure.ulster.ac.uk/ws/portalfiles/portal/219907921/GCS_Standard_post_peer_review_2_.pdf' }
+    ]
+  });
+
   S.pending = [
     { name: { en: 'Caton-Deschamps index (patella height)', ar: 'مؤشر Caton-Deschamps (ارتفاع الرضفة)' },
       note: { en: 'Published cut-offs conflict between sources (0.6 to 1.3 normal in one, alta at 1.2 or more in another); original paper not opened.', ar: 'الحدود المنشورة متضاربة بين المصادر (طبيعي ٠٫٦ إلى ١٫٣ في أحدها والعالية ١٫٢ أو أكثر في آخر)؛ لم تُفتح الورقة الأصلية.' } },
