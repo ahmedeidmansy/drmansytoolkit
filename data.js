@@ -1034,9 +1034,11 @@
         ['3A', 'Superolateral migration over 2 cm, moderate ischial lysis', 'هجرة علوية وحشية أكثر من ٢ سم مع تآكل إسك متوسط'],
         ['3B', 'Superomedial migration over 2 cm, severe lysis, Kohler line disrupted', 'هجرة علوية إنسية أكثر من ٢ سم مع تآكل شديد وانقطاع خط كولر']
       ],
-      verify: V(1, 'Read from one source (Classifications/review table, PMC3792247, adapted from J Am Acad Orthop Surg 2013;21:128). Second source not yet retrieved. Single source. Original: Paprosky et al., J Arthroplasty 1994.', 'من مصدر واحد (PMC3792247). لم يُسترجع مصدر ثانٍ. مصدر واحد. الأصل: Paprosky وآخرون 1994.'),
+      verify: V(2, 'The type pattern (1; 2A superior migration; 2B superolateral; 2C medial wall; 3A and 3B progressive superior rim deficiency) agrees between PMC3792247, a copy of the original Paprosky paper (J Arthroplasty 1994) and PMC3676616. The numeric migration cut-offs (2 cm) and the lysis wording come from PMC3792247 only; check them in the original table.', 'نمط الأنواع (1 وA2 وB2 وC2 و3A و3B) متفق بين PMC3792247 ونسخة من ورقة Paprosky الأصلية وPMC3676616. حدود الهجرة الرقمية (٢ سم) وصياغة التآكل من PMC3792247 فقط؛ راجع الجدول الأصلي.'),
       sources: [
-        { t: 'Acetabular bone loss review table, Paprosky classification (PMC3792247)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3792247/' }
+        { t: 'Acetabular bone loss review table, Paprosky classification (PMC3792247)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3792247/' },
+        { t: 'Paprosky WG et al. Acetabular defect classification and surgical reconstruction in revision arthroplasty (original description, copy)', u: 'https://rlhots.com/wp-content/uploads/2015/09/Acetabular-defect-classification-and-surgical-reconstruction-in-revision-arthroplasty.pdf' },
+        { t: 'PMC3676616: Radiographic scoring guide based on the Paprosky system', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3676616/' }
       ]
     },
     {
