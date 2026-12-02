@@ -576,6 +576,50 @@
         { t: 'Intertrochanteric fracture: relevant anatomy and classification. Int J Orthop Surg (2022)', u: 'https://journals.lww.com/iots/fulltext/2022/30020/intertrochanteric_fracture__relevant_anatomy_and.4.aspx' },
         { t: 'Jensen JS. Classification of trochanteric fractures. Acta Orthop Scand 1980;51:803-810', u: 'https://doi.org/10.3109/17453678008990877' }
       ]
+    },
+    {
+      id: 'aodistalhumerus', region: 'upper',
+      name: { en: 'AO/OTA 13 (distal humerus fracture)', ar: 'AO/OTA 13 (كسر العضد السفلي)' },
+      note: { en: 'Type and group level only. Subgroups (for example 13A2.1 spiral) exist in the compendium and are not listed here.', ar: 'مستوى النوع والمجموعة فقط. الأنواع الفرعية (مثل 13A2.1 حلزوني) موجودة في الدليل وغير مدرجة هنا.' },
+      grades: [
+        ['13A', 'Extra-articular. A1 avulsion (lateral or medial epicondyle); A2 simple (spiral, oblique, transverse); A3 wedge or multifragmentary', 'خارج المفصل. A1 قلع (اللقيمة الوحشية أو الإنسية)؛ A2 بسيط (حلزوني، مائل، مستعرض)؛ A3 إسفيني أو متعدد القطع'],
+        ['13B', 'Partial articular (the rest of the joint stays attached to the shaft). B1 lateral sagittal; B2 medial sagittal; B3 frontal (coronal)', 'مفصلي جزئي (باقي المفصل متصل بالجسم). B1 سهمي وحشي؛ B2 سهمي إنسي؛ B3 أمامي (إكليلي)'],
+        ['13C', 'Complete articular (articular surface separated from the shaft). C1 simple articular and metaphyseal; C2 simple articular with fragmentary metaphysis; C3 multifragmentary articular', 'مفصلي كامل (السطح المفصلي منفصل عن الجسم). C1 بسيط مفصلي ومشاشي؛ C2 مفصلي بسيط مع تفتت مشاشي؛ C3 مفصلي متعدد القطع']
+      ],
+      verify: V(2, 'Two sources agree: the AO/OTA Fracture and Dislocation Classification Compendium 2018 (J Orthop Trauma 2018;32:S1) and Radiopaedia (AO/OTA classification of distal humeral fractures). Group wording is shortened.', 'مصدران متفقان: دليل AO/OTA لعام 2018 وRadiopaedia. صياغة المجموعات مختصرة.'),
+      sources: [
+        { t: 'AO/OTA Fracture and Dislocation Classification Compendium 2018', u: 'https://online.ao-alliance.org/images/PDF/AO_OTA_Classification/AOOTA_Classification_2018_Compendium.pdf' },
+        { t: 'Radiopaedia: AO/OTA classification of distal humeral fractures', u: 'https://radiopaedia.org/articles/aoota-classification-of-distal-humeral-fractures' }
+      ]
+    },
+    {
+      id: 'aodistalfemur', region: 'hip',
+      name: { en: 'AO/OTA 33 (distal femur fracture)', ar: 'AO/OTA 33 (كسر الفخذ السفلي)' },
+      note: { en: 'Type and group level only.', ar: 'مستوى النوع والمجموعة فقط.' },
+      grades: [
+        ['33A', 'Extra-articular. A1 avulsion; A2 simple; A3 wedge or multifragmentary (intact or fragmentary wedge)', 'خارج المفصل. A1 قلع؛ A2 بسيط؛ A3 إسفيني أو متعدد القطع (إسفين سليم أو مفتت)'],
+        ['33B', 'Partial articular. B1 lateral sagittal; B2 medial sagittal; B3 frontal (coronal)', 'مفصلي جزئي. B1 سهمي وحشي؛ B2 سهمي إنسي؛ B3 أمامي (إكليلي)'],
+        ['33C', 'Complete articular. C1 simple articular; C2 simple articular with fragmentary metaphyseal component; C3 multifragmentary articular', 'مفصلي كامل. C1 مفصلي بسيط؛ C2 مفصلي بسيط مع تفتت مشاشي؛ C3 مفصلي متعدد القطع']
+      ],
+      verify: V(1, 'Read from Radiopaedia (AO/OTA classification of distal femur fractures). The AO/OTA 2018 compendium is the original; its distal femur pages were not extracted here, so it is single source for now.', 'من Radiopaedia. الأصل دليل AO/OTA 2018 لكن لم تُستخرج صفحاته الخاصة بالفخذ السفلي، فيبقى مصدرًا واحدًا حاليًا.'),
+      sources: [
+        { t: 'Radiopaedia: AO/OTA classification of distal femur fractures', u: 'https://radiopaedia.org/articles/aoota-classification-of-distal-femur-fractures' },
+        { t: 'AO/OTA Fracture and Dislocation Classification Compendium 2018 (not yet read for this segment)', u: 'https://online.ao-alliance.org/images/PDF/AO_OTA_Classification/AOOTA_Classification_2018_Compendium.pdf' }
+      ]
+    },
+    {
+      id: 'aohumshaft', region: 'upper',
+      name: { en: 'AO/OTA 12 (humeral shaft fracture)', ar: 'AO/OTA 12 (كسر جسم العضد)' },
+      note: { en: 'Type and the first-level groups only.', ar: 'مستوى النوع والمجموعات الأولى فقط.' },
+      grades: [
+        ['12A', 'Simple fracture: spiral (12A1), oblique 30 degrees or more (12A2), transverse under 30 degrees (12A3)', 'كسر بسيط: حلزوني (12A1)، مائل ٣٠ درجة أو أكثر (12A2)، مستعرض أقل من ٣٠ درجة (12A3)'],
+        ['12B', 'Wedge fracture: intact wedge (12B2) or fragmentary wedge (12B3)', 'كسر إسفيني: إسفين سليم (12B2) أو إسفين مفتت (12B3)'],
+        ['12C', 'Multifragmentary fracture, including fragmentary segmental (12C3)', 'كسر متعدد القطع، ويشمل المقطعي المفتت (12C3)']
+      ],
+      verify: V(1, 'Read from the AO/OTA 2018 compendium only (text extraction was partial, so group 12B1 and 12C1 to 12C2 descriptions are not shown). Single source.', 'من دليل AO/OTA 2018 فقط (الاستخراج النصي جزئي لذا لا تظهر أوصاف 12B1 و12C1 إلى 12C2). مصدر واحد.'),
+      sources: [
+        { t: 'AO/OTA Fracture and Dislocation Classification Compendium 2018', u: 'https://online.ao-alliance.org/images/PDF/AO_OTA_Classification/AOOTA_Classification_2018_Compendium.pdf' }
+      ]
     }
   ];
 
