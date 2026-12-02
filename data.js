@@ -1437,6 +1437,43 @@
         { t: "Wheeless' Textbook of Orthopaedics: Seinsheimer's classification of subtrochanteric fractures", u: 'https://www.wheelessonline.com/bones/seinsheimers-classification-of-subtrochanteric-frxs/' }
       ]
     },
+    {
+      id: 'ideberg', region: 'upper',
+      name: { en: 'Ideberg classification (glenoid fossa fracture)', ar: 'تصنيف أيدبرغ (كسر الحفرة الحقابية للوح الكتف)' },
+      note: { en: 'Descriptive system from 1984 (plain films), now assessed on CT and expanded by Goss and Mayo. It does not directly direct treatment or prognosis; associated head, brachial plexus, thoracic and humeral injuries are common and should be looked for.',
+              ar: 'نظام وصفي من ١٩٨٤ (أشعة بسيطة)، يُقيَّم الآن بالمقطعية ووسّعه Goss وMayo. لا يوجه العلاج أو الإنذار مباشرة؛ وتكثر الإصابات المصاحبة في الرأس والضفيرة العضدية والصدر والعضد ويجب البحث عنها.' },
+      grades: [
+        ['Ia', 'Avulsion fracture of the anterior glenoid rim', 'كسر اقتلاعي في الحافة الأمامية للحفرة الحقابية'],
+        ['Ib', 'Avulsion fracture of the posterior glenoid rim', 'كسر اقتلاعي في الحافة الخلفية للحفرة الحقابية'],
+        ['II', 'Fracture line through the glenoid fossa exiting the scapula laterally', 'خط الكسر يعبر الحفرة الحقابية ويخرج من لوح الكتف وحشيًا'],
+        ['III', 'Fracture line through the glenoid fossa exiting the scapula superiorly', 'خط الكسر يعبر الحفرة الحقابية ويخرج من لوح الكتف علويًا'],
+        ['IV', 'Fracture line through the glenoid fossa exiting the scapula medially', 'خط الكسر يعبر الحفرة الحقابية ويخرج من لوح الكتف إنسيًا'],
+        ['V', 'Combinations: Va = II + IV, Vb = III + IV, Vc = II + III + IV', 'تراكيب: Va = II + IV، وVb = III + IV، وVc = II + III + IV'],
+        ['VI', 'Severe comminution of the articular surface', 'تفتت شديد في السطح المفصلي']
+      ],
+      verify: V(2, 'The six types and their subdivisions agree between Radiopaedia (Ideberg classification of glenoid fractures) and StatPearls (Glenoid Fractures), including the rim avulsions of type I and the combinations of type V.', 'الأنواع الستة وتقسيماتها الفرعية متفقة بين Radiopaedia وStatPearls، بما في ذلك اقتلاعات الحافة في النوع I وتراكيب النوع V.'),
+      sources: [
+        { t: 'Radiopaedia: Ideberg classification of glenoid fractures', u: 'https://radiopaedia.org/articles/ideberg-classification-of-glenoid-fractures' },
+        { t: 'StatPearls: Glenoid Fractures', u: 'https://www.ncbi.nlm.nih.gov/books/NBK544326/' }
+      ]
+    },
+    {
+      id: 'russelltaylor', region: 'hip',
+      name: { en: 'Russell-Taylor classification (subtrochanteric femoral fracture)', ar: 'تصنيف راسل-تايلور (كسر عظمة الفخذ تحت المدورين)' },
+      note: { en: 'Built around two questions: is the piriformis fossa intact (type 1) or breached (type 2), and is the lesser trochanter and medial buttress intact (A) or not (B). It was designed when piriformis-entry nailing was the concern; with modern trochanteric-entry nails the implant choice matters less, but the stability questions still drive the plan.',
+              ar: 'مبني على سؤالين: هل حفرة الكمثرى سليمة (النوع 1) أم مخترقة (النوع 2)، وهل المدور الأصغر والدعامة الإنسية سليمان (A) أم لا (B). صُمم عندما كان دخول المسمار من حفرة الكمثرى هو الشاغل؛ ومع مسامير الدخول المدورية الحديثة قلّت أهمية اختيار الغرسة، لكن أسئلة الثبات ما زالت توجه الخطة.' },
+      grades: [
+        ['1A', 'Fracture below the lesser trochanter; piriformis fossa and lesser trochanter not involved', 'كسر دون المدور الأصغر؛ حفرة الكمثرى والمدور الأصغر غير متأثرين'],
+        ['1B', 'Piriformis fossa intact but the lesser trochanter is involved', 'حفرة الكمثرى سليمة مع إصابة المدور الأصغر'],
+        ['2A', 'Fracture extends into the piriformis fossa; the medial buttress (lesser trochanter region) is stable', 'امتداد الكسر إلى حفرة الكمثرى؛ والدعامة الإنسية (منطقة المدور الأصغر) مستقرة'],
+        ['2B', 'Fracture involves both the piriformis fossa and the lesser trochanter; no medial cortical stability', 'إصابة حفرة الكمثرى والمدور الأصغر معًا؛ ولا ثبات للقشرة الإنسية']
+      ],
+      verify: V(2, 'The core split (type 1 spares the piriformis fossa, type 2 breaches it) and the four subtypes agree between Classifications in Brief (Clin Orthop Relat Res 2019, PMC) and The Bone School subtrochanteric fracture page. The B subtype criterion is worded as lesser trochanter involvement and loss of medial buttress stability in the CIB and as comminution in The Bone School; the CIB wording is used here.', 'الانقسام الأساسي (النوع 1 لا يصيب حفرة الكمثرى والنوع 2 يخترقها) والأنواع الفرعية الأربعة متفقة بين Classifications in Brief (PMC) وصفحة The Bone School. معيار النوع الفرعي B مذكور بإصابة المدور الأصغر وفقدان ثبات الدعامة الإنسية في CIB وبالتفتت في The Bone School؛ واعتُمدت صياغة CIB هنا.'),
+      sources: [
+        { t: 'Russell-Taylor Classification of Subtrochanteric Hip Fracture. ' + CIB + ' 2019', u: PMC('PMC6345285') },
+        { t: 'The Bone School: Subtrochanteric fractures (Russell-Taylor)', u: 'https://www.boneschool.com/hip/hip-fractures/subtrochanteric-fractures' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
