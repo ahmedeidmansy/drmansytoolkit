@@ -8,7 +8,7 @@
       search: 'Search', calcs: 'Calculators', classes: 'Classifications', back: 'Back', source: 'Sources', reset: 'Reset',
       disclaimer: 'For education and reference only. Not a substitute for clinical judgment. Always check the original source. No patient data is collected or stored: everything runs on your device.',
       total: 'Total', result: 'Result', notAnswered: 'Not answered', pick: 'Tap a type to see it', selected: 'Selected',
-      author: 'Author: Ahmed Mansy (@ahmedeidmansy). MIT licence. Open source on GitHub.',
+      author: 'Author: @ahmedeidmansy. MIT licence. Open source on GitHub.',
       offline: 'Works offline after the first load.', noResults: 'No matches.', notCalc: 'Cannot calculate yet.',
       yes: 'Present', score: 'Score'
     },
@@ -17,7 +17,7 @@
       search: 'بحث', calcs: 'الحاسبات', classes: 'التصنيفات', back: 'رجوع', source: 'المصادر', reset: 'مسح',
       disclaimer: 'للتعليم والمراجعة فقط. لا يغني عن الحكم الإكلينيكي. راجع المصدر الأصلي دائمًا. لا يتم جمع أو حفظ أي بيانات مرضى: كل شيء يعمل على جهازك.',
       total: 'المجموع', result: 'النتيجة', notAnswered: 'لم يُجب', pick: 'اضغط على نوع لعرضه', selected: 'المختار',
-      author: 'المؤلف: أحمد منسي (@ahmedeidmansy). رخصة MIT. مفتوح المصدر على GitHub.',
+      author: 'المؤلف: @ahmedeidmansy. رخصة MIT. مفتوح المصدر على GitHub.',
       offline: 'يعمل بدون إنترنت بعد أول تحميل.', noResults: 'لا توجد نتائج.', notCalc: 'لا يمكن الحساب بعد.',
       yes: 'موجود', score: 'الدرجة'
     }

@@ -4,7 +4,7 @@ Free, open-source orthopaedic scores, decision rules and classifications. Englis
 
 **Live site:** https://ahmedeidmansy.github.io/ortho-toolkit/
 
-Author: Ahmed Mansy ([@ahmedeidmansy](https://github.com/ahmedeidmansy)). Licence: MIT.
+Author: [@ahmedeidmansy](https://github.com/ahmedeidmansy). Licence: MIT.
 
 > For education and reference only. Not a substitute for clinical judgment. Always check the original source. The site collects and stores no data: everything runs in your browser.
 
