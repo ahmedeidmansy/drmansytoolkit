@@ -914,6 +914,38 @@
         { t: 'Classifications in Brief: Regan-Morrey classification of coronoid fractures. Clin Orthop Relat Res 2019', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6437590/' },
         { t: 'Regan W, Morrey B. Fractures of the coronoid process of the ulna. J Bone Joint Surg Am 1989;71:1348-1354 (abstract not retrieved)', u: 'https://pubmed.ncbi.nlm.nih.gov/2793888/' }
       ]
+    },
+    {
+      id: 'allman', region: 'upper',
+      name: { en: 'Allman classification (clavicle fracture, by location)', ar: 'تصنيف ألمان (كسر الترقوة حسب الموقع)' },
+      note: { en: 'Location only. Neer later divided group II (distal) by the coracoclavicular ligaments; that refinement is not listed here.', ar: 'حسب الموقع فقط. قسّم نير لاحقًا المجموعة II (البعيدة) حسب الأربطة الغرابية الترقوية، ولا يُدرج هذا التعديل هنا.' },
+      grades: [
+        ['I', 'Middle third (midshaft); the most common', 'الثلث الأوسط؛ الأكثر شيوعًا'],
+        ['II', 'Distal (lateral) third', 'الثلث البعيد (الوحشي)'],
+        ['III', 'Proximal (medial) third', 'الثلث القريب (الإنسي)']
+      ],
+      verify: V(2, 'Two sources agree on the three groups: StatPearls (Clavicle fracture, NBK507892) and Medscape (Clavicle fractures). Original: Allman, J Bone Joint Surg Am 1967;49:774.', 'مصدران متفقان على المجموعات الثلاث: StatPearls وMedscape. الأصل: Allman 1967.'),
+      sources: [
+        { t: 'StatPearls: Clavicle fracture (NBK507892)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK507892/' },
+        { t: 'Medscape: Clavicle fractures', u: 'https://emedicine.medscape.com/article/92429-overview' }
+      ]
+    },
+    {
+      id: 'walch', region: 'upper',
+      name: { en: 'Walch classification (glenoid morphology in shoulder arthritis)', ar: 'تصنيف والش (شكل الحُق في فصال الكتف)' },
+      note: { en: 'Based on axial CT. Inter-observer reliability is reported as only fair to moderate, and the line between B and C is debated.', ar: 'يعتمد على الأشعة المقطعية المحورية. الاتفاق بين الأطباء متوسط إلى ضعيف في الدراسات، والحد بين B وC موضع جدل.' },
+      grades: [
+        ['A1', 'Centred (symmetric) arthritis, minor central wear, no posterior subluxation', 'فصال متناظر مركزي، تآكل مركزي بسيط، بلا خلع خلفي جزئي'],
+        ['A2', 'Centred arthritis with severe central wear', 'فصال مركزي مع تآكل مركزي شديد'],
+        ['B1', 'Posterior subluxation; posterior joint-space narrowing, sclerosis, osteophytes, no obvious glenoid erosion', 'خلع خلفي جزئي؛ تضيق المفصل الخلفي وتصلب وزوائد عظمية دون تآكل واضح'],
+        ['B2', 'Posterior subluxation with obvious posterior glenoid erosion (biconcave glenoid)', 'خلع خلفي جزئي مع تآكل خلفي واضح (حُق ثنائي التقعر)'],
+        ['C', 'Glenoid retroversion over 25 degrees (dysplastic), regardless of erosion or head position', 'انقلاب خلفي للحُق أكثر من ٢٥ درجة (خلل تنسج)، بغض النظر عن التآكل أو موضع الرأس']
+      ],
+      verify: V(1, 'Read from one review (Classifications in Brief on glenoid morphology, PMC5539019). Radiopaedia and original Walch 1999 text could not be extracted. Single source. Modified (Bercik) versions exist and are not listed.', 'من مراجعة واحدة (PMC5539019). تعذر استخراج Radiopaedia ونص والش الأصلي. مصدر واحد. توجد نسخ معدلة غير مدرجة.'),
+      sources: [
+        { t: 'Review of glenoid morphology classification, Walch (PMC5539019)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5539019/' },
+        { t: 'Radiopaedia: Walch classification (not extracted)', u: 'https://radiopaedia.org/articles/walch-classification' }
+      ]
     }
   ];
 
