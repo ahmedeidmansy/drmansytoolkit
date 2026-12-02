@@ -16,9 +16,12 @@
         ['III', 'Complete fracture, partially displaced', 'كسر كامل مع إزاحة جزئية'],
         ['IV', 'Complete fracture, fully displaced', 'كسر كامل مع إزاحة كاملة']
       ],
+      verify: V(2, 'Two or more sources agree on the four types: Classifications in Brief (PMC6259691), orthofracs (Subcapital femoral fractures) and Radiopaedia (Garden 1 and 2 undisplaced, 3 and 4 displaced).', 'ثلاثة مصادر متفقة على الأنواع الأربعة: Classifications in Brief وorthofracs وRadiopaedia.'),
       sources: [
         { t: 'Garden RS. Low-angle fixation in fractures of the femoral neck. J Bone Joint Surg Br 1961;43-B:647', u: 'https://boneandjoint.org.uk/Article/10.1302/0301-620X.43B4.647' },
-        { t: 'Garden Classification of Femoral Neck Fractures. ' + CIB, u: PMC('PMC6259691') }
+        { t: 'Garden Classification of Femoral Neck Fractures. ' + CIB, u: PMC('PMC6259691') },
+        { t: 'orthofracs: Subcapital femoral fractures', u: 'https://www.orthofracs.com/adult-fractures/principles/classifications/subcapital-femoral-fractures/' },
+        { t: 'Radiopaedia: Garden classification of subcapital femoral neck fractures', u: 'https://radiopaedia.org/articles/garden-classification-of-subcapital-femoral-neck-fractures' }
       ]
     },
     {
@@ -31,8 +34,10 @@
         ['II', 'Fracture line angle 30 to 50 degrees', 'زاوية خط الكسر من ٣٠ إلى ٥٠ درجة'],
         ['III', 'Fracture line angle greater than 50 degrees', 'زاوية خط الكسر أكبر من ٥٠ درجة']
       ],
+      verify: V(1, 'Sources disagree on the angle cut-offs: the source used here gives under 30, 30 to 50, over 50 degrees; OrthopaedicsOne gives under 30, 30 to 70, over 70. Not twice-sourced, so kept at single source. Check the original definition before relying on the angle.', 'المصادر تختلف في حدود الزاوية: المصدر المستخدم يعطي أقل من ٣٠ و٣٠ إلى ٥٠ وأكثر من ٥٠ درجة، بينما OrthopaedicsOne يعطي أقل من ٣٠ و٣٠ إلى ٧٠ وأكثر من ٧٠. لم يتأكد مرتين لذا يبقى مصدرًا واحدًا. راجع التعريف الأصلي قبل الاعتماد على الزاوية.'),
       sources: [
-        { t: 'Garden Classification of Femoral Neck Fractures (history section describes Pauwels, 1935). ' + CIB, u: PMC('PMC6259691') }
+        { t: 'Garden Classification of Femoral Neck Fractures (history section describes Pauwels, 1935). ' + CIB, u: PMC('PMC6259691') },
+        { t: 'OrthopaedicsOne: Femoral neck fractures, Pauwels classification (gives 30 and 70 degree cut-offs)', u: 'https://www.orthopaedicsone.com/orthopaedicsone-articles-femoral-neck-fractures-pauwels-classification/' }
       ]
     },
     {
@@ -64,8 +69,10 @@
         ['IIIB', 'Extensive soft tissue loss with periosteal stripping and exposed bone, usually with massive contamination', 'فقد واسع في الأنسجة الرخوة مع تعرية السمحاق وانكشاف العظم، وغالبًا مع تلوث شديد'],
         ['IIIC', 'Open fracture with an arterial injury needing repair', 'كسر مفتوح مع إصابة شريانية تحتاج إلى إصلاح']
       ],
+      verify: V(2, 'Types I to III agree between Classifications in Brief (PMC3462875) and Radiopaedia (Gustilo and Anderson classification). The sources differ on wound-size cut-offs: Radiopaedia gives I under 1 cm, II 1 to 10 cm, III over 10 cm. Use the soft-tissue description, not wound length alone.', 'الأنواع I إلى III متفقة بين المصدرين. يختلفان في حدود حجم الجرح: Radiopaedia يذكر I أقل من ١ سم وII من ١ إلى ١٠ سم وIII أكثر من ١٠ سم. اعتمد وصف الأنسجة الرخوة لا طول الجرح وحده.'),
       sources: [
-        { t: 'Gustilo-Anderson Classification. ' + CIB + ' (describes Gustilo and Anderson 1976 and Gustilo et al. 1984)', u: PMC('PMC3462875') }
+        { t: 'Gustilo-Anderson Classification. ' + CIB + ' (describes Gustilo and Anderson 1976 and Gustilo et al. 1984)', u: PMC('PMC3462875') },
+        { t: 'Radiopaedia: Gustilo and Anderson classification of open fractures', u: 'https://radiopaedia.org/articles/gustilo-and-anderson-classification-of-open-fractures' }
       ]
     },
     {
@@ -81,8 +88,10 @@
         ['V', 'Bicondylar tibial plateau fracture', 'كسر في اللقمتين معًا'],
         ['VI', 'Dissociation between the metaphysis and the diaphysis', 'انفصال بين المشاش والجسم (الكردوس والجزل)']
       ],
+      verify: V(2, 'Two sources agree on the six types: the original source already listed and Radiopaedia (Schatzker classification), which also splits type III into IIIa lateral and IIIb central depression (not shown here).', 'مصدران متفقان على الأنواع الستة: المصدر الأصلي وRadiopaedia الذي يقسم النوع III إلى IIIa وIIIb (غير معروض هنا).'),
       sources: [
-        { t: 'Schatzker Classification of Tibial Plateau Fractures. ' + CIB, u: PMC('PMC3549155') }
+        { t: 'Schatzker Classification of Tibial Plateau Fractures. ' + CIB, u: PMC('PMC3549155') },
+        { t: 'Radiopaedia: Schatzker classification', u: 'https://radiopaedia.org/articles/schatzker-classification' }
       ]
     },
     {
@@ -221,8 +230,11 @@
         ['III', 'Displaced; no cortical contact', 'إزاحة كاملة؛ لا اتصال قشري'],
         ['IV', 'Unstable in both flexion and extension (periosteal hinge not intact), seen under anaesthesia', 'غير ثابت في الثني والبسط (المفصلة السمحاقية غير سليمة)، يظهر أثناء التخدير']
       ],
+      verify: V(2, 'Two sources agree on types I to IV: the source already listed and Radiopaedia (Gartland classification of supracondylar humeral fractures). Type IV is the later Wilkins addition, found under anaesthesia. StatPearls (NBK560933) confirms the modified Gartland scheme.', 'مصدران متفقان على الأنواع I إلى IV: المصدر الأصلي وRadiopaedia. النوع IV إضافة لاحقة (Wilkins) يُكتشف تحت التخدير. يؤكد StatPearls التصنيف المعدّل.'),
       sources: [
-        { t: 'The Gartland Classification of Supracondylar Humerus Fractures. ' + CIB, u: PMC('PMC4294919') }
+        { t: 'The Gartland Classification of Supracondylar Humerus Fractures. ' + CIB, u: PMC('PMC4294919') },
+        { t: 'Radiopaedia: Gartland classification of supracondylar humeral fractures', u: 'https://radiopaedia.org/articles/gartland-classification-of-supracondylar-humeral-fractures' },
+        { t: 'StatPearls: Pediatric supracondylar humerus fractures (NBK560933)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK560933/' }
       ]
     },
     {
