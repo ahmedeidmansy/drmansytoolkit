@@ -1398,6 +1398,45 @@
         { t: 'Hand Surgery Resource: Flexor tendon avulsion (jersey finger)', u: 'https://www.handsurgeryresource.net/flexor-tendon-avulsion' }
       ]
     },
+    {
+      id: 'fernandez', region: 'upper',
+      name: { en: 'Fernandez classification (distal radius fracture)', ar: 'تصنيف فرناندز (كسر النصف القاصي من الكعبرة)' },
+      note: { en: 'Mechanism-based (1987) rather than anatomy-based, so it pairs with treatment thinking: bending fractures may need buttress support, shearing fractures need articular reduction and buttress, compression (die-punch) fragments need lifting, avulsions need ligament attention, and combinations are high-energy injuries.',
+              ar: 'قائم على آلية الإصابة (١٩٨٧) لا على التشريح، لذا يرتبط بتفكير العلاج: كسور الانحناء قد تحتاج دعمًا سنديًا، وكسور القص تحتاج إعادة تطبيع المفصل ودعمًا، وأجزاء الانضغاط (die-punch) تحتاج رفعًا، والاقتلاعات تحتاج انتباهًا للأربطة، والأنواع المركبة إصابات عالية الطاقة.' },
+      grades: [
+        ['I', 'Bending: one cortex of the metaphysis fails under tensile stress (Colles and Smith fractures), the opposite cortex comminutes', 'انحناء: قشرة واحدة من المشاش تفشل تحت الشد (كسور Colles وSmith) مع تفتت القشرة المقابلة'],
+        ['II', 'Shearing: fracture of the joint surface (Barton, reversed Barton, radial styloid, simple articular fractures)', 'قص: كسر في سطح المفصل (Barton وBarton المعكوس والناتئ الإبري للكعبرة والكسور المفصلية البسيطة)'],
+        ['III', 'Compression: impaction of subchondral and metaphyseal bone (die-punch), intra-articular comminuted fractures', 'انضغاط: انطماس العظم تحت الغضروف والمشاش (die-punch) والكسور المفصلية المتفتتة'],
+        ['IV', 'Avulsion: fracture at ligament attachments (ulnar and radial styloid), radiocarpal fracture-dislocation', 'اقتلاع: كسر عند مناشئ الأربطة (ناتئا الزند والكعبرة) وكسر خلع رسغي سنعي'],
+        ['V', 'Combination of types I-IV, high-velocity injuries', 'تركيبة من الأنواع I-IV، إصابات عالية السرعة']
+      ],
+      verify: V(2, 'The five mechanism-based types agree between the e-Hand classification library (eatonhand) and the IFSSH distal radius classification document on eRadius, which both order type II as shearing and type III as compression. A newer teaching page (orthofracs) lists types II and III in the opposite order; the e-Hand and IFSSH order is kept here as the two agreeing sources.', 'الأنواع الخمسة القائمة على الآلية متفقة بين مكتبة e-Hand ووثيقة تصنيف IFSSH على eRadius، وكلاهما يجعل النوع II قصًا والنوع III انضغاطًا. صفحة تعليمية أحدث (orthofracs) تعكس ترتيب النوعين II وIII؛ اعتُمد هنا ترتيب المصدرين المتفقين.'),
+      sources: [
+        { t: 'e-Hand (Eaton Hand): Fernandez classification of distal radius fractures', u: 'https://www.eatonhand.com/clf/clf521.htm' },
+        { t: 'eRadius: IFSSH committee report, how to classify distal radius fractures (Table 7, Fernandez)', u: 'https://www.eradius.com/IFSSH_Classification_D1.htm' }
+      ]
+    },
+    {
+      id: 'seinsheimer', region: 'hip',
+      name: { en: 'Seinsheimer classification (subtrochanteric femoral fracture)', ar: 'تصنيف ساينسهايمر (كسر عظمة الفخذ تحت المدورين)' },
+      note: { en: 'Based on the number of fragments and the fracture pattern. Loss of the posteromedial cortical buttress (types IIIA and IV in particular) is what drives implant failure and nonunion, so those patterns matter when planning fixation.',
+              ar: 'قائم على عدد الأجزاء ونمط الكسر. فقدان الدعامة القشرية الخلفية الإنسية (خاصة في النوعين IIIA وIV) هو ما يقود إلى فشل الغرسة والانعدام الاتحاد، لذا تهم هذه الأنماط عند تخطيط التثبيت.' },
+      grades: [
+        ['I', 'Undisplaced fracture, less than 2 mm displacement', 'كسر غير مزاح، إزاحة أقل من ٢ مم'],
+        ['IIA', 'Two-part transverse fracture', 'كسر مستعرض من جزأين'],
+        ['IIB', 'Two-part spiral fracture; lesser trochanter attached to the proximal fragment', 'كسر حلزوني من جزأين؛ المدور الأصغر ملتصق بالجزء الداني'],
+        ['IIC', 'Two-part spiral fracture; lesser trochanter attached to the distal fragment', 'كسر حلزوني من جزأين؛ المدور الأصغر ملتصق بالجزء القاصي'],
+        ['IIIA', 'Three-part spiral fracture; the lesser trochanter is part of the third fragment, which has an inferior spike of varying length', 'كسر حلزوني من ثلاثة أجزاء؛ المدور الأصغر ضمن الجزء الثالث ذي النتوء السفلي متفاوت الطول'],
+        ['IIIB', 'Three-part spiral fracture of the proximal third of the femur; the third part is a butterfly fragment', 'كسر حلزوني من ثلاثة أجزاء في الثلث الداني من الفخذ؛ الجزء الثالث قطعة فراشة'],
+        ['IV', 'Comminuted fracture with four or more fragments', 'كسر متفتت بأربعة أجزاء أو أكثر'],
+        ['V', 'Subtrochanteric-intertrochanteric fracture, including any subtrochanteric fracture extending through the greater trochanter', 'كسر تحت المدورين وبينهما، ويشمل أي كسر تحت المدورين يمتد عبر المدور الأكبر']
+      ],
+      verify: V(2, 'All five types and their subtypes agree between OrthopaedicsOne (subtrochanteric fractures, Seinsheimer classification) and Wheeless Textbook of Orthopaedics (Seinsheimer classification of subtrochanteric fractures), including the 2 mm cutoff for type I and the greater-trochanter extension in type V.', 'الأنواع الخمسة وتقسيماتها الفرعية متفقة بين OrthopaedicsOne وWheeless Textbook of Orthopaedics، بما في ذلك حد ٢ مم للنوع I وامتداد المدور الأكبر في النوع V.'),
+      sources: [
+        { t: 'OrthopaedicsOne: Subtrochanteric fractures - Seinsheimer classification', u: 'https://www.orthopaedicsone.com/orthopaedicsone-articles-subtrochanteric-fractures-seinsheimer-classification/' },
+        { t: "Wheeless' Textbook of Orthopaedics: Seinsheimer's classification of subtrochanteric fractures", u: 'https://www.wheelessonline.com/bones/seinsheimers-classification-of-subtrochanteric-frxs/' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
