@@ -723,6 +723,54 @@
       { t: 'Stiell IG et al. The Canadian C-Spine Rule for Radiography in Alert and Stable Trauma Patients. JAMA 2001;286(15):1841-8', u: 'https://jamanetwork.com/journals/jama/fullarticle/194296' }
     ]
   });
+  defs.push({
+    id: 'meps', area: 'upper',
+    name: { en: 'Mayo Elbow Performance Score (MEPS)', ar: 'درجة مايو لأداء الكوع (MEPS)' },
+    intro: { en: 'Examiner-completed elbow rating, 100 points: pain 45, arc of motion 20, stability 10, and five daily tasks 25. Free to use (Morrey, An and Chao 1985).', ar: 'تقييم الكوع بإشراف الفاحص، ١٠٠ نقطة: الألم ٤٥، وقوس الحركة ٢٠، والثبات ١٠، وخمس مهام يومية ٢٥. مجاني الاستخدام (Morrey وAn وChao 1985).' },
+    fields: [
+      { id: 'pain', type: 'sel', label: { en: 'Pain', ar: 'الألم' }, opts: [
+        { v: 45, en: 'None', ar: 'لا ألم' },
+        { v: 30, en: 'Mild', ar: 'خفيف' },
+        { v: 15, en: 'Moderate', ar: 'متوسط' },
+        { v: 0, en: 'Severe', ar: 'شديد' }
+      ]},
+      { id: 'rom', type: 'sel', label: { en: 'Arc of flexion-extension', ar: 'قوس الثني والبسط' }, opts: [
+        { v: 20, en: 'Over 100 degrees', ar: 'أكثر من ١٠٠ درجة' },
+        { v: 15, en: '50 to 100 degrees', ar: 'من ٥٠ إلى ١٠٠ درجة' },
+        { v: 5, en: 'Under 50 degrees', ar: 'أقل من ٥٠ درجة' }
+      ]},
+      { id: 'stab', type: 'sel', label: { en: 'Stability', ar: 'الثبات' }, opts: [
+        { v: 10, en: 'Stable', ar: 'ثابت' },
+        { v: 5, en: 'Moderately unstable', ar: 'عدم ثبات متوسط' },
+        { v: 0, en: 'Grossly unstable', ar: 'عدم ثبات واضح' }
+      ]},
+      chk('hair', 5, 'Can comb hair', 'يستطيع تمشيط شعره'),
+      chk('feed', 5, 'Can feed himself or herself', 'يستطيع إطعام نفسه'),
+      chk('hygiene', 5, 'Can perform personal hygiene', 'يستطيع العناية بنظافته الشخصية'),
+      chk('shirt', 5, 'Can put on a shirt', 'يستطيع ارتداء القميص'),
+      chk('shoes', 5, 'Can put on shoes', 'يستطيع ارتداء الحذاء')
+    ],
+    bands: [
+      { min: 90, max: 100, en: 'Excellent (90 to 100)', ar: 'ممتاز (٩٠ إلى ١٠٠)' },
+      { min: 75, max: 89, en: 'Good (75 to 89)', ar: 'جيد (٧٥ إلى ٨٩)' },
+      { min: 60, max: 74, en: 'Fair (60 to 74)', ar: 'مقبول (٦٠ إلى ٧٤)' },
+      { min: 0, max: 59, en: 'Poor (under 60)', ar: 'ضعيف (أقل من ٦٠)' }
+    ],
+    examples: [
+      { vals: { pain: 45, rom: 20, stab: 10, hair: true, feed: true, hygiene: true, shirt: true, shoes: true }, total: 100 },
+      { vals: { pain: 30, rom: 15, stab: 10, hair: true, feed: true, hygiene: false, shirt: true, shoes: true }, total: 75 },
+      { vals: { pain: 15, rom: 5, stab: 5, hair: false, feed: true, hygiene: false, shirt: false, shoes: false }, total: 30 },
+      { vals: { pain: 0, rom: 5, stab: 0, hair: false, feed: false, hygiene: false, shirt: false, shoes: false }, total: 5 }
+    ],
+    verify: { level: 2,
+      en: 'Items, point values and bands agree across three sources: the ISSH outcome measures page (subscale maxima 45/20/10/25, excellent over 90, poor under 60), Physio-pedia (pain 45/30/15/0, motion arc over 100 = 20, 50-100 = 15, under 50 = 5, stable 10) and orthomeasure (marks the score free to use, all eight items with the five 5-point daily tasks, bands excellent 90-100, good 75-89, fair 60-74, poor under 60). Original: Morrey, An and Chao, Functional evaluation of the elbow, 1985.',
+      ar: 'البنود والنقاط والفئات متفقة عبر ثلاثة مصادر: صفحة ISSH لمقاييس النتائج (الحدود ٤٥/٢٠/١٠/٢٥، ممتاز فوق ٩٠، ضعيف تحت ٦٠)، وPhysio-pedia (الألم ٤٥/٣٠/١٥/٠، قوس الحركة فوق ١٠٠ = ٢٠، ٥٠-١٠٠ = ١٥، أقل من ٥٠ = ٥، الثبات ١٠)، وorthomeasure (يذكر أن الدرجة مجانية الاستخدام، البنود الثمانية كلها مع المهام اليومية الخمس ذات النقاط الخمس، الفئات: ممتاز ٩٠-١٠٠ وجيد ٧٥-٨٩ ومقبول ٦٠-٧٤ وضعيف أقل من ٦٠). الأصل: Morrey وAn وChao 1985.' },
+    sources: [
+      { t: 'ISSH: Outcome measures - elbow (Mayo Elbow Performance Score)', u: 'https://issh.org/outcome-measures-elbow' },
+      { t: 'Physio-pedia: Mayo Elbow Performance Index', u: 'https://www.physio-pedia.com/Mayo_Elbow_Performance_Index' },
+      { t: 'orthomeasure: Mayo Elbow Performance Score (free to use)', u: 'https://orthomeasure.com/tools/mayo-elbow-performance-score/' }
+    ]
+  });
   S.pending = [
     { name: { en: 'Caton-Deschamps index (patella height)', ar: 'مؤشر Caton-Deschamps (ارتفاع الرضفة)' },
       note: { en: 'Published cut-offs conflict between sources (0.6 to 1.3 normal in one, alta at 1.2 or more in another); original paper not opened.', ar: 'الحدود المنشورة متضاربة بين المصادر (طبيعي ٠٫٦ إلى ١٫٣ في أحدها والعالية ١٫٢ أو أكثر في آخر)؛ لم تُفتح الورقة الأصلية.' } },
