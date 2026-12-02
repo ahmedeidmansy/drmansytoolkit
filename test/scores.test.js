@@ -30,6 +30,9 @@ S.defs.forEach(d => {
 const ok = S.defs.find(d => d.id === 'ottawaknee');
 assert.ok(/not indicated/.test(ok.calc({}).text.en));
 assert.ok(/indicated/.test(ok.calc({ age55: true }).text.en) && !/not indicated/.test(ok.calc({ age55: true }).text.en));
+const nx = S.defs.find(d => d.id === 'nexus');
+assert.ok(/low risk by NEXUS/.test(nx.calc({}).text.en));
+assert.ok(/Not low risk/.test(nx.calc({ intox: true }).text.en));
 // Band edges for the published thresholds
 const band = (id, vals) => S.compute(S.defs.find(d => d.id === id), vals).band;
 assert.ok(/nonoperative/.test(band('tlics', { morph: 1, plc: 2, neuro: 0 }).en)); // 3

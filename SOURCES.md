@@ -41,6 +41,8 @@ Insall-Salvati ratio (Radiopaedia, PMC9397114, Scientific Reports 2024 table). C
 
 Glasgow Coma Scale (Merck Manual, StatPearls, University of Ulster standard).
 
+NEXUS low-risk criteria (Hoffman NEJM 2000, Radiopaedia, WakeMed card).
+
 ## Re-audit of the first six (2 Dec 2026)
 
 - MESS: point values agree in four sources. Ischaemia wording now follows the Johansen 1990 Table II transcription. Threshold "7 or more". Low sensitivity in the Bosse 2001 prospective study is now stated beside the result.

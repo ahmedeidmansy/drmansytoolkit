@@ -627,6 +627,33 @@
     ]
   });
 
+  defs.push({
+    id: 'nexus', area: 'trauma', noPoints: true,
+    name: { en: 'NEXUS low-risk criteria (cervical spine)', ar: 'معايير NEXUS منخفضة الخطورة (العمود الفقري العنقي)' },
+    intro: { en: 'Adult blunt trauma. Imaging can be avoided only if ALL five findings are absent. Tick any finding that is present.', ar: 'إصابة كدمية عند البالغين. يمكن تجنب التصوير فقط إذا غابت جميع الموجودات الخمسة. علّم على الموجود.' },
+    fields: [
+      chk('tender', 1, 'Tenderness at the posterior midline of the cervical spine', 'ألم عند الخط الأوسط الخلفي للعمود العنقي'),
+      chk('neuro', 1, 'Focal neurological deficit', 'عجز عصبي موضعي'),
+      chk('alert', 1, 'Altered level of alertness', 'تغير في مستوى اليقظة'),
+      chk('intox', 1, 'Evidence of intoxication', 'دليل على التسمم أو السكر'),
+      chk('distract', 1, 'Painful distracting injury', 'إصابة مؤلمة مشتتة للانتباه')
+    ],
+    calc: function (v) {
+      var n = ['tender', 'neuro', 'alert', 'intox', 'distract'].filter(function (k) { return v[k]; }).length;
+      return { total: null, text: n > 0
+        ? { en: 'Not low risk (' + n + ' finding' + (n > 1 ? 's' : '') + ' present): the rule does not allow imaging to be skipped.', ar: 'ليس منخفض الخطورة (عدد الموجودات: ' + n + '): القاعدة لا تسمح بتجاوز التصوير.' }
+        : { en: 'All five absent: low risk by NEXUS, imaging not required by the rule. Use clinical judgement; the rule was derived in imaged patients and is less reliable in older adults.', ar: 'جميعها غائبة: منخفض الخطورة حسب NEXUS، والقاعدة لا تستدعي التصوير. استخدم الحكم السريري؛ فقد اشتُقت القاعدة من مرضى خضعوا للتصوير وهي أقل موثوقية عند كبار السن.' } };
+    },
+    verify: { level: 2,
+      en: 'Two sources agree on the five criteria: Hoffman et al., NEJM 2000 (34,069 patients, 818 with injury: sensitivity 99.0%, negative predictive value 99.8%, specificity 12.9%, positive predictive value 2.7%) and Radiopaedia. Radiopaedia quotes sensitivity 99.6% for clinically significant injury; the NEJM abstract figure 99.0% is shown here. The original paper deliberately does not define each criterion precisely. A WakeMed card adds an under-60 age limit that the original paper does not state, and Radiopaedia cites a 2017 study that the rule is insufficient in older adults: unresolved, so treat age as a caution. Unassessable criteria (for example in a comatose patient) count as not met. The Canadian C-spine rule is not included yet.',
+      ar: 'مصدران يتفقان على المعايير الخمسة: Hoffman وآخرون NEJM 2000 (٣٤٬٠٦٩ مريضًا، ٨١٨ منهم مصاب: الحساسية ٩٩٫٠٪ والقيمة التنبؤية السلبية ٩٩٫٨٪ والنوعية ١٢٫٩٪ والقيمة التنبؤية الإيجابية ٢٫٧٪) وRadiopaedia. يذكر Radiopaedia حساسية ٩٩٫٦٪ للإصابات المهمة سريريًا؛ والمعروض هنا رقم ملخص NEJM ٩٩٫٠٪. لا تعرّف الورقة الأصلية كل معيار بدقة عن قصد. تضيف بطاقة WakeMed حدًا عمريًا تحت ٦٠ سنة لا تذكره الورقة الأصلية، ويستشهد Radiopaedia بدراسة ٢٠١٧ بأن القاعدة غير كافية عند كبار السن: غير محسوم، فاعتبر العمر تحذيرًا. المعيار غير القابل للتقييم (مثل المريض فاقد الوعي) يُعد غير مستوفى. قاعدة العمود العنقي الكندية غير مضافة بعد.' },
+    sources: [
+      { t: 'Hoffman JR et al. Validity of a set of clinical criteria to rule out injury to the cervical spine in patients with blunt trauma (NEXUS). N Engl J Med 2000;343:94-99', u: 'https://www.nejm.org/doi/10.1056/NEJM200007133430203' },
+      { t: 'Radiopaedia: NEXUS criteria', u: 'https://radiopaedia.org/articles/nexus-criteria' },
+      { t: 'WakeMed: NEXUS low-risk criteria card (age note)', u: 'https://www.wakemed.org/sites/default/files/hg_features/mercury_standard_layout/3037a2eaa594258b78ce165fe7a2110c.pdf' }
+    ]
+  });
+
   S.pending = [
     { name: { en: 'Caton-Deschamps index (patella height)', ar: 'مؤشر Caton-Deschamps (ارتفاع الرضفة)' },
       note: { en: 'Published cut-offs conflict between sources (0.6 to 1.3 normal in one, alta at 1.2 or more in another); original paper not opened.', ar: 'الحدود المنشورة متضاربة بين المصادر (طبيعي ٠٫٦ إلى ١٫٣ في أحدها والعالية ١٫٢ أو أكثر في آخر)؛ لم تُفتح الورقة الأصلية.' } },
