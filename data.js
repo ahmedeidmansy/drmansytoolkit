@@ -1233,6 +1233,36 @@
         { t: 'Cambridge Orthopaedics: Capitellum classification', u: 'https://www.cambridgeorthopaedics.com/easytrauma/classification/elbow/capitellum.htm' }
       ]
     },
+    {
+      id: 'tonnis', region: 'hip',
+      name: { en: 'Tönnis classification (hip osteoarthritis)', ar: 'تصنيف تونيس (خشونة مفصل الورك)' },
+      note: { en: 'Radiographic grade of hip osteoarthritis on an AP pelvis film. Grades 1 to 3 described in 1972; grade 0 added by Tönnis and Heinecke in 1999. Subjective: interobserver reliability is only slight to fair in several studies, especially between grades 0 and 1.', ar: 'درجة شعاعية لخشونة الورك على صورة أمامية خلفية للحوض. الأنواع 1 إلى 3 وصفت عام 1972؛ وأضيف النوع 0 عام 1999. تقييم شخصي: الثبات بين المقيّمين ضعيف إلى مقبول في عدة دراسات، خاصة بين النوعين 0 و1.' },
+      grades: [
+        ['0', 'No signs of osteoarthritis', 'لا علامات خشونة'],
+        ['1', 'Slight joint space narrowing, slight lipping (osteophytes) at the joint margin, slight sclerosis of the femoral head or acetabulum', 'تضيق بسيط في المسافة المفصلية، ونتوءات عظمية بسيطة عند حافة المفصل، وتصلب بسيط تحت الغضروف في رأس الفخذ أو الحُق'],
+        ['2', 'Small subchondral cysts, further (moderate) joint space narrowing, moderate loss of femoral head sphericity', 'كيسات صغيرة تحت الغضروف، وتضيق متوسط في المسافة المفصلية، وفقد متوسط لكروية رأس الفخذ'],
+        ['3', 'Large cysts, severe joint space narrowing or obliteration, severe femoral head deformity (avascular necrosis in the original description)', 'كيسات كبيرة، وتضيق شديد أو محو للمسافة المفصلية، وتشوه شديد لرأس الفخذ (مع تنخر لاوعائي في الوصف الأصلي)']
+      ],
+      verify: V(2, 'Grades 0 to 3 agree between Radiopaedia (osteoarthritis of the hip grading) and the Classifications in Brief review by Kovalenko et al. (Clin Orthop Relat Res 2018, PMC6259761). Both note grade 0 was added in the 1999 Tönnis and Heinecke republication; the CIB review adds avascular necrosis to grade 3 and documents only slight to fair interobserver reliability, worst between grades 0 and 1. The original parameters have no quantitative definitions (small versus large cysts), flagged by the review.', 'الأنواع 0 إلى 3 متفقة بين Radiopaedia ومراجعة Kovalenko وآخرين (Clin Orthop Relat Res 2018). كلاهما يذكر أن النوع 0 أُضيف عام 1999؛ وتضيف المراجعة التنخر اللاوعائي إلى النوع 3 وتوثق ثباتًا ضعيفًا إلى مقبول بين المقيّمين، أسوأه بين النوعين 0 و1. لا توجد تعريفات كمية للمعايير الأصلية (الكيسات الصغيرة مقابل الكبيرة)، كما نوهت المراجعة.'),
+      sources: [
+        { t: 'Radiopaedia: Osteoarthritis of the hip (grading)', u: 'https://radiopaedia.org/articles/osteoarthritis-of-the-hip-grading-1' },
+        { t: 'Kovalenko B et al. Classifications in Brief: Tonnis Classification of Hip Osteoarthritis. Clin Orthop Relat Res 2018;476:1680-4', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6259761/' }
+      ]
+    },
+    {
+      id: 'essexlopresti', region: 'ankle',
+      name: { en: 'Essex-Lopresti classification (calcaneal fracture)', ar: 'تصنيف إسكس-لوبرستي (كسر عظم العقب)' },
+      note: { en: 'Intra-articular calcaneal fractures, two types by where the secondary fracture line exits (1952). The primary line through the angle of Gissane separates the sustentacular (anteromedial) fragment from the tuberosity (posterolateral) fragment. The CT-based Sanders classification is now preferred for surgical planning.', ar: 'كسور العقب داخل المفصل، نوعان حسب مسار خط الكسر الثانوي (1952). الخط الأولي عبر زاوية جيسان يفصل القطعة المثبتية (الأمامية الإنسية) عن قطعة الحدبة (الخلفية الوحشية). أصبح تصنيف ساندرز المعتمد على المقطعي مفضلًا للتخطيط الجراحي.' },
+      grades: [
+        ['Tongue type', 'The secondary fracture line runs posteriorly through the tuberosity, creating a superior posterior fragment; the posterior facet and tuberosity stay together and rotate up as a tongue. Skin over the heel is at risk and needs urgent reduction if blanched.', 'يمتد خط الكسر الثانوي خلفيًا عبر الحدبة مكوّنًا قطعة خلفية علوية؛ تبقى الوجيهة الخلفية والحدبة معًا وتدوران لأعلى كاللسان. جلد العقب مهدد ويحتاج ردًا عاجلًا إذا ابيضّ.'],
+        ['Joint depression type', 'The secondary line exits just behind the posterior facet, which is depressed as a separate fragment into the body, flattening Böhler angle.', 'يخرج الخط الثانوي خلف الوجيهة الخلفية مباشرة، فتنضغط الوجيهة كقطعة منفصلة داخل الجسم ممسّحةً زاوية بولر.']
+      ],
+      verify: V(2, 'Both types and the primary-line anatomy agree between StatPearls (Calcaneus fractures, NBK430861) and orthohomunculus (which walks through the mechanism and cites the original Essex-Lopresti, Br J Surg 1952). StatPearls describes the tongue type as the same vertical line plus a horizontal line running posteriorly; orthohomunculus describes the secondary line exiting through the tuberosity (tongue) or just behind the facet (depression) - the same geometry. The skin-risk and reduction pearls are from orthohomunculus clinical notes.', 'النوعان وتشريح الخط الأولي متفقان بين StatPearls (كسور العقب) وorthohomunculus (الذي يشرح الآلية ويستشهد بأصل Essex-Lopresti في Br J Surg 1952). يصف StatPearls النوع اللساني بنفس الخط الرأسي مع خط أفقي يمتد خلفيًا؛ ويصف orthohomunculus الخط الثانوي خارجًا عبر الحدبة (لساني) أو خلف الوجيهة مباشرة (انضغاطي) - وهي نفس الهندسة. ملاحظات خطر الجلد والرد من الملاحظات السريرية في orthohomunculus.'),
+      sources: [
+        { t: 'StatPearls: Calcaneus fractures (NBK430861), Essex-Lopresti section', u: 'https://ncbi.nlm.nih.gov/books/NBK430861/' },
+        { t: 'orthohomunculus: Essex-Lopresti classification of calcaneal fractures', u: 'https://orthohomunculus.com/essex-lopresti-classification-of-calcaneal-fractures/' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
