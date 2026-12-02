@@ -1263,6 +1263,23 @@
         { t: 'orthohomunculus: Essex-Lopresti classification of calcaneal fractures', u: 'https://orthohomunculus.com/essex-lopresti-classification-of-calcaneal-fractures/' }
       ]
     },
+    {
+      id: 'ficat', region: 'hip',
+      name: { en: 'Ficat and Arlet classification (osteonecrosis of the femoral head)', ar: 'تصنيف فيكا وأرليه (التنخر اللاوعائي لرأس الفخذ)' },
+      note: { en: 'Oldest and most widely used staging of femoral head osteonecrosis (1964; stage 0 added by Hungerford, MRI added by later modification). Does not quantify lesion size; ARCO recommends its 2019 revised system as the universal one.', ar: 'أقدم وأكثر نظم التدريج استخدامًا للتنخر اللاوعائي لرأس الفخذ (1964؛ أضاف هانغرفورد المرحلة 0، وأضيف الرنين المغناطيسي لاحقًا). لا يقيس حجم الآفة؛ وتوصي ARCO بنظامها المعدّل لعام 2019 كنظام شامل.' },
+      grades: [
+        ['0', 'Preclinical "silent hip": normal radiograph and MRI, no symptoms; abnormal bone marrow pressure and histology if tested (Hungerford)', 'مرحلة ما قبل سريرية "ورك صامت": أشعة ورنين طبيعيان دون أعراض؛ ضغط نقي العظم والنسيج غير طبيعيان إن فُحصا (هانغرفورد)'],
+        ['I', 'Radiograph normal or minor osteopenia; MRI shows oedema; pain typically in the groin', 'الأشعة طبيعية أو مع وهن عظمي طفيف؛ يظهر الرنين وذمة؛ وألم في الأربية عادةً'],
+        ['II', 'Radiograph: mixed osteopenia, sclerosis and/or subchondral cysts with preserved head contour and no crescent sign; MRI: geographic defect; pain and stiffness', 'الأشعة: وهن وتصلب عظمي مختلطان و/أو كيسات تحت الغضروف مع بقاء محيط الرأس ودون علامة الهلال؛ الرنين: آفة جغرافية؛ ألم وتيبس'],
+        ['III', 'Crescent sign (subchondral fracture) and eventual cortical collapse or flattening of the femoral head; pain, stiffness, limp', 'علامة الهلال (كسر تحت الغضروف) ثم انهيار القشرة أو تسطح رأس الفخذ؛ ألم وتيبس وعرج'],
+        ['IV', 'End stage: joint space narrowing with secondary degenerative change in the acetabulum (cysts, osteophytes)', 'المرحلة النهائية: تضيق المسافة المفصلية مع تغيرات تنكسية ثانوية في الحُق (كيسات ونتوءات)']
+      ],
+      verify: V(2, 'Stages 0 to IV agree between Radiopaedia (Ficat and Arlet classification, reviewed November 2026) and a World Journal of Orthopedics review of femoral head osteonecrosis (2015). Both attribute stage 0 to Hungerford and agree stage III carries the crescent sign or collapse and stage IV secondary osteoarthritis. One structural variant: the WJO table splits stage II into IIa (no crescent) and IIb (crescent without flattening), whereas the modified form shown here (Radiopaedia) places the crescent sign in stage III; the Radiopaedia ordering is shown. Radiopaedia notes poor interobserver agreement and that ARCO recommends its 2019 system; the Steinberg system expands Ficat to six stages with lesion-size quantification (not listed).', 'المراحل 0 إلى IV متفقة بين Radiopaedia (رُوجع نوفمبر 2026) ومراجعة World Journal of Orthopedics لتنخر رأس الفخذ (2015). كلاهما ينسب المرحلة 0 إلى هانغرفورد ويتفقان على أن المرحلة III تحمل علامة الهلال أو الانهيار والمرحلة IV خشونة ثانوية. فرق بنيوي واحد: يقسم جدول WJO المرحلة II إلى IIa (دون هلال) وIIb (هلال دون تسطح)، بينما يضع النظام المعدّل المعروض هنا (Radiopaedia) علامة الهلال في المرحلة III؛ والمعروض ترتيب Radiopaedia. يشير Radiopaedia إلى ضعف الاتفاق بين المقيّمين وإلى توصية ARCO بنظامها لعام 2019؛ ويوسع نظام شتاينبرغ فيكا إلى ست مراحل مع قياس حجم الآفة (غير مدرج).'),
+      sources: [
+        { t: 'Radiopaedia: Ficat and Arlet classification of osteonecrosis of the femoral head', u: 'https://radiopaedia.org/articles/ficat-and-arlet-classification-of-osteonecrosis-of-the-femoral-head' },
+        { t: 'Mont MA et al. Nontraumatic osteonecrosis of the femoral head: where do we stand today? World J Orthop 2015;6:590-606', u: 'https://www.wjgnet.com/2218-5836/full/v6/i8/590.htm' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
