@@ -1092,6 +1092,31 @@
         { t: 'PMC review: paediatric ankle fractures (PMC7851308)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7851308/' },
         { t: 'Cambridge Orthopaedics: Paediatric ankle fractures (Dias-Tachdjian)', u: 'https://www.cambridgeorthopaedics.com/easytrauma/classification/paediatric/p%20ankle/paediatric_ankle_fractures.htm' }
       ]
+    },
+    {
+      id: 'lenke', region: 'spine',
+      name: { en: 'Lenke classification (adolescent idiopathic scoliosis)', ar: 'تصنيف لينكي (الجنف مجهول السبب عند المراهقين)' },
+      note: { en: 'Three parts: curve type (1 to 6), lumbar modifier (A, B, C) and sagittal thoracic modifier (-, N, +). Needs AP, lateral and supine side-bending films. The classification is written like "1A-" or "5C+".', ar: 'ثلاثة أجزاء: نوع المنحنى (١ إلى ٦) ومعدّل قطني (A وB وC) ومعدّل سهمي صدري (- وN و+). يحتاج صورًا أمامية وجانبية وصور انحناء جانبي مستلقيًا. يُكتب مثل "1A-" أو "5C+".' },
+      grades: [
+        ['Type 1', 'Main thoracic curve (major); proximal thoracic and thoracolumbar/lumbar curves nonstructural', 'منحنى صدري رئيسي (الأكبر)؛ المنحنيان الصدري العلوي والقطني/الصدري القطني غير بنيويين'],
+        ['Type 2', 'Double thoracic: structural proximal thoracic curve plus main thoracic major curve', 'صدري مزدوج: منحنى صدري علوي بنيوي مع صدري رئيسي أكبر'],
+        ['Type 3', 'Double major: main thoracic major curve plus structural thoracolumbar/lumbar curve', 'مزدوج رئيسي: صدري رئيسي أكبر مع منحنى قطني/صدري قطني بنيوي'],
+        ['Type 4', 'Triple major: structural proximal thoracic, main thoracic and thoracolumbar/lumbar curves; the main thoracic or thoracolumbar/lumbar curve is the largest', 'ثلاثي رئيسي: ثلاثة منحنيات بنيوية (صدري علوي وصدري رئيسي وقطني/صدري قطني)'],
+        ['Type 5', 'Thoracolumbar/lumbar curve (major), structural, with nonstructural thoracic curves', 'منحنى قطني/صدري قطني بنيوي (الأكبر) مع منحنيات صدرية غير بنيوية'],
+        ['Type 6', 'Thoracolumbar/lumbar major curve with a structural main thoracic curve', 'منحنى قطني/صدري قطني أكبر مع منحنى صدري رئيسي بنيوي'],
+        ['Structural minor curve', 'Residual coronal curve 25 degrees or more on supine bending, or kyphosis 20 degrees or more (T2-T5 for the proximal thoracic curve; T10-L2 for the main thoracic and thoracolumbar/lumbar curves)', 'منحنى ثانوي بنيوي: انحناء متبقٍ ٢٥ درجة أو أكثر في الانحناء الجانبي، أو حدب ٢٠ درجة أو أكثر (T2-T5 للصدري العلوي؛ T10-L2 للصدري الرئيسي والقطني)'],
+        ['Lumbar modifier A', 'Central sacral vertical line (CSVL) falls between the pedicles at the lumbar apex', 'الخط العمودي المركزي للعجز بين العُنيقات عند قمة المنحنى القطني'],
+        ['Lumbar modifier B', 'CSVL touches the apical vertebral pedicle', 'الخط يلامس عُنيقة الفقرة القمية'],
+        ['Lumbar modifier C', 'CSVL does not touch the apical vertebral body or pedicle', 'الخط لا يلامس جسم الفقرة القمية ولا عُنيقتها'],
+        ['Sagittal modifier -', 'T5-T12 kyphosis under 10 degrees (hypokyphosis)', 'حدب T5-T12 أقل من ١٠ درجات'],
+        ['Sagittal modifier N', 'T5-T12 kyphosis 10 to 40 degrees (normal)', 'حدب T5-T12 من ١٠ إلى ٤٠ درجة'],
+        ['Sagittal modifier +', 'T5-T12 kyphosis over 40 degrees (hyperkyphosis)', 'حدب T5-T12 أكثر من ٤٠ درجة']
+      ],
+      verify: V(2, 'Two sources agree: AO Surgery Reference (Lenke classification: regions, structural criteria and modifiers) and a PMC review of AIS classification systems (PMC6259994: curve types 1 to 6). Original: Lenke et al., J Bone Joint Surg Am 2001;83:1169. The curve-type decision table itself is only summarised here.', 'مصدران متفقان: AO Surgery Reference (المعايير والمعدّلات) ومراجعة PMC6259994 (الأنواع 1 إلى 6). الأصل: Lenke وآخرون 2001. جدول القرار نفسه ملخص هنا فقط.'),
+      sources: [
+        { t: 'AO Surgery Reference: Lenke classification', u: 'https://surgeryreference.aofoundation.org/spine/deformities/adolescent-idiopathic-scoliosis/further-reading/lenke-classification' },
+        { t: 'PMC review: adolescent idiopathic scoliosis classification systems (PMC6259994)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6259994/' }
+      ]
     }
   ];
 
