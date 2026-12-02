@@ -1150,6 +1150,22 @@
         { t: 'StatPearls: Mallet finger (NBK459373)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK459373/' },
         { t: 'Cambridge Orthopaedics: Mallet finger classification', u: 'https://www.cambridgeorthopaedics.com/easytrauma/classification/hand/mallet.htm' }
       ]
+    },
+    {
+      id: 'snyder', region: 'upper',
+      name: { en: 'Snyder classification (SLAP lesions of the superior labrum)', ar: 'تصنيف سنايدر (آفات SLAP في الشفا العلوي)' },
+      note: { en: 'Described at arthroscopy (1990). Reproducibility between surgeons is limited. Type II is the most common. Later extensions (Morgan type II subtypes, Maffet types V to VII) are not listed.', ar: 'وُصف بالتنظير (١٩٩٠). الاتفاق بين الجراحين محدود. النوع II هو الأشيع. التوسعات اللاحقة (Morgan وMaffet) غير مدرجة.' },
+      grades: [
+        ['I', 'Degenerative fraying of the superior labrum free edge; peripheral attachment intact; biceps anchor stable', 'تهرؤ تنكسي في الحافة الحرة للشفا العلوي مع سلامة الارتباط المحيطي وثبات مرساة الرأس الطويل للعضلة ذات الرأسين'],
+        ['II', 'Detachment of the superior labrum and biceps from the glenoid; unstable labral-biceps anchor', 'انفصال الشفا العلوي والرأس الطويل عن الحُق مع عدم ثبات المرساة'],
+        ['III', 'Bucket-handle tear of the superior labrum; biceps anchor intact', 'تمزق يد السطل في الشفا العلوي مع سلامة مرساة الرأس الطويل'],
+        ['IV', 'Bucket-handle labral tear displaced into the joint, extending into the biceps tendon root', 'تمزق يد السطل منزاح داخل المفصل ويمتد إلى جذر وتر الرأس الطويل']
+      ],
+      verify: V(2, 'Two sources agree on types I to IV: Classifications in Brief (Snyder classification of SLAP lesions, PMC4965366) and a PMC review of SLAP lesions (PMC6110059). Original: Snyder et al., Arthroscopy 1990;6:274.', 'مصدران متفقان على الأنواع I إلى IV: PMC4965366 وPMC6110059. الأصل: Snyder وآخرون 1990.'),
+      sources: [
+        { t: 'Classifications in Brief: The Snyder classification of SLAP lesions. Clin Orthop Relat Res 2016', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4965366/' },
+        { t: 'PMC review of SLAP lesions (PMC6110059)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6110059/' }
+      ]
     }
   ];
 
