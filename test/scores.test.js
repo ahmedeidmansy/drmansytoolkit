@@ -46,6 +46,15 @@ assert.ok(/indeterminate/.test(band('sins', { loc: 2, pain: 3, lesion: 2, align:
 assert.ok(/unstable/.test(band('sins', { loc: 3, pain: 3, lesion: 2, align: 4, collapse: 1, post: 0 }).en)); // 13
 // NHFS max
 assert.strictEqual(S.compute(S.defs.find(d => d.id === 'nhfs'), { age: 4, male: true, hb: true, amts: true, inst: true, comorb: true, malig: true }).max, 10);
+// Ottawa ankle rule logic and Mirels band edges
+const oa = S.defs.find(d => d.id === 'ottawaankle');
+assert.ok(/Ankle X-ray/.test(oa.calc({ painAnkle: true, lat: true }).text.en));
+assert.ok(/not indicated/.test(oa.calc({ painAnkle: true }).text.en));
+assert.ok(/Foot X-ray/.test(oa.calc({ painFoot: true, nav: true }).text.en) && !/Ankle X-ray/.test(oa.calc({ painFoot: true, nav: true }).text.en));
+assert.ok(!/X-ray series indicated/.test(oa.calc({ lat: true }).text.en)); // tenderness without pain region: rule not applied
+assert.ok(/7 or less/.test(band('mirels', { site: 2, pain: 2, nature: 2, size: 1 }).en)); // 7
+assert.ok(/8:/.test(band('mirels', { site: 2, pain: 2, nature: 2, size: 2 }).en));       // 8
+assert.ok(/9 or more/.test(band('mirels', { site: 2, pain: 2, nature: 2, size: 3 }).en)); // 9
 console.log('scores tests passed: ' + S.defs.length + ' scores, ' + nEx + ' examples');
 const html = require('fs').readFileSync(__dirname + '/../index.html', 'utf8');
 ['calc.js', 'data.js', 'scores.js', 'scores-data.js', 'app.js'].forEach(f => assert.ok(html.includes('src="' + f + '"'), 'index.html must load ' + f));

@@ -684,6 +684,42 @@
     ]
   });
 
+  defs.push({
+    id: 'ottawaankle', area: 'trauma', noPoints: true,
+    name: { en: 'Ottawa ankle and midfoot rules (adult)', ar: 'قواعد أوتاوا للكاحل ووسط القدم (البالغين)' },
+    intro: { en: 'For acute ankle or midfoot injury. Tick where the pain is, then the findings present. The rule is a screen to rule out fracture, not a diagnosis.', ar: 'لإصابة حادة في الكاحل أو وسط القدم. علّم مكان الألم ثم الموجودات. القاعدة فحص لاستبعاد الكسر وليست تشخيصًا.' },
+    fields: [
+      chk('painAnkle', 1, 'Pain in the malleolar (ankle) region', 'ألم في منطقة الكعبين (الكاحل)'),
+      chk('lat', 1, 'Bone tenderness at the posterior edge (distal 6 cm) or tip of the lateral malleolus', 'ألم عظمي عند الحافة الخلفية (٦ سم البعيدة) أو رأس الكعب الوحشي'),
+      chk('med', 1, 'Bone tenderness at the posterior edge (distal 6 cm) or tip of the medial malleolus', 'ألم عظمي عند الحافة الخلفية (٦ سم البعيدة) أو رأس الكعب الإنسي'),
+      chk('painFoot', 1, 'Pain in the midfoot', 'ألم في وسط القدم'),
+      chk('mt5', 1, 'Bone tenderness at the base of the fifth metatarsal', 'ألم عظمي عند قاعدة المشط الخامس'),
+      chk('nav', 1, 'Bone tenderness at the navicular', 'ألم عظمي عند الزورقي'),
+      chk('walk', 1, 'Unable to bear weight for four steps, both immediately after injury and in the department', 'لا يستطيع حمل الوزن لأربع خطوات، مباشرة بعد الإصابة وفي قسم الطوارئ')
+    ],
+    calc: function (v) {
+      var ankle = v.painAnkle && (v.lat || v.med || v.walk);
+      var foot = v.painFoot && (v.mt5 || v.nav || v.walk);
+      var en = [], ar = [];
+      if (ankle) { en.push('Ankle X-ray series indicated.'); ar.push('يُطلب تصوير الكاحل بالأشعة.'); }
+      if (foot) { en.push('Foot X-ray series indicated.'); ar.push('يُطلب تصوير القدم بالأشعة.'); }
+      if (!ankle && !foot) {
+        if (!v.painAnkle && !v.painFoot) return { total: null, text: { en: 'Tick the pain region (ankle or midfoot) to apply the rule.', ar: 'علّم منطقة الألم (الكاحل أو وسط القدم) لتطبيق القاعدة.' } };
+        return { total: null, text: { en: 'No finding present in the painful region: X-ray not indicated by the rule.', ar: 'لا توجد موجودات في المنطقة المؤلمة: القاعدة لا تستدعي التصوير.' } };
+      }
+      return { total: null, text: { en: en.join(' '), ar: ar.join(' ') } };
+    },
+    note: { en: 'Adult rule. One NHS Scotland card lists age under 18 as an exclusion. Sensitivity of about 97.5% is reported (Radiopaedia). Clinical judgement still applies.', ar: 'القاعدة للبالغين. تذكر بطاقة NHS Scotland أن العمر أقل من ١٨ سنة استثناء. الحساسية المنشورة نحو ٩٧٫٥٪ (Radiopaedia). يبقى الحكم السريري مطلوبًا.' },
+    verify: { level: 3,
+      en: 'Three sources agree on the malleolar and midfoot criteria and the four-step weight-bearing test: NHS Scotland emergency medicine card, NSW Emergency Care Institute (Ottawa ankle rules, adult) and Radiopaedia.',
+      ar: 'ثلاثة مصادر تتفق على معايير الكعبين ووسط القدم واختبار حمل الوزن لأربع خطوات: بطاقة NHS Scotland وNSW Emergency Care Institute وRadiopaedia.' },
+    sources: [
+      { t: 'NHS Scotland emergency medicine: Ottawa ankle rules (adult)', u: 'https://www.cem.scot.nhs.uk/adult/ottawa.pdf' },
+      { t: 'NSW Emergency Care Institute: Ottawa ankle rules (adult)', u: 'https://aci.health.nsw.gov.au/ecat/appendices/ottawa-ankle-adult' },
+      { t: 'Radiopaedia: Ottawa ankle rules', u: 'https://radiopaedia.org/articles/ottawa-ankle-rules-1' }
+    ]
+  });
+
   S.pending = [
     { name: { en: 'Caton-Deschamps index (patella height)', ar: 'مؤشر Caton-Deschamps (ارتفاع الرضفة)' },
       note: { en: 'Published cut-offs conflict between sources (0.6 to 1.3 normal in one, alta at 1.2 or more in another); original paper not opened.', ar: 'الحدود المنشورة متضاربة بين المصادر (طبيعي ٠٫٦ إلى ١٫٣ في أحدها والعالية ١٫٢ أو أكثر في آخر)؛ لم تُفتح الورقة الأصلية.' } },
