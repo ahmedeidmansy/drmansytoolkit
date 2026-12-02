@@ -438,7 +438,7 @@
         ['B', 'At the level of the syndesmosis (trans-syndesmotic), usually spiral. Syndesmosis usually intact; medial malleolus or deltoid may be injured. Stability varies. Corresponds to supination-external rotation', 'عند مستوى الرباط (عبر الرباط)، غالبًا حلزوني. الرباط غالبًا سليم؛ قد يُصاب الكعب الإنسي أو الرباط الدالي. الثبات متغير. يوافق الاستلقاء مع الدوران الخارجي'],
         ['C', 'Above the syndesmosis (suprasyndesmotic), syndesmosis disrupted; may reach the fibular neck (Maisonneuve). Usually unstable. Corresponds to pronation-external rotation or pronation-abduction', 'فوق الرباط، مع تمزق الرباط؛ قد يصل إلى عنق الشظية (ميزونوف). غالبًا غير ثابت. يوافق الانبطاح مع الدوران الخارجي أو التبعيد']
       ],
-      verify: V(1, 'Read from Radiopaedia (updated 2026). A BOFAS hyperbook page was found but its text was not read, so this is single source. Cross-reference: Lauge-Hansen is a separate item on this site.', 'من Radiopaedia. وُجدت صفحة BOFAS لكن لم يُقرأ نصها، فيبقى مصدرًا واحدًا. انظر أيضًا تصنيف لوجي هانسن في الموقع.'),
+      verify: V(2, 'Two sources agree on the three types and the syndesmosis levels: Radiopaedia and the BOFAS Hyperbook (Danis-Weber section). The Lauge-Hansen mechanism pairing and the B1 to B3 and C1 to C3 subtypes are from Radiopaedia only and are not shown here as subtypes.', 'مصدران متفقان على الأنواع الثلاثة ومستويات الرباط: Radiopaedia وBOFAS Hyperbook. ربط آلية لوجي هانسن من Radiopaedia فقط ولا تظهر الأنواع الفرعية هنا.'),
       sources: [
         { t: 'Radiopaedia: Weber classification of ankle fractures', u: 'https://radiopaedia.org/articles/weber-classification-of-ankle-fractures' },
         { t: 'BOFAS Hyperbook: Fractures (not yet read in full)', u: 'https://www.bofas.org.uk/hyperbook/radiology/5-fractures' }
@@ -476,8 +476,9 @@
         ['B', 'Partially stable, incomplete disruption of the posterior arch. B1 open book (external rotation); B2 lateral compression (internal rotation; B2-1 ipsilateral, B2-2 contralateral or bucket handle); B3 bilateral', 'ثابت جزئيًا، تمزق غير كامل للقوس الخلفي. B1 كتاب مفتوح (دوران خارجي)؛ B2 انضغاط جانبي (دوران داخلي؛ B2-1 في الجانب نفسه، B2-2 في الجانب المقابل أو مقبض الدلو)؛ B3 ثنائي الجانب'],
         ['C', 'Unstable, complete disruption of the posterior arch. C1 unilateral (iliac fracture, sacroiliac fracture-dislocation or sacral fracture); C2 bilateral with one side B and one side C; C3 bilateral C', 'غير ثابت، تمزق كامل للقوس الخلفي. C1 أحادي (كسر حرقفة أو كسر خلع عجزي حرقفي أو كسر عجز)؛ C2 ثنائي مع جانب B وجانب C؛ C3 ثنائي C']
       ],
-      verify: V(1, 'Read from Radiopaedia (Tile classification of pelvic fractures). Original: Tile M, J Bone Joint Surg Br 1988 and Fractures of the Pelvis and Acetabulum; a PubMed abstract (10795049) and other pages were found but not read as second sources. Single source for now.', 'من Radiopaedia. الأصل: Tile JBJS Br 1988 وكتاب Fractures of the Pelvis and Acetabulum. وُجدت صفحات أخرى لم تُقرأ كمصدر ثانٍ. مصدر واحد حاليًا.'),
+      verify: V(2, 'Types A, B and C (stable; partially or rotationally unstable with vertically stable; completely unstable) agree in two sources: Radiopaedia and OrthopaedicsOne. The subtype lists differ (OrthopaedicsOne: A1 fracture not involving the ring, A2 minimally displaced ring fracture, C3 with acetabular fracture; Radiopaedia: A1 avulsion, A2 iliac wing or anterior arch, A3 sacrococcygeal, C3 bilateral C). Treat the subtypes as unresolved and check the original (Tile, Fractures of the Pelvis and Acetabulum).', 'الأنواع A وB وC (ثابت؛ غير ثابت دورانيًا مع ثبات عمودي؛ غير ثابت كليًا) متفقة في مصدرين: Radiopaedia وOrthopaedicsOne. قوائم الأنواع الفرعية تختلف بين المصدرين (مثلًا C3 مع كسر الحُق عند OrthopaedicsOne وثنائي C عند Radiopaedia)، فاعتبرها غير محسومة وراجع الأصل.'),
       sources: [
+        { t: 'OrthopaedicsOne: Fractures of the pelvis, Tile classification (subtypes differ from Radiopaedia)', u: 'https://www.orthopaedicsone.com/orthopaedicsone-articles-fractures-of-the-pelvis-tile-classification/' },
         { t: 'Radiopaedia: Tile classification of pelvic fractures', u: 'https://radiopaedia.org/articles/tile-classification-of-pelvic-fractures' },
         { t: 'Tile M. Acute pelvic fractures: I. Causation and classification. J Am Acad Orthop Surg 1996 (abstract, not read for the subtypes)', u: 'https://pubmed.ncbi.nlm.nih.gov/10795049/' }
       ]
@@ -496,8 +497,9 @@
         ['O3', 'Open, comminuted, farm injuries or high-velocity gunshot; extensive damage, major vascular or nerve injury, compartment syndrome', 'مفتوح، مفتت، إصابات مزارع أو إطلاق نار عالي السرعة؛ أذية واسعة وإصابة وعائية أو عصبية كبيرة، متلازمة حجرات'],
         ['O4', 'Open, subtotal or complete amputation', 'مفتوح، بتر شبه كامل أو كامل']
       ],
-      verify: V(1, 'Read from Classifications in Brief (Clin Orthop Relat Res 2017, PMC5213932). Other pages (Orthobullets, Orthofracs, Epomedicine) were found but their tables could not be extracted here, so it is single source for now. Original: Oestern and Tscherne 1983.', 'من Classifications in Brief (CORR 2017). وُجدت صفحات أخرى لكن لم يمكن استخراج جداولها، فيبقى مصدرًا واحدًا حاليًا. الأصل: Oestern وTscherne 1983.'),
+      verify: V(2, 'Closed grades C0 to C3 agree in two sources: Classifications in Brief (Clin Orthop Relat Res 2017) and Epomedicine. The open grades O1 to O4 are from the Classifications in Brief paper only (single source). Original: Oestern and Tscherne 1983.', 'درجات الكسر المغلق C0 إلى C3 متفقة في مصدرين: Classifications in Brief وEpomedicine. درجات الكسر المفتوح O1 إلى O4 من الورقة الأولى فقط (مصدر واحد). الأصل: Oestern وTscherne 1983.'),
       sources: [
+        { t: 'Epomedicine: Oestern and Tscherne classification for closed fractures (C0 to C3)', u: 'https://epomedicine.com/medical-students/oestern-tscherne-classification-closed-fractures/' },
         { t: 'Classifications in Brief: The Tscherne classification of soft tissue injury. Clin Orthop Relat Res 2017', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5213932/' }
       ]
     },
@@ -627,6 +629,23 @@
       verify: V(1, 'Read from the AO/OTA 2018 compendium only (text extraction was partial, so group 12B1 and 12C1 to 12C2 descriptions are not shown). Single source.', 'من دليل AO/OTA 2018 فقط (الاستخراج النصي جزئي لذا لا تظهر أوصاف 12B1 و12C1 إلى 12C2). مصدر واحد.'),
       sources: [
         { t: 'AO/OTA Fracture and Dislocation Classification Compendium 2018', u: 'https://online.ao-alliance.org/images/PDF/AO_OTA_Classification/AOOTA_Classification_2018_Compendium.pdf' }
+      ]
+    },
+    {
+      id: 'galeazzi', region: 'upper',
+      name: { en: 'Galeazzi fracture-dislocation: Walsh and Rettig-Raskin groupings', ar: 'كسر غاليازي الخلعي: تصنيفا والش وريتيغ وراسكين' },
+      note: { en: 'Fracture of the radial shaft with disruption of the distal radioulnar joint (DRUJ).', ar: 'كسر جسم الكعبرة مع اضطراب المفصل الكعبري الزندي السفلي.' },
+      grades: [
+        ['Walsh type 1', 'Dorsal displacement of the distal radius (apex volar), typically from an axial load with the forearm pronated, in children', 'إزاحة ظهرية للكعبرة السفلية (الرأس نحو الراحة)، بحمل محوري مع كب الساعد، عند الأطفال'],
+        ['Walsh type 2', 'Volar displacement of the distal radius', 'إزاحة راحية للكعبرة السفلية'],
+        ['Rettig-Raskin type I', 'Radial fracture within 7.5 cm of the distal radial articular surface (closer to the wrist): significant DRUJ instability in more than 50% of cases', 'كسر الكعبرة ضمن ٧٫٥ سم من السطح المفصلي السفلي (أقرب للرسغ): عدم ثبات مهم في المفصل الكعبري الزندي السفلي في أكثر من ٥٠٪'],
+        ['Rettig-Raskin type II', 'Radial fracture more than 7.5 cm from the articular surface (further from the wrist): significant DRUJ instability in about 5%', 'كسر الكعبرة أبعد من ٧٫٥ سم من السطح المفصلي (أبعد عن الرسغ): عدم ثبات مهم في نحو ٥٪']
+      ],
+      verify: V(2, 'The Walsh dorsal versus volar split is in two sources (StatPearls Galeazzi fractures NBK470188, and the PMC illustrated review PMC7444983 that cites Walsh, McLaren and Owen, J Bone Joint Surg Br 1987). The Rettig-Raskin 7.5 cm rule and percentages are from StatPearls only (original: Rettig and Raskin, J Hand Surg Am 2001;26:228, abstract not read for the figures).', 'تقسيم والش (ظهري مقابل راحي) في مصدرين: StatPearls ومراجعة PMC المصورة. قاعدة ريتيغ وراسكين ٧٫٥ سم ونسبها من StatPearls فقط (الأصل: Rettig وRaskin 2001، لم تُقرأ الأرقام من الملخص).'),
+      sources: [
+        { t: 'StatPearls: Galeazzi fractures (NBK470188)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK470188/' },
+        { t: 'Galeazzi fracture dislocations: an illustrated review (PMC7444983)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7444983/' },
+        { t: 'Rettig ME, Raskin KB. Galeazzi fracture-dislocation: a new treatment-oriented classification. J Hand Surg Am 2001', u: 'https://pubmed.ncbi.nlm.nih.gov/11279568/' }
       ]
     }
   ];
