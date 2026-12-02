@@ -1117,6 +1117,39 @@
         { t: 'AO Surgery Reference: Lenke classification', u: 'https://surgeryreference.aofoundation.org/spine/deformities/adolescent-idiopathic-scoliosis/further-reading/lenke-classification' },
         { t: 'PMC review: adolescent idiopathic scoliosis classification systems (PMC6259994)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6259994/' }
       ]
+    },
+    {
+      id: 'schenck', region: 'knee',
+      name: { en: 'Schenck classification (knee dislocation, KD)', ar: 'تصنيف شينك (خلع الركبة، KD)' },
+      note: { en: 'Based on which ligaments are torn. Vascular injury is reported in 5 to 15% of knee dislocations, highest in KD IV (StatPearls). The Kennedy classification (direction of tibial displacement) is not listed.', ar: 'يعتمد على الأربطة الممزقة. تُذكر إصابة الأوعية في ٥ إلى ١٥٪ من خلوع الركبة وهي الأعلى في KD IV (StatPearls). تصنيف كينيدي (اتجاه إزاحة الظنبوب) غير مدرج.' },
+      grades: [
+        ['KD I', 'Multiligament injury with either the ACL or the PCL', 'إصابة متعددة الأربطة مع الصليبي الأمامي أو الخلفي'],
+        ['KD II', 'ACL and PCL both torn; both collaterals intact', 'تمزق الصليبيين الأمامي والخلفي مع سلامة الجانبيين'],
+        ['KD III', 'ACL and PCL plus one collateral complex: KD IIIM (medial, MCL) or KD IIIL (lateral, LCL/posterolateral corner)', 'الصليبيان مع جانبي واحد: KD IIIM (الإنسي) أو KD IIIL (الوحشي)'],
+        ['KD IV', 'ACL, PCL, and both collateral complexes torn', 'تمزق الصليبيين والجانبيين كليهما'],
+        ['KD V', 'Multiligament injury with a periarticular fracture', 'إصابة متعددة الأربطة مع كسر حول المفصل']
+      ],
+      verify: V(2, 'Two sources agree on KD I to V: Radiopaedia (Schenck classification of knee dislocation) and StatPearls (Knee dislocation, NBK470595). Original: Schenck, J Knee Surg 1994 (not retrieved).', 'مصدران متفقان على KD I إلى V: Radiopaedia وStatPearls. الأصل: Schenck 1994 (لم يُسترجع).'),
+      sources: [
+        { t: 'Radiopaedia: Schenck classification of knee dislocation', u: 'https://radiopaedia.org/articles/schenck-classification-of-knee-dislocation' },
+        { t: 'StatPearls: Knee dislocation (NBK470595)', u: 'https://www.ncbi.nlm.nih.gov/sites/books/NBK470595/' }
+      ]
+    },
+    {
+      id: 'doyle', region: 'upper',
+      name: { en: 'Doyle classification (mallet finger)', ar: 'تصنيف دويل (إصبع المطرقة)' },
+      note: { en: 'Soft tissue (tendinous) versus bony mallet is the first useful split. Sub-types of type IV come from the Cambridge page and are not in StatPearls.', ar: 'التفريق بين النمط الوتري والعظمي هو أول تقسيم مفيد. الأنواع الفرعية للنوع IV من Cambridge وليست في StatPearls.' },
+      grades: [
+        ['I', 'Closed injury (blunt), loss of tendon continuity, with or without a small dorsal avulsion fracture', 'إصابة مغلقة مع فقد استمرارية الوتر، مع كسر قلعي صغير أو دونه'],
+        ['II', 'Open injury: laceration at or proximal to the DIP joint with loss of tendon continuity', 'إصابة مفتوحة: جرح عند المفصل بين السلاميات البعيد أو قبله مع قطع الوتر'],
+        ['III', 'Open injury: deep abrasion with loss of skin, subcutaneous cover and tendon substance', 'إصابة مفتوحة: سحجة عميقة مع فقد الجلد والنسيج تحت الجلد والوتر'],
+        ['IV', 'Mallet fracture of the distal phalanx: (A) physeal fracture in children; (B) hyperflexion, articular surface 20 to 50%; (C) hyperextension, articular surface usually over 50%, with volar subluxation', 'كسر مطرقي في السلامية البعيدة: (A) كسر صفيحة النمو عند الأطفال؛ (B) انثناء مفرط، سطح مفصلي ٢٠ إلى ٥٠٪؛ (C) بسط مفرط، سطح مفصلي غالبًا أكثر من ٥٠٪ مع خلع جزئي راحي']
+      ],
+      verify: V(2, 'Two sources agree on types I to IV: StatPearls (Mallet finger, NBK459373) and Cambridge Orthopaedics EasyTrauma (Mallet finger). Original: Doyle, in Green, Operative Hand Surgery 1993.', 'مصدران متفقان على الأنواع I إلى IV: StatPearls وCambridge Orthopaedics. الأصل: Doyle 1993.'),
+      sources: [
+        { t: 'StatPearls: Mallet finger (NBK459373)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK459373/' },
+        { t: 'Cambridge Orthopaedics: Mallet finger classification', u: 'https://www.cambridgeorthopaedics.com/easytrauma/classification/hand/mallet.htm' }
+      ]
     }
   ];
 
