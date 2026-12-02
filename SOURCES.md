@@ -68,5 +68,3 @@ NEXUS low-risk criteria (Hoffman NEJM 2000, Radiopaedia, WakeMed card).
 
 Classifications batch 11: Robinson, Mayo, Bado, Winquist-Hansen, Anderson-D'Alonzo, Levine-Edwards, Denis, Frykman, Herbert, Ruedi-Allgower, Weber. Sources are listed on each item; single-source items carry a badge.
 
-Mirels score (Classifications in Brief PMC3049613, Radiopaedia). Two sources agree on items, points and the 9-or-more threshold; the 7-or-less and 8 recommendations are from the first only.
-Ottawa ankle and midfoot rules (NHS Scotland card, NSW ECI, Radiopaedia). Three sources agree.
