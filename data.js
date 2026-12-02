@@ -996,6 +996,22 @@
       sources: [
         { t: 'Acetabular bone loss review table, Paprosky classification (PMC3792247)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3792247/' }
       ]
+    },
+    {
+      id: 'greenobrien', region: 'upper',
+      name: { en: 'Green and O\'Brien classification (thumb metacarpal base fractures)', ar: 'تصنيف غرين وأوبراين (كسور قاعدة مشط الإبهام)' },
+      note: { en: 'Most types are usually just called by their eponyms: Bennett and Rolando.', ar: 'غالبًا تُسمى الأنواع بأسمائها: بينيت ورولاندو.' },
+      grades: [
+        ['I', 'Simple intra-articular fracture (Bennett: partial articular fracture of the volar-ulnar base)', 'كسر مفصلي بسيط (بينيت: كسر مفصلي جزئي في القاعدة الراحية الزندية)'],
+        ['II', 'Comminuted intra-articular fracture (Rolando)', 'كسر مفصلي مفتت (رولاندو)'],
+        ['III', 'Extra-articular fracture at the base (pseudo-Bennett)', 'كسر خارج المفصل عند القاعدة (شبيه بينيت)'],
+        ['IV', 'Epiphyseal (physeal) fracture', 'كسر مشاشي (في الأطفال)']
+      ],
+      verify: V(2, 'Two sources agree: Radiopaedia (Green and O\'Brien classification) for the four types, and StatPearls (Rolando fracture, NBK542207) for the Bennett and Rolando definitions.', 'مصدران متفقان: Radiopaedia للأنواع الأربعة وStatPearls لتعريف بينيت ورولاندو.'),
+      sources: [
+        { t: 'Radiopaedia: Green and O\'Brien classification of thumb metacarpal fractures', u: 'https://radiopaedia.org/articles/green-and-obrien-classification-of-thumb-metacarpal-fractures' },
+        { t: 'StatPearls: Rolando fracture (NBK542207)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK542207/' }
+      ]
     }
   ];
 
