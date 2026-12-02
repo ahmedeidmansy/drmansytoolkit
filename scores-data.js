@@ -654,6 +654,36 @@
     ]
   });
 
+  defs.push({
+    id: 'mirels', area: 'tumour-spine',
+    name: { en: 'Mirels score (impending pathological fracture, long bone metastasis)', ar: 'مقياس Mirels (خطر الكسر المرضي الوشيك في نقائل العظام الطويلة)' },
+    intro: { en: 'Four items scored 1 to 3, total 4 to 12. Only for metastatic lesions in long bones. Pain is the least reproducible item.', ar: 'أربعة بنود من ١ إلى ٣، المجموع من ٤ إلى ١٢. للنقائل في العظام الطويلة فقط. الألم أقل البنود اتفاقًا بين الأطباء.' },
+    fields: [
+      { id: 'site', label: { en: 'Site of lesion', ar: 'موضع الآفة' }, opts: [opt(1, 'Upper limb', 'الطرف العلوي'), opt(2, 'Lower limb', 'الطرف السفلي'), opt(3, 'Peritrochanteric region of the femur', 'المنطقة حول المدور في الفخذ')] },
+      { id: 'pain', label: { en: 'Pain', ar: 'الألم' }, opts: [opt(1, 'Mild', 'خفيف'), opt(2, 'Moderate', 'متوسط'), opt(3, 'Functional (pain on loading or movement)', 'وظيفي (ألم مع التحميل أو الحركة)')] },
+      { id: 'nature', label: { en: 'Nature of lesion', ar: 'طبيعة الآفة' }, opts: [opt(1, 'Blastic', 'بانية'), opt(2, 'Mixed', 'مختلطة'), opt(3, 'Lytic', 'حالّة')] },
+      { id: 'size', label: { en: 'Size of lesion (proportion of the bone cortex)', ar: 'حجم الآفة (نسبة قشرة العظم)' }, opts: [opt(1, 'Less than 1/3', 'أقل من الثلث'), opt(2, '1/3 to 2/3', 'من الثلث إلى الثلثين'), opt(3, 'More than 2/3', 'أكثر من الثلثين')] }
+    ],
+    bands: [
+      { min: 4, max: 7, en: '7 or less: radiotherapy and drug treatment (published recommendation); fracture risk is low.', ar: '٧ أو أقل: علاج إشعاعي ودوائي (توصية منشورة)؛ خطر الكسر منخفض.' },
+      { min: 8, max: 8, en: '8: borderline. Treatment is a clinical judgement; the published probability of fracture is only about 15%.', ar: '٨: حد فاصل. القرار سريري؛ احتمال الكسر المنشور نحو ١٥٪ فقط.' },
+      { min: 9, max: 12, en: '9 or more: prophylactic fixation is recommended.', ar: '٩ أو أكثر: يوصى بالتثبيت الوقائي.' }
+    ],
+    note: { en: 'Valid only for metastatic lesions in long bones. Strict use at a score of 8 would over-treat. Clinical judgement and survival matter.', ar: 'صالح للنقائل في العظام الطويلة فقط. الالتزام الصارم عند الدرجة ٨ يؤدي إلى علاج زائد. الحكم السريري والبقيا مهمان.' },
+    examples: [
+      { vals: { site: 1, pain: 1, nature: 1, size: 1 }, total: 4 },
+      { vals: { site: 2, pain: 2, nature: 2, size: 2 }, total: 8 },
+      { vals: { site: 3, pain: 3, nature: 3, size: 3 }, total: 12 }
+    ],
+    verify: { level: 2,
+      en: 'Two sources agree on the four items, the 1 to 3 points per item, the 4 to 12 range and the 9-or-more fixation threshold: Classifications in Brief (Clin Orthop Relat Res, PMC3049613) and Radiopaedia. Only the first lists the peritrochanteric site as 3 points and gives the 7-or-less and 8 recommendations (Radiopaedia says lower scores get clinical management and radiotherapy, and 8 is a judgement call). Original: Mirels, Clin Orthop Relat Res 1989;249:256.',
+      ar: 'مصدران يتفقان على البنود الأربعة والدرجات ١ إلى ٣ والمدى ٤ إلى ١٢ وحد ٩ فأكثر للتثبيت: Classifications in Brief وRadiopaedia. الأول فقط يذكر المنطقة حول المدور بثلاث درجات ويعطي توصيتي ٧ فأقل و٨. الأصل: Mirels 1989.' },
+    sources: [
+      { t: 'Classifications in Brief: Mirels classification. Clin Orthop Relat Res (PMC3049613)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3049613/' },
+      { t: 'Radiopaedia: Mirels classification of pathological fracture risk', u: 'https://radiopaedia.org/articles/mirels-classification-pathological-fracture-risk-1' }
+    ]
+  });
+
   S.pending = [
     { name: { en: 'Caton-Deschamps index (patella height)', ar: 'مؤشر Caton-Deschamps (ارتفاع الرضفة)' },
       note: { en: 'Published cut-offs conflict between sources (0.6 to 1.3 normal in one, alta at 1.2 or more in another); original paper not opened.', ar: 'الحدود المنشورة متضاربة بين المصادر (طبيعي ٠٫٦ إلى ١٫٣ في أحدها والعالية ١٫٢ أو أكثر في آخر)؛ لم تُفتح الورقة الأصلية.' } },

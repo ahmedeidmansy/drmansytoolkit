@@ -67,3 +67,5 @@ NEXUS low-risk criteria (Hoffman NEJM 2000, Radiopaedia, WakeMed card).
 - MESS: the source table starts ischaemia scoring at 1 (no 0 option). The original paper was not accessible in full.
 
 Classifications batch 11: Robinson, Mayo, Bado, Winquist-Hansen, Anderson-D'Alonzo, Levine-Edwards, Denis, Frykman, Herbert, Ruedi-Allgower, Weber. Sources are listed on each item; single-source items carry a badge.
+
+Mirels score (Classifications in Brief PMC3049613, Radiopaedia). Two sources agree on items, points and the 9-or-more threshold; the 7-or-less and 8 recommendations are from the first only.
