@@ -691,6 +691,38 @@
     ]
   });
 
+  defs.push({
+    id: 'ccsr', area: 'trauma', noPoints: true,
+    name: { en: 'Canadian C-spine rule', ar: 'القاعدة الكندية للعمود العنقي' },
+    intro: { en: 'Alert (GCS 15) and stable trauma patient, 16 years or older, where cervical spine injury is a concern. Not for obtunded, intoxicated or unstable patients. Tick what applies.', ar: 'مريض إصابات واعٍ (GCS 15) ومستقر الحالة بعمر 16 سنة أو أكثر مع اشتباه بإصابة العمود العنقي. لا تُستخدم للمرضى فاقدي الوعي أو المسممين أو غير المستقرين. علّم على ما ينطبق.' },
+    fields: [
+      chk('age65', 1, 'HIGH RISK: age 65 years or over', 'خطورة عالية: العمر 65 سنة أو أكثر'),
+      chk('mech', 1, 'HIGH RISK: dangerous mechanism (fall from 3 ft / 1 m or 5 stairs or more; axial load to the head, e.g. diving; MVC high speed over 100 km/h, rollover or ejection; motorized recreational vehicle; bicycle collision)', 'خطورة عالية: آلية خطرة (سقوط من 3 أقدام / متر واحد أو 5 درجات سلم أو أكثر؛ حمل محوري على الرأس كالغوص؛ حادث سيارة بسرعة تفوق 100 كم/س أو انقلاب أو قذف خارج المركبة؛ مركبة ترفيهية ميكانيكية؛ تصادم دراجة هوائية)'),
+      chk('pares', 1, 'HIGH RISK: paraesthesia in extremities', 'خطورة عالية: تنميل في الأطراف'),
+      chk('lr_mvc', 1, 'Low risk: simple rear-end MVC (excludes pushed into oncoming traffic, hit by bus or large truck, rollover, hit by high-speed vehicle)', 'خطورة منخفضة: حادث اصطدام خلفي بسيط (يستثني الدفع نحو حركة السير المقبلة أو الاصطدام بحافلة أو شاحنة كبيرة أو الانقلاب أو الاصطدام بمركبة سريعة)'),
+      chk('lr_sit', 1, 'Low risk: sitting position in the emergency department', 'خطورة منخفضة: وضعية الجلوس في قسم الطوارئ'),
+      chk('lr_amb', 1, 'Low risk: ambulatory at any time since the injury', 'خطورة منخفضة: قادر على المشي في أي وقت منذ الإصابة'),
+      chk('lr_delay', 1, 'Low risk: delayed (not immediate) onset of neck pain', 'خطورة منخفضة: ألم رقبة متأخر البدء (وليس فوريًا)'),
+      chk('lr_tender', 1, 'Low risk: no midline cervical spine tenderness', 'خطورة منخفضة: لا ألم عند الخط الأوسط للعمود العنقي'),
+      chk('rotate', 1, 'Able to actively rotate the neck 45 degrees left and right (assessed only when a low-risk factor is present)', 'قادر على تدوير الرقبة فعليًا 45 درجة يمينًا ويسارًا (يُقيَّم فقط عند وجود عامل خطورة منخفضة)')
+    ],
+    calc: function (v) {
+      if (v.age65 || v.mech || v.pares) return { total: null, text: { en: 'High-risk factor present: cervical spine imaging is warranted (CT is the modality of choice in adults).', ar: 'يوجد عامل خطورة عالية: يلزم تصوير العمود العنقي (والتصوير المقطعي هو الوسيلة المفضلة عند البالغين).' } };
+      var low = ['lr_mvc', 'lr_sit', 'lr_amb', 'lr_delay', 'lr_tender'].some(function (k) { return v[k]; });
+      if (!low) return { total: null, text: { en: 'No low-risk factor: the rule does not allow imaging to be skipped; cervical spine imaging is warranted.', ar: 'لا يوجد عامل خطورة منخفضة: القاعدة لا تسمح بتجاوز التصوير؛ يلزم تصوير العمود العنقي.' } };
+      return v.rotate
+        ? { total: null, text: { en: 'No high-risk factor, a low-risk factor present, and 45-degree rotation possible: no cervical spine imaging required by the rule. Use clinical judgement.', ar: 'لا عامل خطورة عالية، ويوجد عامل خطورة منخفضة، والتدوير 45 درجة ممكن: القاعدة لا تستدعي تصوير العمود العنقي. استخدم الحكم السريري.' } }
+        : { total: null, text: { en: 'Low-risk factor present but unable to rotate the neck 45 degrees: cervical spine imaging is warranted.', ar: 'يوجد عامل خطورة منخفضة لكن لا يمكن تدوير الرقبة 45 درجة: يلزم تصوير العمود العنقي.' } };
+    },
+    verify: { level: 2,
+      en: 'Two independent sources agree on all three steps, every high-risk and low-risk factor and the 45-degree rotation test: the Trauma Services BC clinical practice guideline (2023, adapted from Stiell et al. NEJM 2003) and Radiopaedia (citing Stiell et al. JAMA 2001;286:1841-8 and NEJM 2003;349:2510-8). Both list fall height as 3 ft / 5 stairs; one says "3 feet or more" and the other "over 3 ft", flagged here as 3 ft / 1 m or more. The derivation study reported 100% sensitivity (95% CI 98-100%) for clinically important injuries. The rule applies only to alert (GCS 15), stable patients; CT is the imaging modality of choice in adults per the BC guideline.',
+      ar: 'مصدران مستقلان يتفقان على الخطوات الثلاث وكل عاملي الخطورة العالية والمنخفضة واختبار التدوير 45 درجة: الدليل السريري لخدمات إصابات كولومبيا البريطانية (2023، مقتبس من Stiell وآخرون NEJM 2003) وRadiopaedia (يستشهد بـ Stiell وآخرون JAMA 2001 وNEJM 2003). كلاهما يذكر ارتفاع السقوط 3 أقدام / 5 درجات سلم؛ أحدهما يقول "3 أقدام أو أكثر" والآخر "أكثر من 3 أقدام"، وموضح هنا بـ 3 أقدام / متر واحد أو أكثر. أظهرت دراسة الاشتقاق حساسية 100٪ (فاصل ثقة 95٪: 98-100٪) للإصابات المهمة سريريًا. تنطبق القاعدة فقط على المرضى الواعين (GCS 15) المستقرين؛ والتصوير المقطعي هو الوسيلة المفضلة عند البالغين حسب دليل كولومبيا البريطانية.' },
+    sources: [
+      { t: 'Trauma Services BC: Management of suspected or confirmed spinal injury in adults, Appendix A (2023)', u: 'https://www.phsa.ca/Documents/Trauma-Services/12_2023-07-28_Spine_Appendix%20A.pdf' },
+      { t: 'Radiopaedia: Canadian C-spine rules (rID 54095)', u: 'https://radiopaedia.org/articles/canadian-c-spine-rules-3' },
+      { t: 'Stiell IG et al. The Canadian C-Spine Rule for Radiography in Alert and Stable Trauma Patients. JAMA 2001;286(15):1841-8', u: 'https://jamanetwork.com/journals/jama/fullarticle/194296' }
+    ]
+  });
   S.pending = [
     { name: { en: 'Caton-Deschamps index (patella height)', ar: 'مؤشر Caton-Deschamps (ارتفاع الرضفة)' },
       note: { en: 'Published cut-offs conflict between sources (0.6 to 1.3 normal in one, alta at 1.2 or more in another); original paper not opened.', ar: 'الحدود المنشورة متضاربة بين المصادر (طبيعي ٠٫٦ إلى ١٫٣ في أحدها والعالية ١٫٢ أو أكثر في آخر)؛ لم تُفتح الورقة الأصلية.' } },

@@ -46,6 +46,15 @@ assert.ok(/indeterminate/.test(band('sins', { loc: 2, pain: 3, lesion: 2, align:
 assert.ok(/unstable/.test(band('sins', { loc: 3, pain: 3, lesion: 2, align: 4, collapse: 1, post: 0 }).en)); // 13
 // NHFS max
 assert.strictEqual(S.compute(S.defs.find(d => d.id === 'nhfs'), { age: 4, male: true, hb: true, amts: true, inst: true, comorb: true, malig: true }).max, 10);
+
+// Canadian C-spine rule decision paths
+const cb = (v) => S.defs.find(d => d.id === 'ccsr').calc(v).text.en;
+assert.ok(/No low-risk factor/.test(cb({})), 'ccsr empty -> image');
+assert.ok(/High-risk factor/.test(cb({ age65: true, lr_sit: true, rotate: true })), 'ccsr age65 -> image');
+assert.ok(/High-risk factor/.test(cb({ pares: true })), 'ccsr paraesthesia -> image');
+assert.ok(/no cervical spine imaging required/.test(cb({ lr_sit: true, rotate: true })), 'ccsr low-risk + rotation -> clear');
+assert.ok(/unable to rotate/.test(cb({ lr_amb: true, rotate: false })), 'ccsr low-risk, no rotation -> image');
+assert.ok(/No low-risk factor/.test(cb({ rotate: true })), 'ccsr rotation alone -> image');
 const rb = (v) => S.compute(S.defs.find(d => d.id === 'rcri'), v).band.en;
 assert.ok(/0\.4%/.test(rb({}))); assert.ok(/6\.6%/.test(rb({ ihd: true, chf: true }))); assert.ok(/3 or more/.test(rb({ surg: true, ihd: true, chf: true })));
 console.log('scores tests passed: ' + S.defs.length + ' scores, ' + nEx + ' examples');
