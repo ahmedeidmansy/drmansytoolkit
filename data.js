@@ -1209,6 +1209,22 @@
         { t: 'Radiopaedia: Hoffa fracture (rID 16584)', u: 'https://radiopaedia.org/articles/hoffa-fracture' }
       ]
     },
+    {
+      id: 'bryanmorrey', region: 'upper',
+      name: { en: 'Bryan and Morrey (modified) classification of capitellum fractures', ar: 'تصنيف برايان وموري (المعدّل) لكسور رأس العضد (الكابيتيلوم)' },
+      note: { en: 'Coronal-shear fractures of the capitellum, four types; CT is usually warranted because plain films underestimate the extent. Eponyms: I Hahn-Steinthal, II Kocher-Lorenz, III Broberg-Morrey (Grantham), IV McKee.', ar: 'كسور قصّ إكليلية في الكابيتيلوم، أربعة أنواع؛ ويُحتاج عادةً للتصوير المقطعي لأن الأشعة البسيطة تُقلل من حجم الإصابة. الأسماء: I هان-شتاينتال، II كوخر-لورنز، III بروبرغ-موري (غرانثام)، IV ماكي.' },
+      grades: [
+        ['I (Hahn-Steinthal)', 'Complete osteochondral fracture of the capitellum with a substantial bony fragment; the trochlea can also be involved.', 'كسر عظمي غضروفي كامل للكابيتيلوم مع قطعة عظمية كبيرة؛ وقد يشمل البكرة أيضًا.'],
+        ['II (Kocher-Lorenz)', 'Anterior osteochondral shear fracture with minimal subchondral bone: a shell of articular cartilage.', 'كسر قصّ عظمي غضروفي أمامي مع عظم تحت غضروفي ضئيل: قشرة من الغضروف المفصلي.'],
+        ['III (Broberg-Morrey / Grantham)', 'Compressed or comminuted fracture of the capitellum.', 'كسر انضغاطي أو متفتت في الكابيتيلوم.'],
+        ['IV (McKee)', 'Coronal shear fracture involving the capitellum and extending into the trochlea; may show the double-arc sign on the lateral radiograph.', 'كسر قصّ إكليلي يشمل الكابيتيلوم ويمتد إلى البكرة؛ وقد تظهر علامة القوسين على صورة الأشعة الجانبية.']
+      ],
+      verify: V(2, 'Two independent sources agree on all four types of the modified Bryan and Morrey system: Radiopaedia (capitellum fracture, citing Bryan and Morrey 1985 with the McKee type IV addition) and Cambridge Orthopaedics trauma teaching pages (Bryan and Morrey 1985, Grantham 1981, McKee). Cambridge notes that no universally accepted system exists and that apparent capitellum-only fractures are often more complex; flagged here. Ring and Jupiter 2003 proposed an alternative articular-fracture system, not included.', 'مصدران مستقلان يتفقان على الأنواع الأربعة لنظام برايان وموري المعدّل: Radiopaedia (كسر الكابيتيلوم، يستشهد بـ Bryan وMorrey 1985 مع إضافة النوع IV من McKee) وصفحات Cambridge Orthopaedics التعليمية للإصابات (Bryan وMorrey 1985، Grantham 1981، McKee). تذكر Cambridge أنه لا يوجد نظام مقبول عالميًا وأن الكسور التي تبدو مقتصرة على الكابيتيلوم غالبًا ما تكون أكثر تعقيدًا؛ وهذا موضح هنا. اقترح Ring وJupiter عام 2003 نظامًا بديلًا للكسور المفصلية، وهو غير مدرج.'),
+      sources: [
+        { t: 'Radiopaedia: Capitellum fracture', u: 'https://radiopaedia.org/articles/capitellum-fracture' },
+        { t: 'Cambridge Orthopaedics: Capitellum classification', u: 'https://www.cambridgeorthopaedics.com/easytrauma/classification/elbow/capitellum.htm' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
