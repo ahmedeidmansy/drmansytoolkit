@@ -866,6 +866,54 @@
         { t: 'Classifications in Brief: The Eaton-Littler classification of thumb carpometacarpal joint arthrosis. Clin Orthop Relat Res 2016', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5085928/' },
         { t: 'Radiopaedia: Eaton-Littler classification of thumb carpometacarpal joint osteoarthritis', u: 'https://radiopaedia.org/articles/eaton-littler-classification-of-thumb-carpometacarpal-joint-osteoarthritis' }
       ]
+    },
+    {
+      id: 'pipkin', region: 'hip',
+      name: { en: 'Pipkin classification (femoral head fracture with hip dislocation)', ar: 'تصنيف بيبكن (كسر رأس الفخذ مع خلع الورك)' },
+      note: { en: 'The fovea capitis divides types I and II. Type III has the worst risk of avascular necrosis in the sources and is the rarest.', ar: 'الحفرة المركزية (fovea) تفصل النوعين I وII. النوع III أخطر على النخر اللاوعائي وهو الأندر.' },
+      grades: [
+        ['I', 'Fracture below (caudal to) the fovea capitis; small, outside the weight-bearing surface', 'كسر تحت الحفرة المركزية؛ صغير وخارج سطح تحميل الوزن'],
+        ['II', 'Fracture above (cephalad to) the fovea capitis; large, involves the weight-bearing surface', 'كسر فوق الحفرة المركزية؛ كبير ويشمل سطح تحميل الوزن'],
+        ['III', 'Type I or II fracture with a femoral neck fracture', 'كسر من النوع I أو II مع كسر عنق الفخذ'],
+        ['IV', 'Type I or II fracture with an acetabular fracture (usually posterior wall)', 'كسر من النوع I أو II مع كسر الحُق (غالبًا الجدار الخلفي)']
+      ],
+      verify: V(2, 'Two sources agree: Classifications in Brief (Clin Orthop Relat Res 2018, PMC5916590) and Radiopaedia. Original: Pipkin, J Bone Joint Surg Am 1957. The Yoon modification is not listed.', 'مصدران متفقان: Classifications in Brief وRadiopaedia. الأصل: Pipkin 1957. تعديل Yoon غير مدرج.'),
+      sources: [
+        { t: 'Classifications in Brief: The Pipkin classification of femoral head fractures. Clin Orthop Relat Res 2018', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5916590/' },
+        { t: 'Radiopaedia: Pipkin classification of femoral head fractures', u: 'https://radiopaedia.org/articles/pipkin-classification-of-femoral-head-fractures' }
+      ]
+    },
+    {
+      id: 'thompsonepstein', region: 'hip',
+      name: { en: 'Thompson and Epstein classification (posterior hip dislocation)', ar: 'تصنيف تومسون وإبستين (الخلع الخلفي للورك)' },
+      note: { en: 'Based on the associated fracture. Type V is sub-classified by Pipkin. Complications were more frequent in type IV in the series cited by StatPearls.', ar: 'يعتمد على الكسر المرافق. النوع V يُصنف فرعيًا حسب بيبكن. كانت المضاعفات أكثر في النوع IV في السلسلة التي يذكرها StatPearls.' },
+      grades: [
+        ['I', 'Dislocation with or without a minor fracture', 'خلع مع كسر صغير أو دونه'],
+        ['II', 'Dislocation with a large single fracture of the posterior acetabular rim', 'خلع مع كسر كبير مفرد في الحافة الخلفية للحُق'],
+        ['III', 'Dislocation with comminution of the acetabular rim, with or without a major fragment', 'خلع مع تفتت حافة الحُق مع قطعة كبيرة أو دونها'],
+        ['IV', 'Dislocation with fracture of the acetabular floor', 'خلع مع كسر قاع الحُق'],
+        ['V', 'Dislocation with fracture of the femoral head (sub-classified by Pipkin)', 'خلع مع كسر رأس الفخذ (يُصنف فرعيًا حسب بيبكن)']
+      ],
+      verify: V(2, 'Two sources agree: StatPearls (Posterior hip dislocation, NBK459319; confirms the classification, type V by Pipkin and the Pipkin III/IV wording) and OrthopaedicsOne (the type I to V wording used here). Original: Thompson and Epstein, J Bone Joint Surg Am 1951;33:746.', 'مصدران متفقان: StatPearls (يؤكد التصنيف والنوع V حسب بيبكن) وOrthopaedicsOne (صياغة الأنواع I إلى V). الأصل: Thompson وEpstein 1951.'),
+      sources: [
+        { t: 'StatPearls: Posterior hip dislocation (NBK459319)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK459319/' },
+        { t: 'OrthopaedicsOne: Posterior hip dislocations, Thompson and Epstein classification', u: 'https://www.orthopaedicsone.com/orthopaedicsone-articles-posterior-hip-dislocations-thompson-and-epstein-classification/' }
+      ]
+    },
+    {
+      id: 'reganmorrey', region: 'upper',
+      name: { en: 'Regan and Morrey classification (coronoid fracture)', ar: 'تصنيف ريغان ومورّي (كسر الناتئ الإكليلي)' },
+      note: { en: 'Based on the proportion of the coronoid involved on the lateral radiograph. There are no precise cut-offs between types I and II. Coronoid fractures are often associated with ligament injury and persistent elbow instability.', ar: 'يعتمد على نسبة الناتئ الإكليلي المصابة على الصورة الجانبية. لا حدود دقيقة بين النوعين I وII. غالبًا ترافق كسور الإكليلي إصابة الأربطة وعدم ثبات مستمر في المرفق.' },
+      grades: [
+        ['I', 'Avulsion (shear) of the tip of the coronoid', 'قلع (قص) لرأس الناتئ الإكليلي'],
+        ['II', 'Single or comminuted fragment involving 50% or less of the coronoid (original: less than 50%)', 'قطعة مفردة أو مفتتة تشمل ٥٠٪ أو أقل من الناتئ (الأصل: أقل من ٥٠٪)'],
+        ['III', 'Fragment involving more than 50% of the coronoid', 'قطعة تشمل أكثر من ٥٠٪ من الناتئ الإكليلي']
+      ],
+      verify: V(1, 'Read from Classifications in Brief (Clin Orthop Relat Res 2019, PMC6437590), which cites Regan and Morrey, J Bone Joint Surg Am 1989;71:1348. The type III wording is inferred from that paper stating that over 50% involvement matters and from the original type II definition. The original abstract could not be retrieved. Single source.', 'من Classifications in Brief الذي يستشهد بـ Regan وMorrey 1989. صياغة النوع III مستنتجة من ذكر الورقة أن إصابة أكثر من ٥٠٪ مهمة ومن تعريف النوع II الأصلي. تعذر استرجاع ملخص الأصل. مصدر واحد.'),
+      sources: [
+        { t: 'Classifications in Brief: Regan-Morrey classification of coronoid fractures. Clin Orthop Relat Res 2019', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6437590/' },
+        { t: 'Regan W, Morrey B. Fractures of the coronoid process of the ulna. J Bone Joint Surg Am 1989;71:1348-1354 (abstract not retrieved)', u: 'https://pubmed.ncbi.nlm.nih.gov/2793888/' }
+      ]
     }
   ];
 
