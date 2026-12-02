@@ -1327,6 +1327,23 @@
         { t: 'StatPearls: Terrible triad of the elbow (NBK589675)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK589675/' }
       ]
     },
+    {
+      id: 'odriscoll', region: 'upper',
+      name: { en: "O'Driscoll classification (coronoid process fracture)", ar: 'تصنيف أودريسكول (كسر الناتئ الغرابي)' },
+      note: { en: 'Coronoid fractures by location: tip, anteromedial facet, or base. Stability falls as the fracture involves more of the process; type II and III generally need surgical repair. Regan-Morrey (by fragment height) is the older system, listed separately.', ar: 'كسور الناتئ الغرابي حسب الموضع: القمة أو الوجيهة الأمامية الإنسية أو القاعدة. يقل الثبات كلما شمل الكسر أكثر من الناتئ؛ والنوعان II وIII يحتاجان إصلاحًا جراحيًا غالبًا. تصنيف Regan-Morrey (حسب ارتفاع القطعة) هو الأقدم ومدرج منفصلًا.' },
+      grades: [
+        ['I', 'Transverse tip fracture affecting about one-third of the process', 'كسر مستعرض في القمة يشمل نحو ثلث الناتئ'],
+        ['II.1', 'Anteromedial facet: anteromedial portion only', 'الوجيهة الأمامية الإنسية: الجزء الأمامي الإنسي فقط'],
+        ['II.2', 'Anteromedial portion and tip', 'الجزء الأمامي الإنسي والقمة'],
+        ['II.3', 'Anteromedial portion, tip, and over half of the sublime tubercle', 'الجزء الأمامي الإنسي والقمة وأكثر من نصف الحديبة السامية'],
+        ['III', 'Base of the coronoid: over half of the coronoid body disrupted (a StatPearls variant splits a subtype with an associated olecranon fracture)', 'قاعدة الناتئ: اضطراب أكثر من نصف جسم الناتئ (تقسم صياغة StatPearls نوعًا فرعيًا مصحوبًا بكسر الزندي الزجي)']
+      ],
+      verify: V(2, 'The three-type structure (tip, anteromedial facet with three subtypes, base over 50% of the body) agrees between Radiopaedia (O Driscoll classification, citing O Driscoll et al. Instr Course Lect 2003 and Wells and Ablove 2008) and StatPearls (terrible triad, NBK589675). Detail differences are flagged: StatPearls splits tip fractures by 2 mm of coronoid height while Radiopaedia uses one-third of the process; StatPearls words anteromedial subtype 3 as rim and sublime tubercle without the tip, Radiopaedia includes the tip and over 50% of the sublime tubercle. The Radiopaedia wording is shown. Treatment implications (type I non-operative if stable, II and III surgical) follow both sources.', 'البنية الثلاثية (قمة، ووجيهة أمامية إنسية بثلاثة أنواع فرعية، وقاعدة بأكثر من ٥٠٪ من الجسم) متفقة بين Radiopaedia (يستشهد بـ O Driscoll وآخرين 2003 وWells وAblove 2008) وStatPearls. تفاصيل مختلفة موضحة: يقسم StatPearls كسور القمة بحد ٢ مم من ارتفاع الناتئ بينما يستخدم Radiopaedia ثلث الناتئ؛ ويصوغ StatPearls النوع الفرعي ٣ الأمامي الإنسي كحافة وحديبة سامية دون القمة، بينما يشمل Radiopaedia القمة وأكثر من ٥٠٪ من الحديبة السامية. المعروض صياغة Radiopaedia. الدلالات العلاجية (النوع I غير جراحي إن كان مستقرًا، وII وIII جراحيان) من المصدرين معًا.'),
+      sources: [
+        { t: "Radiopaedia: O'Driscoll classification of coronoid process fractures", u: 'https://radiopaedia.org/articles/odriscoll-classification-of-coronoid-process-fractures' },
+        { t: 'StatPearls: Terrible triad of the elbow (NBK589675), coronoid subclassification', u: 'https://www.ncbi.nlm.nih.gov/books/NBK589675/' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
