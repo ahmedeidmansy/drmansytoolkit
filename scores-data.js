@@ -874,6 +874,29 @@
       { t: 'Shirley Ryan AbilityLab: Lower Extremity Functional Scale', u: 'https://www.sralab.org/rehabilitation-measures/lower-extremity-functional-scale' }
     ]
   });
+  defs.push({
+    id: 'oxfordknee', area: 'knee', noPoints: true,
+    name: { en: 'Oxford Knee Score - score entry and interpretation', ar: 'درجة أكسفورد للركبة - إدخال الدرجة وتفسيرها' },
+    intro: { en: 'The Oxford Knee Score questionnaire is copyright (Isis Innovation / Oxford University Innovation) and its 12 items are not reproduced here. Complete the licensed questionnaire elsewhere and enter the total (0 to 48, higher is better) for interpretation.', ar: 'استبيان درجة أكسفورد للركبة محمي بحقوق النشر (Oxford University Innovation) وبنوده الاثنا عشر غير منقولة هنا. أكمل الاستبيان المرخص في مكانه وأدخل المجموع (٠ إلى ٤٨، الأعلى أفضل) للتفسير.' },
+    fields: [num('score', 'Total Oxford Knee Score (0-48)', 'مجموع درجة أكسفورد للركبة (٠-٤٨)', 0, 48)],
+    calc: function (v) {
+      var s = Math.round(Number(v.score));
+      if (isNaN(s) || s < 0 || s > 48) return { total: null, text: { en: 'Out of range: the Oxford Knee Score total must be a whole number from 0 to 48. No interpretation shown.', ar: 'خارج النطاق: يجب أن يكون مجموع درجة أكسفورد للركبة رقمًا صحيحًا من ٠ إلى ٤٨. لا يظهر تفسير.' } };
+      var band = s >= 40 ? { en: '40 to 48: may indicate satisfactory joint function; may not require formal treatment.', ar: '٤٠ إلى ٤٨: قد يشير إلى وظيفة مفصلية مرضية؛ وقد لا يحتاج علاجًا رسميًا.' }
+        : s >= 30 ? { en: '30 to 39: may indicate mild to moderate knee arthritis; may benefit from non-surgical treatment (exercise, weight loss, anti-inflammatory medication).', ar: '٣٠ إلى ٣٩: قد يشير إلى خشونة ركبة خفيفة إلى متوسطة؛ وقد يفيد العلاج غير الجراحي (تمارين وإنقاص وزن ومضادات التهاب).' }
+        : s >= 20 ? { en: '20 to 29: may indicate moderate to severe knee arthritis; assessment and consideration of an orthopaedic consult are suggested.', ar: '٢٠ إلى ٢٩: قد يشير إلى خشونة ركبة متوسطة إلى شديدة؛ يُقترح التقييم والنظر في استشارة جراح عظام.' }
+        : { en: '0 to 19: may indicate severe knee arthritis; surgical intervention is highly likely to be needed.', ar: '٠ إلى ١٩: قد يشير إلى خشونة ركبة شديدة؛ والتدخل الجراحي مرجح بشدة.' };
+      return { total: null, text: { en: 'Score ' + s + ' / 48. ' + band.en + ' These bands come from the Oxford group patient information sheets, not a peer-reviewed validation. A change of about 7 to 9 points is a sensible threshold for real improvement.', ar: 'الدرجة ' + s + ' / ٤٨. ' + band.ar + ' هذه الفئات من نشرات معلومات المرضى لمجموعة أكسفورد وليست تحققًا محكمًا. تغير نحو ٧ إلى ٩ نقاط حد معقول لتحسن حقيقي.' } };
+    },
+    verify: { level: 2,
+      en: 'The 0-48 scoring direction (higher is better) and the four interpretation bands agree between Physiotutors (Oxford Knee Score), orthopaedicscore.com and the Gorav Datta practice page. Physiotutors notes the bands originate from Oxford group patient information sheets rather than a peer-reviewed validation, so the page states that caveat with every result. The original instrument is Dawson et al., J Bone Joint Surg Br 1998;80(1):63-9. The questionnaire is proprietary, so this page is score-entry only by design; the older reversed 12-60 scoring exists in some papers, and this page assumes the standard 0-48 form.',
+      ar: 'اتجاه الدرجات ٠-٤٨ (الأعلى أفضل) وفئات التفسير الأربع متفقة بين Physiotutors و orthopaedicscore.com وصفحة عيادة Gorav Datta. يشير Physiotutors إلى أن الفئات مصدرها نشرات معلومات المرضى لمجموعة أكسفورد وليست تحققًا محكمًا، لذا تذكر الصفحة هذا التحفظ مع كل نتيجة. الأداة الأصلية لـ Dawson وآخرين J Bone Joint Surg Br 1998. الاستبيان محمي، لذا صُممت الصفحة لإدخال الدرجة فقط؛ وتوجد في بعض الأوراق صيغة معكوسة ١٢-٦٠، وهذه الصفحة تفترض الصيغة المعتادة ٠-٤٨.' },
+    sources: [
+      { t: 'Physiotutors: Oxford Knee Score (bands, MCID/MDC, caveat)', u: 'https://www.physiotutors.com/questionnaires/oxford-knee-score-oks/' },
+      { t: 'Orthopaedic Scores: Oxford Knee Score grading', u: 'https://www.orthopaedicscore.com/scorepages/oxford_knee_score.html' },
+      { t: 'Dawson J et al. J Bone Joint Surg Br 1998;80(1):63-9 (original instrument)', u: 'https://goravdatta.com/oxford-knee-score/' }
+    ]
+  });
   S.pending = [
     { name: { en: 'Caton-Deschamps index (patella height)', ar: 'مؤشر Caton-Deschamps (ارتفاع الرضفة)' },
       note: { en: 'Published cut-offs conflict between sources (0.6 to 1.3 normal in one, alta at 1.2 or more in another); original paper not opened.', ar: 'الحدود المنشورة متضاربة بين المصادر (طبيعي ٠٫٦ إلى ١٫٣ في أحدها والعالية ١٫٢ أو أكثر في آخر)؛ لم تُفتح الورقة الأصلية.' } },

@@ -56,6 +56,13 @@ assert.ok(/no cervical spine imaging required/.test(cb({ lr_sit: true, rotate: t
 assert.ok(/unable to rotate/.test(cb({ lr_amb: true, rotate: false })), 'ccsr low-risk, no rotation -> image');
 assert.ok(/No low-risk factor/.test(cb({ rotate: true })), 'ccsr rotation alone -> image');
 
+// Oxford Knee Score entry bands and range refusal
+const okn = (v) => S.defs.find(d => d.id === "oxfordknee").calc(v).text.en;
+assert.ok(/satisfactory/.test(okn({ score: 48 })), 'oks 48 satisfactory');
+assert.ok(/mild to moderate/.test(okn({ score: 30 })), 'oks 30 mild-moderate');
+assert.ok(/moderate to severe/.test(okn({ score: 20 })), 'oks 20 mod-severe');
+assert.ok(/severe/.test(okn({ score: 0 })), 'oks 0 severe');
+assert.ok(/Out of range/.test(okn({ score: 49 })), 'oks 49 refused');
 // Oxford Hip Score entry bands and range refusal
 const oh = (v) => S.defs.find(d => d.id === 'oxfordhip').calc(v).text.en;
 assert.ok(/satisfactory/.test(oh({ score: 44 })), 'ohs 44 satisfactory');
