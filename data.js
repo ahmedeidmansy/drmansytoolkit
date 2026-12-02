@@ -768,7 +768,7 @@
     {
       id: 'goutallier', region: 'upper',
       name: { en: 'Goutallier classification (fatty infiltration of rotator cuff muscle)', ar: 'تصنيف غوتالييه (التسلل الدهني لعضلات الكفة المدورة)' },
-      note: { en: 'Graded on the oblique-sagittal CT or T1 MRI slice. Grades 3 and 4 are linked to poorer function after repair.', ar: 'يُقيَّم على شريحة سهمية مائلة بالأشعة المقطعية أو الرنين T1. الدرجتان 3 و4 ترتبطان بوظيفة أسوأ بعد الإصلاح.' },
+      note: { en: 'Best assessed on non-fat-saturated oblique-sagittal T1 MRI. Grades 3 and 4 are linked to poorer function after repair.', ar: 'يُقيَّم الأفضل على الرنين T1 السهمي المائل دون كبت الدهن. الدرجتان 3 و4 ترتبطان بوظيفة أسوأ بعد الإصلاح.' },
       grades: [
         ['0', 'Normal muscle', 'عضلة طبيعية'],
         ['1', 'Some fatty streaks', 'بعض الخطوط الدهنية'],
