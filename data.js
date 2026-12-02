@@ -946,6 +946,23 @@
         { t: 'Review of glenoid morphology classification, Walch (PMC5539019)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5539019/' },
         { t: 'Radiopaedia: Walch classification (not extracted)', u: 'https://radiopaedia.org/articles/walch-classification' }
       ]
+    },
+    {
+      id: 'catterall', region: 'paeds',
+      name: { en: 'Catterall classification (Perthes disease)', ar: 'تصنيف كاتيرال (مرض بيرثس)' },
+      note: { en: 'Based on how much of the femoral head epiphysis is involved on radiographs. Often used alongside Herring (lateral pillar).', ar: 'يعتمد على مقدار إصابة مشاش رأس الفخذ في الأشعة. يُستخدم غالبًا مع تصنيف هيرينغ (العمود الوحشي).' },
+      grades: [
+        ['I', 'Anterior epiphysis only', 'المشاش الأمامي فقط'],
+        ['II', 'Anterior epiphysis with a clear sequestrum', 'المشاش الأمامي مع قطعة ميتة (sequestrum) واضحة'],
+        ['III', 'Most of the head involved; only a small part of the epiphysis is spared (head-within-head appearance)', 'معظم الرأس مصاب ويبقى جزء صغير سليم (مظهر رأس داخل رأس)'],
+        ['IV', 'Whole head involved, complete collapse and flattening', 'الرأس كله مصاب مع انهيار كامل وتسطح']
+      ],
+      verify: V(2, 'Two sources agree on the four groups: Radiopaedia (Catterall classification) and a Radiopaedia teaching case / POSNA study guide wording. Original: Catterall, J Bone Joint Surg Br 1971;53:37. Radiopaedia calls them stages, others groups.', 'مصدران متفقان على المجموعات الأربع: Radiopaedia وصفحة حالة تعليمية/دليل POSNA. الأصل: Catterall 1971. يسميها Radiopaedia مراحل وغيره مجموعات.'),
+      sources: [
+        { t: 'Radiopaedia: Catterall classification', u: 'https://radiopaedia.org/articles/catterall-classification' },
+        { t: 'Radiopaedia case: Legg-Calve-Perthes disease, Catterall classification', u: 'https://radiopaedia.org/cases/legg-calve-perthes-disease-catterall-classification-1' },
+        { t: 'POSNA study guide: Legg-Calve-Perthes disease', u: 'https://posna.org/physician-education/study-guide/legg-calve-perthes-disease' }
+      ]
     }
   ];
 
