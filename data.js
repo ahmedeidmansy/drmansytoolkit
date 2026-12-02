@@ -1,6 +1,7 @@
 /* Content. Every item lists its sources. Descriptions are paraphrased from the cited sources. No dosing or treatment advice. */
 (function (root) {
   var PMC = function (id) { return 'https://pmc.ncbi.nlm.nih.gov/articles/' + id + '/'; };
+  var V = function (level, en, ar) { return { level: level, en: en, ar: ar }; };
   var CIB = 'Classifications in Brief, Clin Orthop Relat Res';
 
   var classifications = [
@@ -248,6 +249,192 @@
       sources: [
         { t: 'Young and Burgess Classification of Pelvic Ring Injuries. ' + CIB, u: PMC('PMC4079881') }
       ]
+    },
+    {
+      id: 'robinson', region: 'upper',
+      name: { en: 'Robinson classification (clavicle fracture)', ar: 'تصنيف روبنسون (كسر الترقوة)' },
+      note: { en: 'Based on 1000 adult clavicle fractures. Type depends on the site; subgroup A or B depends on displacement (B means complete translation of the main fragments).', ar: 'مبني على ١٠٠٠ كسر ترقوة عند البالغين. النوع يحدده الموضع؛ والمجموعة A أو B تحددها الإزاحة (B تعني انزياحًا كاملًا للقطع الرئيسية).' },
+      grades: [
+        ['1', 'Medial fifth of the clavicle (medial to a vertical line through the centre of the first rib). 1A undisplaced, 1B displaced; each can be extra-articular (1) or intra-articular (2), for example 1A1 and 1B2', 'الخُمس الإنسي من الترقوة (إنسي خط رأسي عبر مركز الضلع الأول). 1A غير مزاح و1B مزاح؛ وكل منهما إما خارج المفصل (1) أو داخله (2)، مثل 1A1 و1B2'],
+        ['2', 'Intermediate three-fifths (diaphysis). 2A undisplaced (2A1 straight, 2A2 angulated, bone ends still in contact). 2B displaced (2B1 simple or wedge comminuted, 2B2 segmental: isolated or comminuted)', 'الأخماس الثلاثة الوسطى (الجسم). 2A غير مزاح (2A1 مستقيم، 2A2 مزاوي مع بقاء التماس بين الطرفين). 2B مزاح (2B1 بسيط أو بإسفين مفتت، 2B2 مقطعي: منفرد أو مفتت)'],
+        ['3', 'Lateral fifth (lateral to a vertical line through the base of the coracoid). 3A undisplaced, 3B displaced; extra-articular or intra-articular subtypes as for type 1', 'الخُمس الوحشي (وحشي خط رأسي عبر قاعدة الناتئ الغرابي). 3A غير مزاح و3B مزاح؛ أنواع فرعية خارج المفصل أو داخله كما في النوع 1']
+      ],
+      verify: V(2, 'Two sources agree: the original paper (Robinson, J Bone Joint Surg Br 1998;80:476, abstract and results text) and Radiopaedia. Type 3 subtypes follow the same pattern as type 1 in the sources read; the sub-subtype detail for type 3 was not read in full.', 'مصدران متفقان: الورقة الأصلية (Robinson, JBJS Br 1998) وRadiopaedia. الأنواع الفرعية للنوع 3 تتبع نمط النوع 1 في المصادر المقروءة، ولم تُقرأ تفاصيلها كاملة.'),
+      sources: [
+        { t: 'Robinson CM. Fractures of the clavicle in the adult: epidemiology and classification. J Bone Joint Surg Br 1998;80-B:476-484', u: 'https://doi.org/10.1302/0301-620x.80b3.8079' },
+        { t: 'Radiopaedia: Robinson classification of clavicle fractures', u: 'https://radiopaedia.org/articles/robinson-classification-of-clavicle-fractures' }
+      ]
+    },
+    {
+      id: 'mayo', region: 'upper',
+      name: { en: 'Mayo classification (olecranon fracture)', ar: 'تصنيف مايو (كسر الزج)' },
+      note: { en: 'Based on displacement, stability of the ulnohumeral joint and comminution. Reproducibility between observers is reported as poor.', ar: 'يعتمد على الإزاحة وثبات المفصل العضدي الزندي والتفتت. الاتفاق بين الأطباء ضعيف حسب الدراسات.' },
+      grades: [
+        ['I', 'Undisplaced', 'غير مزاح'],
+        ['II', 'Displaced, ulnohumeral joint stable (collateral ligaments intact)', 'مزاح، المفصل العضدي الزندي ثابت (الأربطة الجانبية سليمة)'],
+        ['III', 'Displaced, ulnohumeral joint unstable (torn collateral ligaments)', 'مزاح، المفصل العضدي الزندي غير ثابت (تمزق الأربطة الجانبية)'],
+        ['A / B', 'Subtype for each type: A non-comminuted, B comminuted', 'النوع الفرعي لكل نوع: A غير مفتت، B مفتت']
+      ],
+      verify: V(2, 'Two sources agree: Classifications in Brief (Clin Orthop Relat Res 2019, PMC6437371) and Cambridge Orthopaedics EasyTrauma. Originally Cabanela and Morrey 1993.', 'مصدران متفقان: Classifications in Brief (CORR 2019) وCambridge Orthopaedics. الأصل Cabanela وMorrey 1993.'),
+      sources: [
+        { t: 'Classifications in Brief: Mayo Classification of Olecranon Fractures. Clin Orthop Relat Res 2019;477:908-910', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6437371/' },
+        { t: 'Cambridge Orthopaedics: Olecranon fracture classification', u: 'https://www.cambridgeorthopaedics.com/easytrauma/classification/elbow/olecranon.htm' }
+      ]
+    },
+    {
+      id: 'bado', region: 'upper',
+      name: { en: 'Bado classification (Monteggia fracture-dislocation)', ar: 'تصنيف بادو (كسر مونتيجيا الخلعي)' },
+      note: { en: 'Monteggia injury: ulnar fracture with dislocation of the radial head. The direction of the radial head dislocation matches the direction the ulnar fracture apex points.', ar: 'إصابة مونتيجيا: كسر الزند مع خلع رأس الكعبرة. اتجاه خلع رأس الكعبرة يوافق اتجاه رأس كسر الزند.' },
+      grades: [
+        ['I', 'Anterior dislocation of the radial head with fracture of the ulnar diaphysis, angulated anteriorly. Most common type in children', 'خلع أمامي لرأس الكعبرة مع كسر جسم الزند بزاوية أمامية. الأشيع عند الأطفال'],
+        ['II', 'Posterior or posterolateral dislocation of the radial head with fracture of the ulnar diaphysis, angulated posteriorly. Most common type in adults', 'خلع خلفي أو خلفي وحشي لرأس الكعبرة مع كسر جسم الزند بزاوية خلفية. الأشيع عند البالغين'],
+        ['III', 'Lateral or anterolateral dislocation of the radial head with fracture of the ulnar metaphysis', 'خلع وحشي أو أمامي وحشي لرأس الكعبرة مع كسر مشاش الزند'],
+        ['IV', 'Anterior dislocation of the radial head with fractures of the proximal third of the radius and ulna at the same level', 'خلع أمامي لرأس الكعبرة مع كسر الثلث العلوي للكعبرة والزند في المستوى نفسه']
+      ],
+      verify: V(3, 'Three sources agree on the four types: Cambridge Orthopaedics EasyTrauma, Radiopaedia and the NSW Emergency Care Institute. Original: Bado 1967. The frequency remarks (children, adults) are from NSW ECI and Radiopaedia.', 'ثلاثة مصادر تتفق على الأنواع الأربعة: Cambridge Orthopaedics وRadiopaedia وNSW Emergency Care Institute. الأصل: Bado 1967. ملاحظات التكرار (أطفال، بالغون) من NSW وRadiopaedia.'),
+      sources: [
+        { t: 'Cambridge Orthopaedics: Monteggia fractures', u: 'https://www.cambridgeorthopaedics.com/easytrauma/classification/forearm/monteggia.htm' },
+        { t: 'Radiopaedia: Bado classification of Monteggia fracture-dislocations', u: 'https://radiopaedia.org/articles/bado-classification-of-monteggia-fracture-dislocations-1' },
+        { t: 'NSW Emergency Care Institute: Monteggia fracture-dislocation', u: 'https://aci.health.nsw.gov.au/networks/eci/clinical/tools/monteggia-fracture-dislocation' }
+      ]
+    },
+    {
+      id: 'winquist', region: 'hip',
+      name: { en: 'Winquist and Hansen classification (femoral shaft fracture)', ar: 'تصنيف وينكويست وهانسن (كسر جسم عظمة الفخذ)' },
+      note: { en: 'Grades comminution of the femoral shaft. The sources quote the cut-offs differently (see verification), so treat the percentages as approximate.', ar: 'يصنف تفتت جسم الفخذ. المصادر تذكر الحدود بصيغ مختلفة (انظر التحقق)، فاعتبر النسب تقريبية.' },
+      grades: [
+        ['0', 'No comminution (Radiopaedia lists this as an extra grade)', 'لا تفتت (يذكرها Radiopaedia كدرجة إضافية)'],
+        ['I', 'Minimal or no comminution; small butterfly fragment', 'تفتت قليل أو معدوم؛ قطعة فراشة صغيرة'],
+        ['II', 'Comminution under about half of the circumference; butterfly fragment up to 50% of the bone width', 'تفتت أقل من نصف المحيط تقريبًا؛ قطعة فراشة حتى ٥٠٪ من عرض العظم'],
+        ['III', 'Comminution of 50 to 100% of the circumference; large butterfly fragment over 50% of the width', 'تفتت ٥٠ إلى ١٠٠٪ من المحيط؛ قطعة فراشة كبيرة أكثر من ٥٠٪ من العرض'],
+        ['IV', 'Severe segmental comminution with no cortical contact between the main fragments', 'تفتت مقطعي شديد دون تماس قشري بين القطع الرئيسية']
+      ],
+      verify: V(2, 'Two sources agree on the four grades: Radiopaedia and a PMC cohort paper (PMC4151415). They word grade I and II differently (Radiopaedia: butterfly under 25% and up to 50% of width; the paper: under 50% of circumference), so the percentages are approximate. Originals: Winquist and Hansen 1980; Winquist, Hansen and Clawson, J Bone Joint Surg Am 1984;66:529. The original papers were not opened. The "no cortical contact" wording for grade IV is a paraphrase of segmental comminution.', 'مصدران متفقان على الدرجات الأربع: Radiopaedia وورقة PMC. يصيغان الدرجتين I وII بشكل مختلف (Radiopaedia: فراشة أقل من ٢٥٪ وحتى ٥٠٪ من العرض؛ الورقة: أقل من ٥٠٪ من المحيط) فالنسب تقريبية. الأصل: Winquist وHansen 1980 وWinquist وآخرون JBJS Am 1984. لم تُفتح الأوراق الأصلية.'),
+      sources: [
+        { t: 'Radiopaedia: Winquist and Hansen classification of femoral shaft fractures', u: 'https://radiopaedia.org/articles/winquist-and-hansen-classification-of-femoral-shaft-fractures' },
+        { t: 'Injuries associated with femoral shaft fractures (cohort using the Winquist grades), PMC4151415', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4151415/' },
+        { t: 'Winquist RA, Hansen ST. Comminuted fractures of the femoral shaft treated by intramedullary nailing. Orthop Clin North Am 1980;11:633-648', u: 'https://pubmed.ncbi.nlm.nih.gov/7413179/' }
+      ]
+    },
+    {
+      id: 'andersondalonzo', region: 'spine',
+      name: { en: "Anderson and D'Alonzo classification (odontoid fracture)", ar: 'تصنيف أندرسون ودالونزو (كسر الناتئ السني)' },
+      note: { en: 'Based on the level of the fracture line. Type II is the most common and the most prone to nonunion.', ar: 'يعتمد على مستوى خط الكسر. النوع II هو الأشيع والأكثر عرضة لعدم الالتئام.' },
+      grades: [
+        ['I', 'Oblique fracture through the upper part of the odontoid process (probable alar ligament avulsion). Rare, usually stable', 'كسر مائل عبر الجزء العلوي من الناتئ السني (يُرجح قلع الرباط الجناحي). نادر وغالبًا ثابت'],
+        ['II', 'Fracture at the junction of the odontoid process and the body of C2 (base or neck). Unstable, high risk of nonunion', 'كسر عند التقاء الناتئ السني بجسم C2 (القاعدة أو العنق). غير ثابت ويرتفع خطر عدم الالتئام'],
+        ['III', 'Fracture extending into the body of C2 (and into the lateral masses). Larger fracture surface, best healing', 'كسر يمتد إلى جسم C2 (وإلى الكتل الجانبية). سطح كسر أكبر وأفضل التئام'],
+        ['IIA (Hadley)', 'Subclassification: type II with comminution at the base; higher nonunion risk non-operatively', 'تقسيم فرعي: النوع II مع تفتت عند القاعدة؛ خطر أعلى لعدم الالتئام دون جراحة']
+      ],
+      verify: V(3, 'Three sources agree on types I to III: the original paper (Anderson and D\u2019Alonzo, J Bone Joint Surg Am 1974;56:1663), Radiopaedia and StatPearls (NBK441956). The IIA subtype is from Radiopaedia (Hadley) and StatPearls mentions a IIA variant too. The Grauer subclassification is not included.', 'ثلاثة مصادر تتفق على الأنواع I إلى III: الورقة الأصلية (Anderson وD\u2019Alonzo JBJS Am 1974) وRadiopaedia وStatPearls. النوع الفرعي IIA من Radiopaedia (Hadley) ويذكر StatPearls نوعًا IIA أيضًا. تقسيم Grauer غير مضمن.'),
+      sources: [
+        { t: "Anderson LD, D'Alonzo RT. Fractures of the odontoid process of the axis. J Bone Joint Surg Am 1974;56:1663-1674", u: 'https://cdn-links.lww.com/permalink/jbjs/a/jbjs_2017_02_12_anderson_2081_sdc1.pdf' },
+        { t: "Radiopaedia: Anderson and D'Alonzo classification of odontoid process fracture", u: 'https://radiopaedia.org/articles/anderson-and-dalonzo-classification-of-odontoid-process-fracture' },
+        { t: 'StatPearls: Odontoid fractures (NBK441956)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK441956/' }
+      ]
+    },
+    {
+      id: 'levine', region: 'spine',
+      name: { en: 'Levine and Edwards classification (hangman fracture of C2)', ar: 'تصنيف ليفين وإدواردز (كسر الجلاد في C2)' },
+      note: { en: 'Modified from Effendi. Based on translation and angulation of C2 on C3. Does not apply to children.', ar: 'معدل عن تصنيف إيفندي. يعتمد على إزاحة وزاوية C2 على C3. لا ينطبق على الأطفال.' },
+      grades: [
+        ['I', 'Minimal displacement: translation 3 mm or less, no angulation; C2/3 disc intact. Stable', 'إزاحة بسيطة: انزياح ٣ مم أو أقل دون زاوية؛ القرص C2/3 سليم. ثابت'],
+        ['II', 'Translation over 3 mm with angulation up to about 10 degrees; C2/3 disc and posterior longitudinal ligament disrupted. Unstable', 'انزياح أكثر من ٣ مم مع زاوية حتى نحو ١٠ درجات؛ تمزق القرص C2/3 والرباط الطولاني الخلفي. غير ثابت'],
+        ['IIA', 'Little or no translation but marked angulation (over about 10 degrees); horizontal or oblique fracture line; anterior longitudinal ligament intact. Avoid traction', 'انزياح قليل أو معدوم مع زاوية واضحة (أكثر من نحو ١٠ درجات)؛ خط كسر أفقي أو مائل؛ الرباط الطولاني الأمامي سليم. تُتجنب الجرّة'],
+        ['III', 'Type II injury with uni- or bilateral C2/3 facet dislocation. Rare, surgical', 'إصابة من النوع II مع خلع مفصلي C2/3 في جانب أو جانبين. نادر وجراحي']
+      ],
+      verify: V(2, 'Two sources agree on the types: Radiopaedia and StatPearls (Hangman fractures, NBK519496). Angulation cut-off is quoted as 10 degrees by Radiopaedia and as 11 degrees by StatPearls, so shown as about 10. Originals: Effendi 1981; Levine and Edwards, J Bone Joint Surg Am 1985;67:217. Originals not opened.', 'مصدران متفقان على الأنواع: Radiopaedia وStatPearls. حد الزاوية ١٠ درجات عند Radiopaedia و١١ عند StatPearls، لذا يظهر "نحو ١٠". الأصل: Effendi 1981 وLevine وEdwards JBJS Am 1985. لم تُفتح الأوراق الأصلية.'),
+      sources: [
+        { t: 'Radiopaedia: Levine and Edwards classification of hangman (C2) fractures', u: 'https://radiopaedia.org/articles/levine-and-edwards-classification-of-hangman-c2-fractures' },
+        { t: "StatPearls: Hangman's fractures (NBK519496)", u: 'https://www.ncbi.nlm.nih.gov/books/NBK519496/' }
+      ]
+    },
+    {
+      id: 'denis', region: 'spine',
+      name: { en: 'Denis classification (thoracolumbar injuries) and three-column spine', ar: 'تصنيف دينيس (إصابات الصدري القطني) والعمود الثلاثي' },
+      note: { en: 'Columns: anterior (ALL, anterior two-thirds of body and annulus), middle (posterior third of body and annulus, posterior wall, PLL), posterior (everything behind the PLL, including the posterior ligamentous complex). Middle column involvement was considered the sign of instability.', ar: 'الأعمدة: الأمامي (الرباط الطولاني الأمامي وثلثا الجسم الأماميان)، الأوسط (الثلث الخلفي للجسم والقرص والجدار الخلفي والرباط الطولاني الخلفي)، الخلفي (كل ما خلف الرباط الطولاني الخلفي). اعتُبر إصابة العمود الأوسط علامة عدم الثبات.' },
+      grades: [
+        ['1 Compression', 'Failure of the anterior column in compression; middle column intact', 'فشل العمود الأمامي بالانضغاط؛ العمود الأوسط سليم'],
+        ['2 Burst', 'Anterior and middle columns fail under axial compression; posterior column may be involved', 'فشل العمودين الأمامي والأوسط بالضغط المحوري؛ قد يتأثر الخلفي'],
+        ['3 Flexion-distraction (seat-belt type)', 'Middle and posterior columns fail in tension; anterior column may fail in compression, the anterior ligament acts as the hinge', 'فشل الأوسط والخلفي بالشد؛ قد ينضغط الأمامي ويعمل الرباط الأمامي كمفصل'],
+        ['4 Fracture-dislocation', 'All three columns fail; shear, rotation, compression or tension mechanisms', 'فشل الأعمدة الثلاثة؛ آليات قص أو دوران أو ضغط أو شد']
+      ],
+      verify: V(1, 'Types and column anatomy read from StatPearls (NBK544310). The original papers (Denis, Clin Orthop 1983 and 1984) were found as PubMed abstracts only, and they confirm the three-column concept from 412 injuries but not the four-type wording, so this stays single source for the types. Subtypes of burst and flexion-distraction are not listed.', 'الأنواع وتشريح الأعمدة من StatPearls. وجدت ملخصي الورقتين الأصليتين (Denis 1983 و1984) وهما يؤكدان مفهوم العمود الثلاثي من ٤١٢ إصابة دون صياغة الأنواع الأربعة، فتبقى الأنواع بمصدر واحد. الأنواع الفرعية غير مدرجة.'),
+      sources: [
+        { t: 'StatPearls: Denis classification (NBK544310)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK544310/' },
+        { t: 'Denis F. The three column spine and its significance in the classification of acute thoracolumbar spinal injuries. Spine 1983;8:817-831 (abstract)', u: 'https://pubmed.ncbi.nlm.nih.gov/6670016/' }
+      ]
+    },
+    {
+      id: 'frykman', region: 'upper',
+      name: { en: 'Frykman classification (distal radius fracture)', ar: 'تصنيف فريكمان (كسر الكعبرة السفلي)' },
+      note: { en: 'Based on the AP view: which joint surfaces are involved and whether the ulnar styloid is fractured. Even numbers add an ulnar styloid fracture to the odd number before.', ar: 'يعتمد على الصورة الأمامية الخلفية: أي الأسطح المفصلية مصابة وهل كُسر الناتئ الإبري الزندي. الأرقام الزوجية تضيف كسر الناتئ الإبري الزندي إلى الرقم الفردي السابق.' },
+      grades: [
+        ['I', 'Extra-articular transverse metaphyseal fracture (includes Colles and Smith patterns)', 'كسر مشاشي مستعرض خارج المفصل (يشمل نمطي كوليس وسميث)'],
+        ['II', 'Type I plus ulnar styloid fracture', 'النوع I مع كسر الناتئ الإبري الزندي'],
+        ['III', 'Involves the radiocarpal joint (includes Barton and chauffeur patterns)', 'يصيب المفصل الكعبري الرسغي (يشمل نمطي بارتون والسائق)'],
+        ['IV', 'Type III plus ulnar styloid fracture', 'النوع III مع كسر الناتئ الإبري الزندي'],
+        ['V', 'Involves the distal radioulnar joint', 'يصيب المفصل الكعبري الزندي السفلي'],
+        ['VI', 'Type V plus ulnar styloid fracture', 'النوع V مع كسر الناتئ الإبري الزندي'],
+        ['VII', 'Involves both radiocarpal and distal radioulnar joints', 'يصيب المفصلين الكعبري الرسغي والكعبري الزندي السفلي'],
+        ['VIII', 'Type VII plus ulnar styloid fracture', 'النوع VII مع كسر الناتئ الإبري الزندي']
+      ],
+      verify: V(1, 'Read from Radiopaedia (citing Musculoskeletal Imaging textbooks). A second page (Eaton Hand) was opened but its text could not be extracted, so this is single source until a second source is read.', 'مأخوذ من Radiopaedia (يستشهد بكتب التصوير العضلي الهيكلي). فُتحت صفحة ثانية (Eaton Hand) لكن تعذر استخراج نصها، فيبقى مصدرًا واحدًا إلى حين قراءة مصدر ثانٍ.'),
+      sources: [
+        { t: 'Radiopaedia: Frykman classification of distal radial fractures', u: 'https://radiopaedia.org/articles/frykman-classification-of-distal-radial-fractures' },
+        { t: 'Eaton Hand: Frykman classification (not yet read in full)', u: 'https://www.eatonhand.com/clf/clf447.htm' }
+      ]
+    },
+    {
+      id: 'herbert', region: 'upper',
+      name: { en: 'Herbert and Fisher classification (scaphoid fracture)', ar: 'تصنيف هربرت وفيشر (كسر الزورقي)' },
+      note: { en: 'Describes acute fractures as stable (A) or unstable (B), then delayed union and nonunion.', ar: 'يصف الكسور الحادة كثابتة (A) أو غير ثابتة (B) ثم تأخر الالتئام وعدم الالتئام.' },
+      grades: [
+        ['A1', 'Acute stable: fracture of the tubercle', 'حاد ثابت: كسر الحدبة'],
+        ['A2', 'Acute stable: undisplaced waist fracture', 'حاد ثابت: كسر الخصر غير مزاح'],
+        ['B1', 'Acute unstable: oblique fracture of the distal third', 'حاد غير ثابت: كسر مائل في الثلث البعيد'],
+        ['B2', 'Acute unstable: displaced or unstable waist fracture', 'حاد غير ثابت: كسر الخصر مزاح أو غير ثابت'],
+        ['B3', 'Acute unstable: proximal pole fracture', 'حاد غير ثابت: كسر القطب القريب'],
+        ['B4', 'Acute unstable: fracture-dislocation of the carpus', 'حاد غير ثابت: كسر مع خلع في الرسغ'],
+        ['B5', 'Acute unstable: comminuted fracture', 'حاد غير ثابت: كسر مفتت'],
+        ['C', 'Delayed union', 'تأخر الالتئام'],
+        ['D1 / D2', 'Nonunion: fibrous (D1) or sclerotic, pseudoarthrosis (D2)', 'عدم التئام: ليفي (D1) أو متصلب وفصال كاذب (D2)']
+      ],
+      verify: V(1, 'Subtypes read from Radiopaedia (citing Herbert and Fisher, J Bone Joint Surg Br 1984;66:114, and Rockwood and Green). A PMC review (PMC4405116) confirms only the stable (A) versus unstable (B) split, not the subtypes. Single source for the subtypes.', 'الأنواع الفرعية من Radiopaedia (يستشهد بـ Herbert وFisher JBJS Br 1984 وRockwood وGreen). تؤكد مراجعة PMC تقسيم ثابت (A) وغير ثابت (B) فقط دون الأنواع الفرعية. مصدر واحد للأنواع الفرعية.'),
+      sources: [
+        { t: 'Radiopaedia: Herbert classification of scaphoid fractures', u: 'https://radiopaedia.org/articles/herbert-classification-of-scaphoid-fractures' },
+        { t: 'Herbert TJ, Fisher WE. Management of the fractured scaphoid using a new bone screw. J Bone Joint Surg Br 1984;66:114-123', u: 'https://doi.org/10.1302/0301-620x.66b1.6693468' },
+        { t: 'Treatment of scaphoid fractures and nonunions (review, PMC4405116): confirms A versus B only', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4405116/' }
+      ]
+    },
+    {
+      id: 'ruedi', region: 'leg',
+      name: { en: 'Ruedi and Allgower classification (tibial pilon fracture)', ar: 'تصنيف روديه وألغور (كسر بيلون الظنبوب)' },
+      note: { en: 'Three types by articular displacement and comminution.', ar: 'ثلاثة أنواع حسب إزاحة السطح المفصلي والتفتت.' },
+      grades: [
+        ['I', 'Cleavage fracture of the distal tibial articular surface without displacement (a later study used over 2 mm of incongruity or over 10 degrees malreduction as displaced)', 'كسر شقي في السطح المفصلي السفلي للظنبوب دون إزاحة (دراسة لاحقة اعتبرت أكثر من ٢ مم أو ١٠ درجات سوء رد إزاحة)'],
+        ['II', 'Articular fracture with displacement, without comminution', 'كسر مفصلي مع إزاحة دون تفتت'],
+        ['III', 'Articular fracture with marked comminution and metaphyseal impaction', 'كسر مفصلي مع تفتت واضح وانضغاط في المشاش']
+      ],
+      verify: V(1, 'Read from Classifications in Brief (Clin Orthop Relat Res 2017, PMC5449320), which cites the original Ruedi and Allgower papers. One source read so far.', 'من Classifications in Brief (CORR 2017) الذي يستشهد بأوراق Ruedi وAllgower الأصلية. مصدر واحد حتى الآن.'),
+      sources: [
+        { t: 'Classifications in Brief: Ruedi-Allgower classification of tibial plafond fractures. Clin Orthop Relat Res 2017;475:1923-1928', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5449320/' }
+      ]
+    },
+    {
+      id: 'weber', region: 'ankle',
+      name: { en: 'Weber (Danis-Weber) classification (ankle fracture)', ar: 'تصنيف ويبر (دانيس ويبر) (كسر الكاحل)' },
+      note: { en: 'Based on the level of the fibular fracture relative to the syndesmosis. Stress views may be needed to judge stability.', ar: 'يعتمد على مستوى كسر الشظية بالنسبة للرباط الشظوي الظنبوبي. قد تلزم صور بالإجهاد لتقدير الثبات.' },
+      grades: [
+        ['A', 'Below the syndesmosis (infrasyndesmotic), usually transverse. Syndesmosis and deltoid intact; medial malleolus occasionally fractured. Corresponds to supination-adduction', 'تحت الرباط (تحت الرباط الظنبوبي الشظوي)، غالبًا مستعرض. الرباطان سليمان؛ قد ينكسر الكعب الإنسي أحيانًا. يوافق الاستلقاء مع التقريب'],
+        ['B', 'At the level of the syndesmosis (trans-syndesmotic), usually spiral. Syndesmosis usually intact; medial malleolus or deltoid may be injured. Stability varies. Corresponds to supination-external rotation', 'عند مستوى الرباط (عبر الرباط)، غالبًا حلزوني. الرباط غالبًا سليم؛ قد يُصاب الكعب الإنسي أو الرباط الدالي. الثبات متغير. يوافق الاستلقاء مع الدوران الخارجي'],
+        ['C', 'Above the syndesmosis (suprasyndesmotic), syndesmosis disrupted; may reach the fibular neck (Maisonneuve). Usually unstable. Corresponds to pronation-external rotation or pronation-abduction', 'فوق الرباط، مع تمزق الرباط؛ قد يصل إلى عنق الشظية (ميزونوف). غالبًا غير ثابت. يوافق الانبطاح مع الدوران الخارجي أو التبعيد']
+      ],
+      verify: V(1, 'Read from Radiopaedia (updated 2026). A BOFAS hyperbook page was found but its text was not read, so this is single source. Cross-reference: Lauge-Hansen is a separate item on this site.', 'من Radiopaedia. وُجدت صفحة BOFAS لكن لم يُقرأ نصها، فيبقى مصدرًا واحدًا. انظر أيضًا تصنيف لوجي هانسن في الموقع.'),
+      sources: [
+        { t: 'Radiopaedia: Weber classification of ankle fractures', u: 'https://radiopaedia.org/articles/weber-classification-of-ankle-fractures' },
+        { t: 'BOFAS Hyperbook: Fractures (not yet read in full)', u: 'https://www.bofas.org.uk/hyperbook/radiology/5-fractures' }
+      ]
     }
   ];
 
@@ -266,7 +453,9 @@
       ankle: { en: 'Ankle and foot', ar: 'الكاحل والقدم' },
       upper: { en: 'Upper limb', ar: 'الطرف العلوي' },
       paeds: { en: 'Paediatric', ar: 'الأطفال' },
-      pelvis: { en: 'Pelvis', ar: 'الحوض' }
+      pelvis: { en: 'Pelvis', ar: 'الحوض' },
+      spine: { en: 'Spine', ar: 'العمود الفقري' },
+      leg: { en: 'Tibia and fibula', ar: 'الساق (الظنبوب والشظية)' }
     }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

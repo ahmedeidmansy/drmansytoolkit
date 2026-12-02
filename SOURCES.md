@@ -65,3 +65,5 @@ NEXUS low-risk criteria (Hoffman NEJM 2000, Radiopaedia, WakeMed card).
 - Parts of Lauge-Hansen (pronation-dorsiflexion), Young-Burgess (APC III, LC, VS subtypes), Neer (part-by-part types): not read in the source, so not included.
 - Any dosing or treatment advice.
 - MESS: the source table starts ischaemia scoring at 1 (no 0 option). The original paper was not accessible in full.
+
+Classifications batch 11: Robinson, Mayo, Bado, Winquist-Hansen, Anderson-D'Alonzo, Levine-Edwards, Denis, Frykman, Herbert, Ruedi-Allgower, Weber. Sources are listed on each item; single-source items carry a badge.
