@@ -690,9 +690,9 @@
       grades: [
         ['1', 'Bone marrow oedema and inflammation: T1 low signal, T2 high signal, may enhance with gadolinium', 'وذمة والتهاب في نقي العظم: إشارة T1 منخفضة وT2 عالية، وقد يتعزز بالغادولينيوم'],
         ['2', 'Marrow conversion to fat (yellow marrow): T1 high signal, T2 iso to high signal', 'تحول النقي إلى دهني (أصفر): إشارة T1 عالية وT2 متساوية إلى عالية'],
-        ['3', 'Subchondral sclerosis: low signal on T1 (and low on T2)', 'تصلب تحت الغضروف: إشارة منخفضة على T1 (ومنخفضة على T2)']
+        ['3', 'Subchondral sclerosis: low signal on T1', 'تصلب تحت الغضروف: إشارة منخفضة على T1']
       ],
-      verify: V(1, 'Type signals read from Radiopaedia. A PMC consensus paper on measuring Modic changes (PMC7205555) describes the inflammatory and fatty types in the text read but not the three-type table, so this stays single source. The T2 signal of type 3 is the standard teaching and was not visible in the extracted text.', 'إشارات الأنواع من Radiopaedia. ورقة إجماع PMC تصف النوعين الالتهابي والدهني في النص المقروء دون جدول الأنواع الثلاثة، فيبقى مصدرًا واحدًا. إشارة T2 للنوع 3 هي المعتمدة تعليميًا ولم تظهر في النص المستخرج.'),
+      verify: V(1, 'Type signals read from Radiopaedia. A PMC consensus paper on measuring Modic changes (PMC7205555) describes the inflammatory and fatty types in the text read but not the three-type table, so this stays single source.  The T2 signal of type 3 was not in the extracted text and is not shown.', 'إشارات الأنواع من Radiopaedia. ورقة إجماع PMC تصف النوعين الالتهابي والدهني في النص المقروء دون جدول الأنواع الثلاثة، فيبقى مصدرًا واحدًا. إشارة T2 للنوع 3 هي المعتمدة تعليميًا ولم تظهر في النص المستخرج.'),
       sources: [
         { t: 'Radiopaedia: Modic type endplate changes', u: 'https://radiopaedia.org/articles/modic-type-endplate-changes' },
         { t: 'Measuring and reporting of vertebral endplate bone marrow lesions on MRI (Modic changes), ISSLS recommendations (PMC7205555)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7205555/' }
@@ -703,15 +703,32 @@
       name: { en: 'Crowe classification (developmental dysplasia of the hip, for arthroplasty)', ar: 'تصنيف كرو (خلل تنسج الورك، لتبديل المفصل)' },
       note: { en: 'Measured on an AP pelvis radiograph: how far the femoral head has subluxed (or risen) relative to the height of the pelvis, using the teardrop reference line.', ar: 'يُقاس على صورة الحوض الأمامية الخلفية: مدى تحرك رأس الفخذ (أو ارتفاعه) نسبة إلى ارتفاع الحوض باستخدام خط مرجعي عند القطرة الدمعية.' },
       grades: [
-        ['I', 'Subluxation under 50%, or proximal migration under 0.1 of pelvic height ratio (under 10%)', 'تحرك أقل من ٥٠٪ أو ارتفاع أقل من ١٠٪ من ارتفاع الحوض'],
-        ['II', 'Subluxation 50 to 75%, or proximal migration 10 to 15% of pelvic height', 'تحرك ٥٠ إلى ٧٥٪ أو ارتفاع ١٠ إلى ١٥٪ من ارتفاع الحوض'],
-        ['III', 'Subluxation 75 to 100%, or proximal migration 15 to 20% of pelvic height', 'تحرك ٧٥ إلى ١٠٠٪ أو ارتفاع ١٥ إلى ٢٠٪ من ارتفاع الحوض'],
+        ['I', 'Subluxation under 50%', 'تحرك أقل من ٥٠٪'],
+        ['II', 'Subluxation 50 to 75%', 'تحرك ٥٠ إلى ٧٥٪'],
+        ['III', 'Subluxation 75 to 100%', 'تحرك ٧٥ إلى ١٠٠٪'],
         ['IV', 'Subluxation over 100% (high dislocation)', 'تحرك أكثر من ١٠٠٪ (خلع عالٍ)']
       ],
-      verify: V(2, 'Two sources agree on the four groups and the subluxation percentages: In Brief: Crowe classification (Clin Orthop Relat Res, PMC3008893) and OrthopaedicsOne. The proximal-migration percentages for types I to III are from the first source only; the group IV migration figure was not extracted. Original: Crowe et al., J Bone Joint Surg Am 1979.', 'مصدران متفقان على المجموعات الأربع ونسب التحرك: In Brief في CORR وOrthopaedicsOne. نسب الارتفاع للأنواع I إلى III من المصدر الأول فقط ولم يُستخرج رقم النوع IV. الأصل: Crowe وآخرون JBJS Am 1979.'),
+      verify: V(2, 'Two sources agree on the four groups and the subluxation percentages: In Brief: Crowe classification (Clin Orthop Relat Res, PMC3008893) and OrthopaedicsOne. The source also gives proximal-migration cut-offs as a fraction of pelvic height; they are not shown here because the figures could not be checked against a second source. Original: Crowe et al., J Bone Joint Surg Am 1979.', 'مصدران متفقان على المجموعات الأربع ونسب التحرك: In Brief في CORR وOrthopaedicsOne. يذكر المصدر أيضًا حدود الارتفاع كنسبة من ارتفاع الحوض ولم تُعرض لتعذر التحقق منها بمصدر ثانٍ. الأصل: Crowe وآخرون JBJS Am 1979.'),
       sources: [
         { t: 'In Brief: Crowe classification, arthroplasty in developmental dysplasia of the hip. Clin Orthop Relat Res', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3008893/' },
         { t: 'OrthopaedicsOne: Hip dysplasia', u: 'https://www.orthopaedicsone.com/orthopaedicsone-articles-hip-dysplasia/' }
+      ]
+    },
+    {
+      id: 'paproskyfemur', region: 'hip',
+      name: { en: 'Paprosky classification (femoral bone loss in revision hip arthroplasty)', ar: 'تصنيف بابروسكي (فقد عظم الفخذ في مراجعة تبديل الورك)' },
+      note: { en: 'Describes metaphyseal and diaphyseal bone loss and the isthmus support. It guides the choice of revision stem; no treatment is given here.', ar: 'يصف فقد العظم المشاشي والجسمي ودعم البرزخ. يُوجه اختيار ساق المراجعة؛ لا يُعطى علاج هنا.' },
+      grades: [
+        ['I', 'Minimal metaphyseal bone loss; proximal femoral geometry kept', 'فقد مشاشي قليل؛ هندسة الفخذ القريبة محفوظة'],
+        ['II', 'Extensive metaphyseal bone loss, minimal diaphyseal bone loss', 'فقد مشاشي واسع، فقد جسمي قليل'],
+        ['IIIA', 'Extensive metaphyseal and diaphyseal bone loss, 4 cm or more of intact diaphyseal bone', 'فقد مشاشي وجسمي واسع، ٤ سم أو أكثر من الجسم سليم'],
+        ['IIIB', 'Extensive metaphyseal and diaphyseal bone loss, under 4 cm of intact diaphyseal bone', 'فقد مشاشي وجسمي واسع، أقل من ٤ سم من الجسم سليم'],
+        ['IV', 'Extensive metaphyseal and diaphyseal bone loss with a nonsupportive isthmus (often marked canal widening)', 'فقد مشاشي وجسمي واسع مع برزخ غير داعم (غالبًا اتساع واضح للقناة)']
+      ],
+      verify: V(1, 'Read from Classifications in Brief (PMC5289194, Clin Orthop Relat Res 2017, citing Della Valle and Paprosky and the original Aribindi paper). A second review (PMC4133469) confirms the system is in common use but its type table was not read. Single source for the grades. The acetabular Paprosky classification is not added yet because its table could not be extracted.', 'من Classifications in Brief. مراجعة ثانية تؤكد شيوع النظام دون قراءة جدول الأنواع. مصدر واحد للدرجات. تصنيف بابروسكي للحُق غير مضاف بعد لتعذر استخراج جدوله.'),
+      sources: [
+        { t: 'Classifications in Brief: The Paprosky classification of femoral bone loss. Clin Orthop Relat Res 2017', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5289194/' },
+        { t: 'Management of bone loss of the proximal femur in revision hip arthroplasty (PMC4133469), not read for the type table', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4133469/' }
       ]
     }
   ];
