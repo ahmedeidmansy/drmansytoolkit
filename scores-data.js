@@ -563,6 +563,25 @@
     ]
   }); var txaDef = defs[defs.length - 1]; prep(txaDef);
 
+  defs.push({
+    id: 'das28', area: 'rheumatology', noPoints: true,
+    name: { en: 'DAS28-ESR (rheumatoid arthritis disease activity)', ar: 'DAS28-ESR (نشاط التهاب المفاصل الروماتويدي)' },
+    intro: { en: '0.56 x sqrt(tender joints) + 0.28 x sqrt(swollen joints) + 0.70 x ln(ESR) + 0.014 x patient global health (0 to 100), 28-joint count.', ar: '٠٫٥٦ × جذر (المفاصل المؤلمة) + ٠٫٢٨ × جذر (المفاصل المتورمة) + ٠٫٧٠ × ln(ESR) + ٠٫٠١٤ × التقييم العام للمريض (٠ إلى ١٠٠)، عدّ ٢٨ مفصلًا.' },
+    fields: [num('tjc', 'Tender joints (0 to 28)', 'المفاصل المؤلمة (٠ إلى ٢٨)', 0, 28), num('sjc', 'Swollen joints (0 to 28)', 'المفاصل المتورمة (٠ إلى ٢٨)', 0, 28), num('esr', 'ESR (mm/h)', 'سرعة الترسيب (ملم/ساعة)', 1, 150), num('gh', 'Patient global health (0 to 100 mm scale)', 'التقييم العام للمريض (٠ إلى ١٠٠ ملم)', 0, 100)],
+    calc: function (v) {
+      var d = 0.56 * Math.sqrt(v.tjc) + 0.28 * Math.sqrt(v.sjc) + 0.70 * Math.log(v.esr) + 0.014 * v.gh, c;
+      if (d < 2.6) c = ['remission (under 2.6)', 'هدأة (أقل من ٢٫٦)']; else if (d <= 3.2) c = ['low disease activity (2.6 to 3.2)', 'نشاط منخفض (٢٫٦ إلى ٣٫٢)']; else if (d <= 5.1) c = ['moderate disease activity (above 3.2 to 5.1)', 'نشاط متوسط (أكثر من ٣٫٢ إلى ٥٫١)']; else c = ['high disease activity (above 5.1)', 'نشاط مرتفع (أكثر من ٥٫١)'];
+      return { total: null, text: { en: 'DAS28-ESR ' + N(d, 2) + ': ' + c[0] + '.', ar: 'DAS28-ESR ' + N(d, 2) + ': ' + c[1] + '.' } };
+    },
+    tests: 'das28',
+    verify: { level: 2, en: 'Formula and the 2.6 / 3.2 / 5.1 thresholds agree between the DAS Study Group site (das-score.nl, two pages) and the Merck Manual calculator, which cites Aletaha 2005 (Arthritis Rheum 52:2625). I did not open the original paper. ESR version only; the CRP version has a different formula and is not included. A worked case is checked by the unit test (computed independently).', ar: 'الصيغة وحدود ٢٫٦ و٣٫٢ و٥٫١ متفقة بين موقع مجموعة DAS (das-score.nl، صفحتان) وحاسبة Merck Manual التي تستشهد بـ Aletaha 2005 (Arthritis Rheum 52:2625). لم أفتح الورقة الأصلية. نسخة ESR فقط؛ نسخة CRP صيغتها مختلفة وغير مضافة. تتحقق اختبارات الوحدة من حالة محلولة حُسبت بشكل مستقل.' },
+    sources: [
+      { t: 'DAS Study Group (Nijmegen): How to calculate the DAS28', u: 'https://www.das-score.nl/en/das-and-das28/how-to-meaure-the-das28/how-to-calculate-the-das28' },
+      { t: 'DAS Study Group: DAS28 score and disease activity states', u: 'https://www.das-score.nl/en/what-is-das-28/das28-score-eng' },
+      { t: 'Merck Manual Professional: DAS28 calculator (cites Aletaha 2005)', u: 'https://www.merckmanuals.com/professional/multimedia/clinical-calculator/rheumatoid-arthritis-disease-activity-score-das-28' }
+    ]
+  }); prep(defs[defs.length - 1]);
+
   S.pending = [
     { name: { en: 'Caird modified Kocher criteria (five predictors, with CRP)', ar: 'معايير Kocher المعدّلة من Caird (خمسة عوامل مع CRP)' },
       note: { en: 'Published probabilities disagree: a children\'s hospital pathway table lists 93.1% for the top row and a review and a PMC update list 98% when all five are present. The original paper (JBJS 2006) was not opened. Kocher with four predictors is live.', ar: 'الاحتمالات المنشورة متضاربة: جدول مسار مستشفى أطفال يذكر ٩٣٫١٪ لأعلى صف، ومراجعة وتحديث في PMC يذكران ٩٨٪ عند وجود العوامل الخمسة. لم تُفتح الورقة الأصلية (JBJS 2006). معايير Kocher بأربعة عوامل معروضة.' } },

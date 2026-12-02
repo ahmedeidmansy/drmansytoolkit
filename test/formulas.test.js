@@ -63,4 +63,10 @@ has(run('txarenal', { w: 80, scr: 500 }), /every 24 hours = 800 mg/);
 has(run('txarenal', { w: 80, scr: 501 }), /No dose is shown/);
 has(run('txarenal', { w: 8, scr: 200 }), /Out of range/);
 has(run('txarenal', { w: 80, scr: 2.1 }), /Out of range/);
+// DAS28-ESR: TJC 4, SJC 2, ESR 20, GH 50 = 4.31 (moderate); computed by hand: 1.12 + 0.396 + 2.097 + 0.7
+has(run('das28', { tjc: 4, sjc: 2, esr: 20, gh: 50 }), /4\.31: moderate/);
+has(run('das28', { tjc: 0, sjc: 0, esr: 5, gh: 10 }), /1\.\d\d: remission/);
+has(run('das28', { tjc: 20, sjc: 15, esr: 90, gh: 90 }), /high disease activity/);
+has(run('das28', { tjc: 30, sjc: 2, esr: 20, gh: 50 }), /Out of range/);
+has(run('das28', { tjc: 4, sjc: 2, esr: 0, gh: 50 }), /Out of range/, 'ln(0) refused');
 console.log('formula tests passed');

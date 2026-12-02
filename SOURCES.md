@@ -35,6 +35,8 @@ Caprini 2013 (Cronin 2019 completion guide, StatPearls table), SARC-F (PMC479985
 
 Tranexamic acid renal dose table (two emc SmPCs, NICE QS206, NHS Blood and Transplant toolkit). The standard arthroplasty dose is not calculated; the over-500 micromol/L row is withheld because the same SmPC contraindicates severe renal impairment.
 
+DAS28-ESR (das-score.nl two pages, Merck Manual calculator citing Aletaha 2005; original not opened).
+
 ## Re-audit of the first six (2 Dec 2026)
 
 - MESS: point values agree in four sources. Ischaemia wording now follows the Johansen 1990 Table II transcription. Threshold "7 or more". Low sensitivity in the Bosse 2001 prospective study is now stated beside the result.
