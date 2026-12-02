@@ -1280,6 +1280,38 @@
         { t: 'Mont MA et al. Nontraumatic osteonecrosis of the femoral head: where do we stand today? World J Orthop 2015;6:590-606', u: 'https://www.wjgnet.com/2218-5836/full/v6/i8/590.htm' }
       ]
     },
+    {
+      id: 'tonnisddh', region: 'paeds',
+      name: { en: 'Tönnis classification (developmental dysplasia of the hip)', ar: 'تصنيف تونيس (خلل التنسج التطوري للورك)' },
+      note: { en: 'Grades paediatric DDH on an AP pelvis radiograph by the position of the femoral head ossific nucleus against the Perkin line (vertical from the superolateral acetabular margin) and the SMA line (between the superolateral acetabular margins). Needs a visible nucleus; before that, ultrasound is used, and the newer IHDI classification uses the metaphyseal midpoint instead. Distinct from the Tönnis osteoarthritis grades.', ar: 'يدرج خلل تنسج الورك عند الأطفال على صورة أمامية خلفية للحوض حسب موضع نواة تعظم رأس الفخذ بالنسبة لخط بيركن (عمودي من الحافة السفلية الوحشية للحُق) وخط SMA (بين الحافتين العلويتين الوحشيتين للحقين). يحتاج نواة ظاهرة؛ قبلها يُستخدم الموجات فوق الصوتية، ويستخدم تصنيف IHDI الأحدث نقطة منتصف المشاش بدلًا منها. يختلف عن درجات تونيس للخشونة.' },
+      grades: [
+        ['I', 'Ossific nucleus medial to the Perkin line', 'النواة التعظمية إنسية لخط بيركن'],
+        ['II', 'Nucleus lateral to the Perkin line but below the SMA line', 'النواة وحشية لخط بيركن لكنها تحت خط SMA'],
+        ['III', 'Nucleus at or near the SMA line', 'النواة عند خط SMA أو قريبة منه'],
+        ['IV', 'Nucleus above the SMA line', 'النواة فوق خط SMA']
+      ],
+      verify: V(2, 'Grades I to IV agree between a 2023 Acta Orthopaedica Belgica study of 406 dysplastic hips (which defines the lines and grades and compares Tönnis with the IHDI system) and a reviewed radiology chart page. Both note the system needs the ossific nucleus (its presumed position is used when absent, a known limitation) and that the IHDI classification (H-point of the metaphysis against Hilgenreiner, Perkin and a 45-degree diagonal line) is a newer alternative with comparable or better group distribution. Higher grades carried more avascular necrosis and redislocation after closed reduction in the 406-hip series. Tönnis proposed the system in 1978.', 'الدرجات I إلى IV متفقة بين دراسة Acta Orthopaedica Belgica لعام 2023 على ٤٠٦ وركًا مصابًا (تعرّف الخطوط والدرجات وتقارن تونيس بنظام IHDI) وصفحة مخططات شعاعية مراجعة. كلاهما يذكر أن النظام يحتاج النواة التعظمية (يُفترض موضعها عند غيابها، وهو قيد معروف) وأن تصنيف IHDI (نقطة H للمشاش مقابل خطوط هيلغنراينر وبيركن وخط قطري ٤٥ درجة) بديل أحدث بتوزيع مجموعات مماثل أو أفضل. حملت الدرجات الأعلى مزيدًا من التنخر اللاوعائي وإعادة الخلع بعد الرد المغلق في سلسلة الـ ٤٠٦ وركًا. اقترح تونيس النظام عام 1978.'),
+      sources: [
+        { t: 'Yilar S, Topal M. Tonnis and the novel IHDI radiographic classification systems for DDH: evaluation of 406 hips. Acta Orthop Belg 2023;89:21-27', u: 'http://www.actaorthopaedica.be/assets/3325/ActaOrthopBelg-89-21.pdf' },
+        { t: 'Miroteca: Tonnis classification of developmental dysplasia of the hip (reviewed chart)', u: 'https://miroteca.org/en/tonnis-classification/' }
+      ]
+    },
+    {
+      id: 'ihdi', region: 'paeds',
+      name: { en: 'IHDI classification (developmental dysplasia of the hip)', ar: 'تصنيف IHDI (خلل التنسج التطوري للورك)' },
+      note: { en: 'International Hip Dysplasia Institute grading on an AP pelvis radiograph. Uses the H-point (centre of the upper ossified border of the proximal femoral metaphysis), so it works before the ossific nucleus appears. Lines: Hilgenreiner (H, horizontal through both triradiate cartilages), Perkin (P, vertical from the superolateral acetabular margin) and a diagonal (D) at 45 degrees inferolateral from their crossing.', ar: 'تدريج المعهد الدولي لخلل تنسج الورك على صورة أمامية خلفية للحوض. يستخدم نقطة H (منتصف الحد العلوي المتعظم لمشاش الفخذ الداني) فيعمل قبل ظهور نواة التعظم. الخطوط: هيلغنراينر (H أفقي عبر الغضروفين ثلاثيي الأشعة)، وبيركن (P عمودي من الحافة العلوية الوحشية للحُق)، وخط قطري (D) بزاوية ٤٥ درجة نحو الأسفل والوحش من تقاطعهما.' },
+      grades: [
+        ['I', 'H-point at or medial to the P-line', 'نقطة H عند خط P أو إنسية له'],
+        ['II', 'H-point lateral to the P-line, medial to or on the D-line', 'نقطة H وحشية لخط P، وإنسية لخط D أو عليه'],
+        ['III', 'H-point lateral to the D-line and at or below the H-line', 'نقطة H وحشية لخط D وعند خط H أو تحته'],
+        ['IV', 'H-point above the H-line', 'نقطة H فوق خط H']
+      ],
+      verify: V(2, 'Grades I to IV and all landmark definitions agree between Radiopaedia (IHDI classification, reviewed September 2026, citing the original Narayanan et al. J Pediatr Orthop 2015 paper) and a 2023 Acta Orthopaedica Belgica study of 406 dysplastic hips that applied both IHDI and Tönnis. Caveats from the sources: grade I does not exclude acetabular dysplasia (assess the socket separately), and the superolateral acetabular margin can be read differently between observers, moving the Perkin line. In the 406-hip series IHDI gave a better group distribution than Tönnis with comparable prognostic value for closed reduction.', 'الدرجات I إلى IV وتعريفات المعالم كلها متفقة بين Radiopaedia (رُوجع سبتمبر 2026، يستشهد بأصل Narayanan وآخرين في J Pediatr Orthop 2015) ودراسة Acta Orthopaedica Belgica لعام 2023 على ٤٠٦ وركًا طبقت IHDI وتونيس معًا. تحفظات من المصدرين: الدرجة I لا تنفي خلل تنسج الحُق (قيّم التجويف منفصلًا)، وقد تُقرأ الحافة العلوية الوحشية للحُق بشكل مختلف بين المقيّمين فيتحرك خط بيركن. أظهرت سلسلة الـ ٤٠٦ وركًا توزيع مجموعات أفضل لـ IHDI من تونيس مع قيمة تنبؤية مماثلة للرد المغلق.'),
+      sources: [
+        { t: 'Radiopaedia: International Hip Dysplasia Institute classification', u: 'https://radiopaedia.org/articles/international-hip-dysplasia-institute-classification' },
+        { t: 'Yilar S, Topal M. Tonnis and the novel IHDI radiographic classification systems for DDH: evaluation of 406 hips. Acta Orthop Belg 2023;89:21-27', u: 'http://www.actaorthopaedica.be/assets/3325/ActaOrthopBelg-89-21.pdf' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
