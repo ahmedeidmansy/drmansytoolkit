@@ -1312,6 +1312,21 @@
         { t: 'Yilar S, Topal M. Tonnis and the novel IHDI radiographic classification systems for DDH: evaluation of 406 hips. Acta Orthop Belg 2023;89:21-27', u: 'http://www.actaorthopaedica.be/assets/3325/ActaOrthopBelg-89-21.pdf' }
       ]
     },
+    {
+      id: 'hotchkiss', region: 'upper',
+      name: { en: 'Hotchkiss modification of the Mason classification (radial head fracture)', ar: 'تعديل هوتشكس لتصنيف ماسون (كسر رأس الكعبرة)' },
+      note: { en: 'Hotchkiss (1997) reworked the Mason types with displacement cut-offs and treatment implications, adding the mechanical-block criterion for type II. Types II and III are the ones usually seen in terrible triad injuries.', ar: 'أعاد هوتشكس (1997) صياغة أنواع ماسون بحدود إزاحة ودلالات علاجية، مضيفًا معيار العائق الميكانيكي للنوع II. النوعان II وIII هما الأكثر مشاهدة في إصابات الثالوث الرهيب.' },
+      grades: [
+        ['I', 'Non-displaced or minimally displaced fracture of the head or neck: intra-articular displacement under 2 mm or a marginal lip fracture. Non-operative.', 'كسر غير مزاح أو قليل الإزاحة في الرأس أو العنق: إزاحة داخل المفصل أقل من ٢ مم أو كسر حافي شفهي. علاج غير جراحي.'],
+        ['II', 'Displaced (usually over 2 mm) fracture of the head or neck, angulated, with motion mechanically blocked or incongruous. Usually fixed surgically.', 'كسر مزاح (أكثر من ٢ مم عادةً) في الرأس أو العنق مع تعطّل ميكانيكي للحركة أو عدم توافق. يُثبَّت جراحيًا غالبًا.'],
+        ['III', 'Severely comminuted fracture of the radial head and neck; not reconstructable, needs radial head excision or replacement.', 'كسر مفتت بشدة في رأس الكعبرة وعنقها؛ غير قابل للإصلاح ويحتاج استئصال الرأس أو استبداله.']
+      ],
+      verify: V(2, 'The three modified types agree between Xiao et al. (terrible triad review, PMC6583215, citing Hotchkiss J Am Acad Orthop Surg 1997) and StatPearls (terrible triad, NBK589675: type I non-operative, type II fixation, type III arthroplasty). The displacement cut-offs (under/over 2 mm) and the mechanical-block criterion are from the PMC review. The original Mason types and the Johnston type IV are in the separate Mason entry on this site; O Driscoll and Regan-Morrey cover coronoid fractures separately.', 'الأنواع الثلاثة المعدّلة متفقة بين Xiao وآخرين (مراجعة الثالوث الرهيب، يستشهد بـ Hotchkiss 1997) وStatPearls (النوع I غير جراحي، وII تثبيت، وIII استبدال). حدود الإزاحة (أقل/أكثر من ٢ مم) ومعيار العائق الميكانيكي من مراجعة PMC. أنواع ماسون الأصلية والنوع IV لجونستون في مدخلة ماسون المنفصلة في هذا الموقع؛ ويغطي O Driscoll وRegan-Morrey كسور الناتئ الغرابي منفصلين.'),
+      sources: [
+        { t: 'Xiao K et al. Advances in the treatment of terrible triad of the elbow (Hotchkiss modification section). PMC6583215', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6583215/' },
+        { t: 'StatPearls: Terrible triad of the elbow (NBK589675)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK589675/' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
