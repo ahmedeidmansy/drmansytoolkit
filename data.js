@@ -173,15 +173,23 @@
     },
     {
       id: 'neer', region: 'upper',
-      name: { en: 'Neer classification (proximal humerus fracture): definition of a fragment', ar: 'تصنيف نير (كسر العضد العلوي): تعريف القطعة' },
-      note: { en: 'Only the part definition is listed here. Neer separates fracture patterns by the number of fragments, direction of displacement and involvement of the articular surface.',
+      name: { en: 'Neer classification (proximal humerus fracture)', ar: 'تصنيف نير (كسر العضد العلوي)' },
+      note: { en: 'Neer separates fracture patterns by the number of fragments, direction of displacement and involvement of the articular surface.',
               ar: 'يُذكر هنا تعريف القطعة فقط. يفرق نير بين أنماط الكسر حسب عدد القطع واتجاه الإزاحة وإصابة السطح المفصلي.' },
       grades: [
         ['Part', 'A part counts as a fragment only if displaced more than 1 cm or angulated more than 45 degrees', 'لا تُعد القطعة قطعة مستقلة إلا إذا أُزيحت أكثر من ١ سم أو زاويت أكثر من ٤٥ درجة']
+,
+        ['One-part', 'No part displaced (under 1 cm and under 45 degrees), whatever the number of fracture lines', 'لا قطعة مزاحة (أقل من ١ سم وأقل من ٤٥ درجة) مهما كان عدد خطوط الكسر'],
+        ['Two-part', 'One part displaced (over 1 cm or over 45 degrees)', 'قطعة واحدة مزاحة (أكثر من ١ سم أو ٤٥ درجة)'],
+        ['Three-part', 'Two parts displaced', 'قطعتان مزاحتان'],
+        ['Four-part', 'Three parts displaced relative to the fourth', 'ثلاث قطع مزاحة بالنسبة إلى الرابعة'],
+        ['The four parts', 'Greater tuberosity, lesser tuberosity, articular surface (head) and shaft', 'الحدبة الكبرى والحدبة الصغرى والسطح المفصلي (الرأس) والجسم']
       ],
+      verify: V(2, 'Two sources agree on the part definition and the one- to four-part scheme: the original Neer paper citation shown below and StatPearls (Proximal humerus fracture, NBK470346). Fracture-dislocation and head-splitting variants of the full Neer scheme are not listed. StatPearls word the four-part line as "more than four parts" in one place, which looks like a typo; the standard meaning is used here.', 'مصدران متفقان على تعريف القطعة وتقسيم قطعة واحدة إلى أربع: ورقة نير الأصلية وStatPearls. لم تُدرج نسخ الكسر الخلعي وانشطار الرأس من تصنيف نير الكامل. يكتب StatPearls "أكثر من أربع قطع" في موضع، وهو على الأرجح خطأ مطبعي، وهنا المعنى المعتاد.'),
       sources: [
         { t: 'Neer CS. Displaced proximal humeral fractures. I. Classification and evaluation. J Bone Joint Surg Am 1970;52:1077-1089', u: PMC('PMC3261246') },
-        { t: 'Proximal humeral fractures (review; states the fragment definition)', u: PMC('PMC3261246') }
+        { t: 'Proximal humeral fractures (review; states the fragment definition)', u: PMC('PMC3261246') },
+        { t: 'StatPearls: Proximal humerus fracture (NBK470346)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK470346/' }
       ]
     },
     {
