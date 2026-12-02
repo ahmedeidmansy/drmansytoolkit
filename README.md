@@ -38,3 +38,7 @@ Plain HTML, CSS and JavaScript. No build step.
 ## Contributing
 
 Pull requests are welcome. A new item needs a citable source (original paper or a standard reference) and the same item in Arabic. For calculators, add tests in `test/calc.test.js`.
+
+## Languages
+
+English and Arabic are built in. Other languages are packs (`lang-xx.js`, registered in `langs.js`). A pack can hold interface strings and a string-to-string map for content; anything missing falls back to English, string by string. Packs for Chinese, Japanese and Hindi currently hold the interface only and are labelled "machine-translated, unreviewed" on screen. Dosing pages are always shown in English until a pack is reviewed. To add a language, copy `lang-zh.js`, change the code and strings, and add a script tag in `index.html` and the file list in `sw.js`.

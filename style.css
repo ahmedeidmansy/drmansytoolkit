@@ -33,3 +33,6 @@ input[type=search],select{width:100%;padding:12px;font-size:16px;border:1px soli
 footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--bd);font-size:.85rem;color:var(--mut)}
 footer a{color:var(--pri)}.disc{font-weight:600;color:var(--fg)}
 .verify{margin-top:20px;padding:10px 14px;border:1px dashed var(--pri);border-radius:12px;font-size:.92rem}.verify h3{margin-top:.2em;color:var(--pri)}.pend{border-style:dashed;color:var(--mut)}input[type=number]{width:100%;padding:12px;font-size:16px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg)}
+
+.langsel{border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:8px 10px;font-size:15px;border-radius:8px;max-width:60vw}
+.mtbanner{margin:8px 0;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);font-size:14px}
