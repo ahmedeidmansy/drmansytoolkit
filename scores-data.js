@@ -203,7 +203,155 @@
     ]
   });
 
+
+  // ===== Batch 3: general formulas and local anaesthetic maximum dose =====
+  var num = function (id, en, ar, min, max) { return { id: id, type: 'num', min: min, max: max, label: { en: en, ar: ar } }; };
+  var sexF = { id: 'sex', label: { en: 'Sex', ar: 'الجنس' }, opts: [opt(1, 'Male', 'ذكر'), opt(0, 'Female', 'أنثى')] };
+  var N = function (x, d) { return x.toFixed(d === undefined ? 1 : d); };
+  var bad = function (v, def) {
+    // returns null if all numeric fields present and in range; a message object if out of range; undefined if incomplete
+    var miss = false;
+    for (var i = 0; i < def.fields.length; i++) {
+      var f = def.fields[i]; if (f.type !== 'num' || f.optional) continue;
+      var x = v[f.id]; if (x === undefined || x === null || isNaN(x)) { miss = true; continue; }
+      if (x < f.min || x > f.max) return { total: null, text: { en: 'Out of range: ' + f.label.en + ' must be between ' + f.min + ' and ' + f.max + '. Check the value and the unit. No result shown.', ar: 'خارج النطاق: يجب أن تكون قيمة "' + f.label.ar + '" بين ' + f.min + ' و' + f.max + '. تحقق من القيمة والوحدة. لا تظهر نتيجة.' } };
+    }
+    return miss ? undefined : null;
+  };
+  var prep = function (def) { // wraps calc with range check and sex check
+    var inner = def.calc;
+    def.calc = function (v) {
+      var b = bad(v, def); if (b === undefined) return null; if (b) return b;
+      if (def.fields.some(function (f) { return f.id === 'sex'; }) && (v.sex === undefined)) return null;
+      return inner(v);
+    };
+  };
+  var CHECK = { en: 'Check against your local formulary and the product information before use. This tool is not a substitute for clinical judgment.', ar: 'تحقق من الدليل الدوائي المحلي ومعلومات المنتج قبل الاستخدام. هذه الأداة لا تغني عن الحكم السريري.' };
+
+  defs.push({
+    id: 'bmi', area: 'general', noPoints: true,
+    name: { en: 'Body mass index (adult)', ar: 'مؤشر كتلة الجسم (البالغين)' },
+    intro: { en: 'Weight in kg divided by height in metres squared. For adults aged 18 and over.', ar: 'الوزن بالكيلوغرام مقسومًا على مربع الطول بالمتر. للبالغين من عمر ١٨ سنة فأكثر.' },
+    fields: [num('h', 'Height (cm)', 'الطول (سم)', 100, 230), num('w', 'Weight (kg)', 'الوزن (كغ)', 25, 400)],
+    calc: function (v) {
+      var bmi = v.w / Math.pow(v.h / 100, 2), c;
+      if (bmi < 18.5) c = ['under 18.5: underweight', 'أقل من ١٨٫٥: نقص وزن'];
+      else if (bmi < 25) c = ['18.5 to 24.9: healthy range', '١٨٫٥ إلى ٢٤٫٩: ضمن المدى الصحي'];
+      else if (bmi < 30) c = ['25 to 29.9: overweight', '٢٥ إلى ٢٩٫٩: زيادة وزن'];
+      else c = ['30 or more: obese', '٣٠ أو أكثر: سمنة'];
+      return { total: Number(N(bmi)), text: { en: 'BMI ' + N(bmi) + ' kg/m2, ' + c[0] + '. People from some ethnic backgrounds are at higher risk at a lower BMI (NICE NG246); BMI is a screen, not a diagnosis.', ar: 'مؤشر كتلة الجسم ' + N(bmi) + ' كغ/م²، ' + c[1] + '. بعض الأعراق أكثر عرضة للخطر عند مؤشر أقل (NICE NG246)؛ المؤشر فحص أولي وليس تشخيصًا.' } };
+    },
+    verify: { level: 2, en: 'Formula and the 18.5 / 25 / 30 cut-offs agree in two sources (NHS, NHS inform). NICE NG246 read for the ethnicity caveat only. Adults only.', ar: 'الصيغة وحدود ١٨٫٥ و٢٥ و٣٠ متفقة في مصدرين (NHS وNHS inform). قُرئ NICE NG246 لتحفظ العرق فقط. للبالغين فقط.' },
+    sources: [
+      { t: 'NHS, Overweight and obesity', u: 'https://www.nhs.uk/conditions/overweight-and-obesity/' },
+      { t: 'NHS inform, How do I measure my BMI', u: 'https://www.nhsinform.scot/healthy-living/weight-loss/understanding-healthy-weight/how-do-i-measure-my-body-mass-index-bmi' },
+      { t: 'NICE NG246, Overweight and obesity management (2025)', u: 'https://www.nice.org.uk/guidance/ng246/chapter/identifying-and-assessing-overweight-obesity-and-central-adiposity/' }
+    ]
+  }); prep(defs[defs.length - 1]);
+
+  defs.push({
+    id: 'bsa', area: 'general', noPoints: true,
+    name: { en: 'Body surface area (Mosteller and Du Bois)', ar: 'مساحة سطح الجسم (Mosteller وDu Bois)' },
+    intro: { en: 'Shows both formulas. Mosteller: square root of (height cm x weight kg / 3600). Du Bois: 0.007184 x height^0.725 x weight^0.425.', ar: 'تُعرض الصيغتان. Mosteller: الجذر التربيعي لـ (الطول سم × الوزن كغ ÷ ٣٦٠٠). Du Bois: ‎0.007184 × الطول^0.725 × الوزن^0.425.' },
+    fields: [num('h', 'Height (cm)', 'الطول (سم)', 40, 230), num('w', 'Weight (kg)', 'الوزن (كغ)', 2, 400)],
+    calc: function (v) {
+      var m = Math.sqrt(v.h * v.w / 3600), d = 0.007184 * Math.pow(v.h, 0.725) * Math.pow(v.w, 0.425);
+      return { total: null, text: { en: 'Mosteller ' + N(m, 2) + ' m2. Du Bois ' + N(d, 2) + ' m2. Estimates only; formulas differ more at unusual body sizes.', ar: 'Mosteller ' + N(m, 2) + ' م². Du Bois ' + N(d, 2) + ' م². تقديرات فقط؛ تتباعد الصيغ أكثر عند الأحجام غير المعتادة.' } };
+    },
+    verify: { level: 3, en: 'Both formulas agree across StatPearls (NCBI), eviQ and Radiopaedia (Mosteller) with the original citations (Du Bois 1916, Mosteller NEJM 1987).', ar: 'الصيغتان متفقتان في StatPearls وeviQ وRadiopaedia (Mosteller) مع الاستشهادات الأصلية (Du Bois 1916، Mosteller NEJM 1987).' },
+    sources: [
+      { t: 'StatPearls, Body Surface Area (NCBI Bookshelf NBK559005)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK559005/' },
+      { t: 'eviQ, Body surface area calculator (Du Bois and Du Bois 1916; Mosteller 1987)', u: 'https://www.eviq.org.au/clinical-resources/eviq-calculators/3198-body-surface-area-calculator' },
+      { t: 'Radiopaedia, Body surface area', u: 'https://radiopaedia.org/articles/body-surface-area' }
+    ]
+  }); prep(defs[defs.length - 1]);
+
+  defs.push({
+    id: 'crcl', area: 'general', noPoints: true,
+    name: { en: 'Creatinine clearance (Cockcroft-Gault)', ar: 'تصفية الكرياتينين (Cockcroft-Gault)' },
+    intro: { en: 'Adults. CrCl = (140 - age) x weight x 1.23 (men) or 1.04 (women) / serum creatinine in micromol/L. Enter height to also get the weight the NHS Greater Glasgow and Clyde guidance uses (actual weight if at or below ideal, otherwise adjusted weight).', ar: 'للبالغين. التصفية = (١٤٠ − العمر) × الوزن × ١٫٢٣ (رجال) أو ١٫٠٤ (نساء) ÷ الكرياتينين بالميكرومول/لتر. أدخل الطول للحصول أيضًا على الحساب بالوزن الذي يعتمده دليل NHS Greater Glasgow and Clyde (الوزن الفعلي إن كان مساويًا للمثالي أو أقل، وإلا الوزن المعدّل).' },
+    fields: [sexF, num('age', 'Age (years)', 'العمر (سنة)', 18, 110), num('w', 'Actual weight (kg)', 'الوزن الفعلي (كغ)', 30, 300), num('scr', 'Serum creatinine (micromol/L)', 'كرياتينين المصل (ميكرومول/لتر)', 20, 1500), { id: 'h', type: 'num', optional: true, min: 140, max: 220, label: { en: 'Height (cm), optional', ar: 'الطول (سم)، اختياري' } }],
+    calc: function (v) {
+      var k = v.sex === 1 ? 1.23 : 1.04;
+      var cg = function (w) { return (140 - v.age) * w * k / v.scr; };
+      var en = 'CrCl with actual weight: ' + N(cg(v.w)) + ' mL/min.', ar = 'التصفية بالوزن الفعلي: ' + N(cg(v.w)) + ' مل/دقيقة.';
+      if (v.h !== undefined && !isNaN(v.h)) {
+        if (v.h < 140 || v.h > 220) return { total: null, text: { en: 'Out of range: height must be between 140 and 220 cm (the guidance used here applies from 142 cm). No result shown.', ar: 'خارج النطاق: يجب أن يكون الطول بين ١٤٠ و٢٢٠ سم (يسري الدليل المستخدم من ١٤٢ سم). لا تظهر نتيجة.' } };
+        if (v.h < 142) return { total: null, text: { en: 'Height under 142 cm (4 ft 8 in): the guidance used here says to seek pharmacy advice. No weight-adjusted result shown.', ar: 'الطول أقل من ١٤٢ سم: يوصي الدليل المستخدم باستشارة الصيدلية. لا تظهر نتيجة بالوزن المعدّل.' } };
+        var inch = v.h / 2.54, ibw = (v.sex === 1 ? 50 : 45.5) + 2.3 * (inch - 60), adj = ibw + 0.4 * (v.w - ibw), used = v.w <= ibw ? v.w : adj;
+        en += ' Ideal weight ' + N(ibw) + ' kg; weight used ' + N(used) + ' kg (' + (v.w <= ibw ? 'actual' : 'adjusted') + '): CrCl ' + N(cg(used)) + ' mL/min.';
+        ar += ' الوزن المثالي ' + N(ibw) + ' كغ؛ الوزن المستخدم ' + N(used) + ' كغ (' + (v.w <= ibw ? 'الفعلي' : 'المعدّل') + ')؛ التصفية ' + N(cg(used)) + ' مل/دقيقة.';
+      }
+      en += ' MSF suggests ideal weight if BMI is over 25, so methods differ; follow the drug\'s own product information for which to use. ' + CHECK.en;
+      ar += ' توصي MSF بالوزن المثالي عند مؤشر كتلة جسم فوق ٢٥، فالطرق تختلف؛ اتبع معلومات المنتج للدواء المعني. ' + CHECK.ar;
+      return { total: null, text: { en: en, ar: ar } };
+    },
+    tests: 'crcl',
+    verify: { level: 2, en: 'The formula and the 1.23 / 1.04 constants agree in two sources (NHS GGC handbook, MSF guidelines 2022), and the MSF worked example (woman, 50 kg, 46 years, creatinine 212: 23.1 mL/min) is reproduced exactly by the unit test. Weight choice is where guidance differs (GGC adjusted weight vs MSF ideal weight), so both are flagged. Ideal weight uses the GGC inch formula. Valid for adults only.', ar: 'الصيغة والثابتان ١٫٢٣ / ١٫٠٤ متفقة في مصدرين (دليل NHS GGC وإرشادات MSF 2022)، ويعيد اختبار الوحدة مثال MSF المحلول (امرأة ٥٠ كغ و٤٦ سنة وكرياتينين ٢١٢: ٢٣٫١ مل/دقيقة) بدقة. الاختلاف بين الأدلة في اختيار الوزن (المعدّل في GGC مقابل المثالي في MSF) ولذلك يُنبَّه إليه. الوزن المثالي بصيغة البوصة في GGC. للبالغين فقط.' },
+    sources: [
+      { t: 'NHS Greater Glasgow and Clyde, Manual calculation of creatinine clearance', u: 'https://handbook.ggcmedicines.org.uk/guidelines/infections/manual-calculation-of-creatinine-clearance/' },
+      { t: 'MSF Medical Guidelines, Appendix 12: dose adjustments in renal insufficiency (Jan 2022)', u: 'https://medicalguidelines.msf.org/en/viewport/TUB/english/appendix-12-dose-adjustments-in-renal-insufficiency-20324400.html' }
+    ]
+  }); prep(defs[defs.length - 1]);
+
+  defs.push({
+    id: 'abl', area: 'arthroplasty', noPoints: true,
+    name: { en: 'Blood volume (Nadler) and allowable blood loss (Gross)', ar: 'حجم الدم (Nadler) والفقد الدموي المسموح (Gross)' },
+    intro: { en: 'Adults. Blood volume by Nadler 1962. Allowable blood loss = blood volume x (starting Hct - lowest acceptable Hct) / average of the two. The lowest acceptable Hct is your decision, not a published standard.', ar: 'للبالغين. حجم الدم حسب Nadler 1962. الفقد المسموح = حجم الدم × (الهيماتوكريت الابتدائي − أدنى هيماتوكريت مقبول) ÷ متوسط القيمتين. أدنى هيماتوكريت مقبول قرارك أنت وليس معيارًا منشورًا.' },
+    fields: [sexF, num('h', 'Height (cm)', 'الطول (سم)', 120, 230), num('w', 'Weight (kg)', 'الوزن (كغ)', 30, 300), num('hi', 'Starting haematocrit (%)', 'الهيماتوكريت الابتدائي (٪)', 15, 65), num('hf', 'Lowest acceptable haematocrit (%)', 'أدنى هيماتوكريت مقبول (٪)', 10, 60)],
+    calc: function (v) {
+      if (v.hf >= v.hi) return { total: null, text: { en: 'The lowest acceptable haematocrit must be below the starting value. No result shown.', ar: 'يجب أن يكون أدنى هيماتوكريت مقبول أقل من القيمة الابتدائية. لا تظهر نتيجة.' } };
+      var H = v.h / 100, bv = v.sex === 1 ? 0.3669 * H * H * H + 0.03219 * v.w + 0.6041 : 0.3561 * H * H * H + 0.03308 * v.w + 0.1833; // litres
+      var mabl = bv * 1000 * (v.hi - v.hf) / ((v.hi + v.hf) / 2);
+      return { total: null, text: { en: 'Estimated blood volume ' + N(bv, 2) + ' L. Allowable blood loss about ' + Math.round(mabl) + ' mL. A prediction from body size, not a transfusion trigger: rapid or ongoing loss and clinical signs matter more.', ar: 'حجم الدم المقدّر ' + N(bv, 2) + ' لتر. الفقد المسموح نحو ' + Math.round(mabl) + ' مل. تقدير من حجم الجسم وليس معيارًا لنقل الدم: الفقد السريع أو المستمر والعلامات السريرية أهم.' } };
+    },
+    tests: 'abl',
+    verify: { level: 2, en: 'Nadler constants agree in two transcriptions (an apheresis-society teaching deck citing Surgery 1962;51:224, and a calculator documentation page); the PMC review names the formula but shows it as an image I could not read. The allowable-loss formula agrees across an anaesthesia text (Aneskey), a calculator page and the PMC review (Gross 1983, with the average of the two haematocrits as the denominator). I could not open the original 1962 or 1983 papers. Adults only.', ar: 'ثوابت Nadler متفقة في نسختين منقولتين (عرض تعليمي لجمعية الفصادة يستشهد بـ Surgery 1962;51:224 وصفحة توثيق حاسبة)؛ والمراجعة في PMC تسمّي الصيغة لكنها صورة لم أستطع قراءتها. صيغة الفقد المسموح متفقة في مرجع تخدير (Aneskey) وصفحة حاسبة ومراجعة PMC (Gross 1983 بالمتوسط في المقام). لم أستطع فتح ورقتي 1962 و1983 الأصليتين. للبالغين فقط.' },
+    sources: [
+      { t: 'Neyrinck M, Vrielink H. Math in donor apheresis (Nadler 1962 formula)', u: 'https://cdn.ymaws.com/www.apheresis.org/resource/collection/58D1AAF3-70A2-48B8-9CB0-5AE9BE984F9A/16.05.05_-_1525_-_RANCHO_MIRAGE_-_NEYRINCK.pdf' },
+      { t: 'Nadler blood volume, formula documentation (Magent)', u: 'https://magentlab.com/docs/nadler' },
+      { t: 'Fluid and transfusion management (Aneskey): MABL = EBV x (Hi - Hf) / Hav', u: 'https://aneskey.com/15-fluid-and-transfusion-management/' },
+      { t: 'Int Orthop 2013: Blood loss estimation formulas in orthopaedic surgery (PMC3609988), Gross 1983', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3609988/' }
+    ]
+  }); prep(defs[defs.length - 1]);
+
+  var LA = {
+    lido: { name: { en: 'Lidocaine (plain)', ar: 'ليدوكايين (بدون أدرينالين)' }, mgkg: 3, cap: 300, sm: 'Cap 300 mg from the B. Braun SmPC (which allows up to 4.5 mg/kg; the more cautious 3 mg/kg used here is from WFSA and e-safe-anaesthesia).' },
+    lidoadr: { name: { en: 'Lidocaine with adrenaline', ar: 'ليدوكايين مع الأدرينالين' }, mgkg: 7, cap: 500, sm: 'Cap 500 mg from two emc SmPCs.' },
+    bupi: { name: { en: 'Bupivacaine (plain)', ar: 'بوبيفاكايين (بدون أدرينالين)' }, mgkg: 2, cap: 150, sm: 'Cap 150 mg from two emc SmPCs.' }
+  };
+  var laDef;
+  defs.push({
+    id: 'lamax', area: 'general', noPoints: true,
+    name: { en: 'Local anaesthetic maximum dose by weight', ar: 'الحد الأقصى لجرعة المخدر الموضعي حسب الوزن' },
+    intro: { en: 'Maximum single dose for infiltration, from weight, capped at the SmPC absolute maximum. Drugs where the sources disagree or only one source exists are not offered: see the Not yet verified list.', ar: 'الحد الأقصى للجرعة الواحدة للارتشاح حسب الوزن، مع سقف أقصى مطلق من ملخص خصائص المنتج. الأدوية التي تختلف فيها المصادر أو يتوفر لها مصدر واحد غير معروضة: انظر قائمة "لم يُتحقق منه بعد".' },
+    fields: [
+      { id: 'drug', label: { en: 'Drug', ar: 'الدواء' }, opts: [opt(1, 'Lidocaine (plain)', 'ليدوكايين (بدون أدرينالين)'), opt(2, 'Lidocaine with adrenaline', 'ليدوكايين مع الأدرينالين'), opt(3, 'Bupivacaine (plain)', 'بوبيفاكايين (بدون أدرينالين)')] },
+      num('w', 'Weight (kg)', 'الوزن (كغ)', 2, 150),
+      { id: 'conc', label: { en: 'Solution strength (for the volume)', ar: 'تركيز المحلول (لحساب الحجم)' }, opts: [opt(0.25, '0.25% (2.5 mg/mL)', '٠٫٢٥٪ (٢٫٥ ملغ/مل)'), opt(0.5, '0.5% (5 mg/mL)', '٠٫٥٪ (٥ ملغ/مل)'), opt(1, '1% (10 mg/mL)', '١٪ (١٠ ملغ/مل)'), opt(2, '2% (20 mg/mL)', '٢٪ (٢٠ ملغ/مل)')] }
+    ],
+    calc: function (v) {
+      if (v.drug === undefined || v.conc === undefined) return null;
+      var b = bad(v, laDef); if (b === undefined) return null; if (b) return b;
+      var d = LA[['', 'lido', 'lidoadr', 'bupi'][v.drug]], raw = d.mgkg * v.w, mg = Math.min(raw, d.cap), ml = mg / (v.conc * 10);
+      var capped = raw > d.cap;
+      return { total: null, text: { en: d.name.en + ': maximum ' + N(mg, 0) + ' mg (' + d.mgkg + ' mg/kg' + (capped ? ', capped at the ' + d.cap + ' mg absolute maximum' : ', absolute maximum ' + d.cap + ' mg') + '). At ' + v.conc + '% that is at most ' + N(ml) + ' mL. Total across all injections including blocks and any infusion. Source date: WFSA 2007, e-safe-anaesthesia, emc SmPCs read 2 Dec 2026. Use ideal body weight in obese patients (SmPC advice for children with high body weight). ' + CHECK.en,
+        ar: d.name.ar + ': الحد الأقصى ' + N(mg, 0) + ' ملغ (' + d.mgkg + ' ملغ/كغ' + (capped ? '، مع سقف مطلق ' + d.cap + ' ملغ' : '، والسقف المطلق ' + d.cap + ' ملغ') + '). بتركيز ' + v.conc + '٪ يعادل ' + N(ml) + ' مل كحد أقصى. المجموع عبر كل الحقن بما فيها الإحصارات وأي تسريب. تاريخ المصادر: WFSA 2007 وe-safe-anaesthesia وملخصات emc بتاريخ ٢ ديسمبر ٢٠٢٦. استخدم الوزن المثالي لدى البدناء (إرشاد ملخص خصائص المنتج للأطفال ذوي الوزن الكبير). ' + CHECK.ar } };
+    },
+    tests: 'lamax',
+    verify: { level: 2, en: 'Per-kg maxima agree in at least two independent sources for each drug offered: lidocaine plain 3 mg/kg (WFSA Anaesthesia Tutorial 49, e-safe-anaesthesia), lidocaine with adrenaline 7 mg/kg (WFSA, e-safe, emc SmPC), bupivacaine 2 mg/kg (WFSA, e-safe, emc SmPC for children). Absolute caps are from emc SmPCs (500 mg lidocaine with adrenaline; 150 mg bupivacaine; 300 mg plain lidocaine from one SmPC). Sources differ for plain lidocaine (SmPC allows 4.5 mg/kg): the lower value is shown. Prilocaine, ropivacaine, levobupivacaine and bupivacaine with adrenaline are not offered because the sources disagree or are single.', ar: 'الحدود لكل كغ متفقة في مصدرين مستقلين على الأقل لكل دواء معروض: ليدوكايين بدون أدرينالين ٣ ملغ/كغ (WFSA وe-safe-anaesthesia)، ليدوكايين مع أدرينالين ٧ ملغ/كغ (WFSA وe-safe وemc)، بوبيفاكايين ٢ ملغ/كغ (WFSA وe-safe وemc للأطفال). السقوف المطلقة من ملخصات emc (٥٠٠ ملغ ليدوكايين مع أدرينالين؛ ١٥٠ ملغ بوبيفاكايين؛ ٣٠٠ ملغ للليدوكايين العادي من ملخص واحد). تختلف المصادر في الليدوكايين العادي (يسمح الملخص بـ ٤٫٥ ملغ/كغ) فتُعرض القيمة الأدنى. البريلوكايين والروبيفاكايين واللفوبيوبيفاكايين والبوبيفاكايين مع الأدرينالين غير معروضة لأن المصادر تختلف أو مفردة.' },
+    sources: [
+      { t: 'WFSA Anaesthesia Tutorial of the Week 49: Pharmacology for regional anaesthesia (2007)', u: 'https://resources.wfsahq.org/wp-content/uploads/049_english-1.pdf' },
+      { t: 'e-safe-anaesthesia (e-LfH): maximum safe dose of local anaesthetic drugs', u: 'https://e-safe-anaesthesia.org/sessions/09_07/d/ELFH_Session/1308/tab_1485.html' },
+      { t: 'emc SmPC: Lidocaine 1% with adrenaline 1:200,000', u: 'https://www.medicines.org.uk/emc/product/2397/smpc' },
+      { t: 'emc SmPC: Lidocaine injection BP 2% (B. Braun)', u: 'https://www.medicines.org.uk/emc/product/15150/smpc' },
+      { t: 'emc SmPC: Bupivacaine 0.5% (glass ampoules)', u: 'https://www.medicines.org.uk/emc/product/5763/smpc' },
+      { t: 'emc SmPC: Bupivacaine 0.5% w/v solution for injection', u: 'https://www.medicines.org.uk/emc/product/13991/smpc' }
+    ]
+  }); laDef = defs[defs.length - 1]; prep(laDef);
+
   S.pending = [
-    // PENDING
+    { name: { en: 'Local anaesthetic maximum dose: prilocaine, ropivacaine, levobupivacaine, bupivacaine with adrenaline', ar: 'الجرعة القصوى للمخدر الموضعي: بريلوكايين، روبيفاكايين، ليفوبيوبيفاكايين، بوبيفاكايين مع أدرينالين' },
+      note: { en: 'Sources disagree (prilocaine with adrenaline 9 vs 8 mg/kg; bupivacaine with adrenaline 2.5 vs 2 mg/kg) or only one source gives a figure (ropivacaine, levobupivacaine).', ar: 'المصادر تختلف (بريلوكايين مع أدرينالين ٩ مقابل ٨ ملغ/كغ؛ بوبيفاكايين مع أدرينالين ٢٫٥ مقابل ٢) أو يوجد مصدر واحد فقط (روبيفاكايين، ليفوبيوبيفاكايين).' } }
   ];
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,47 @@
+// Worked numbers for the formula calculators. Expected values were computed independently by hand/Python, not with the site code.
+const assert = require('assert');
+global.OrthoScores = require('../scores.js');
+require('../scores-data.js');
+const get = id => OrthoScores.defs.find(d => d.id === id);
+const run = (id, v) => get(id).calc(v);
+const has = (r, re, m) => assert.ok(re.test(r.text.en), (m || '') + ' got: ' + r.text.en);
+// BMI: 80 / 1.75^2 = 26.12
+has(run('bmi', { h: 175, w: 80 }), /BMI 26\.1 .*overweight/);
+assert.strictEqual(run('bmi', { h: 175, w: 80 }).total, 26.1);
+has(run('bmi', { h: 170, w: 50 }), /underweight/); has(run('bmi', { h: 170, w: 70 }), /healthy/); has(run('bmi', { h: 170, w: 90 }), /obese/);
+has(run('bmi', { h: 1.75, w: 80 }), /Out of range/, 'height in metres must be refused');
+assert.strictEqual(run('bmi', { h: 175 }), null);
+// BSA: 170 cm, 70 kg
+has(run('bsa', { h: 170, w: 70 }), /Mosteller 1\.82 m2\. Du Bois 1\.81 m2/);
+has(run('bsa', { h: 17, w: 70 }), /Out of range/);
+// Cockcroft-Gault: MSF worked example (woman 50 kg, 46 y, creatinine 212) = 23.1
+has(run('crcl', { sex: 0, age: 46, w: 50, scr: 212 }), /actual weight: 23\.1 mL\/min/);
+has(run('crcl', { sex: 1, age: 70, w: 80, scr: 100 }), /68\.9 mL\/min/);
+// GGC weight rule: man 180 cm, 100 kg, 60 y, creatinine 110: IBW 75.0, adjusted 85.0, CrCl 76.0
+const g = run('crcl', { sex: 1, age: 60, w: 100, scr: 110, h: 180 });
+has(g, /Ideal weight 75\.0 kg; weight used 85\.0 kg \(adjusted\): CrCl 76\.0 mL\/min/);
+has(run('crcl', { sex: 1, age: 60, w: 100, scr: 110, h: 135 }), /Out of range/);
+has(run('crcl', { sex: 1, age: 60, w: 100, scr: 1.1 }), /Out of range/, 'mg/dL entered as micromol/L must be refused');
+has(run('crcl', { sex: 1, age: 12, w: 40, scr: 60 }), /Out of range/, 'children refused');
+assert.strictEqual(run('crcl', { age: 60, w: 100, scr: 110 }), null);
+// Nadler + Gross: man 175 cm 80 kg Hct 40 -> 30: BV 5.15 L, MABL 1470 mL; woman 160 cm 60 kg Hct 38 -> 30: 3.63 L, 853 mL
+has(run('abl', { sex: 1, h: 175, w: 80, hi: 40, hf: 30 }), /5\.15 L.*about 1470 mL/);
+has(run('abl', { sex: 0, h: 160, w: 60, hi: 38, hf: 30 }), /3\.63 L.*about 853 mL/);
+has(run('abl', { sex: 1, h: 175, w: 80, hi: 30, hf: 40 }), /must be below/);
+has(run('abl', { sex: 1, h: 175, w: 80, hi: 0.4, hf: 0.3 }), /Out of range/, 'fractions refused');
+// Local anaesthetic: 70 kg plain lidocaine 3 mg/kg = 210 mg; 1% = 21 mL
+has(run('lamax', { drug: 1, w: 70, conc: 1 }), /maximum 210 mg \(3 mg\/kg, absolute maximum 300 mg\).*at most 21\.0 mL/);
+has(run('lamax', { drug: 1, w: 120, conc: 1 }), /maximum 300 mg .*capped at the 300 mg/);
+has(run('lamax', { drug: 2, w: 60, conc: 1 }), /maximum 420 mg \(7 mg\/kg/);
+has(run('lamax', { drug: 2, w: 80, conc: 1 }), /maximum 500 mg .*capped at the 500 mg/);
+has(run('lamax', { drug: 3, w: 70, conc: 0.5 }), /maximum 140 mg \(2 mg\/kg.*at most 28\.0 mL/);
+has(run('lamax', { drug: 3, w: 80, conc: 0.5 }), /maximum 150 mg .*capped at the 150 mg/);
+has(run('lamax', { drug: 3, w: 700, conc: 0.5 }), /Out of range/, 'weight in wrong unit refused');
+has(run('lamax', { drug: 3, w: 70, conc: 0.5 }), /Check against your local formulary/);
+// Every calculator that gives a clinical number must carry a Check line, and every output has Arabic
+['crcl', 'lamax'].forEach(id => has(run(id, id === 'lamax' ? { drug: 1, w: 70, conc: 1 } : { sex: 1, age: 60, w: 80, scr: 100 }), /formulary/));
+['bmi', 'bsa', 'crcl', 'abl', 'lamax'].forEach(id => {
+  const v = { bmi: { h: 175, w: 80 }, bsa: { h: 170, w: 70 }, crcl: { sex: 1, age: 60, w: 80, scr: 100 }, abl: { sex: 1, h: 175, w: 80, hi: 40, hf: 30 }, lamax: { drug: 1, w: 70, conc: 1 } }[id];
+  assert.ok(run(id, v).text.ar.length > 20, id + ' Arabic output');
+});
+console.log('formula tests passed');
