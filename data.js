@@ -1192,7 +1192,23 @@
         { t: 'PMC2948125: Supracondylar femoral fractures after total knee arthroplasty', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2948125/' },
         { t: 'PMC4092206: Periprosthetic distal femur fractures, Lewis and Rorabeck', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4092206/' }
       ]
-    }
+    },
+    {
+      id: 'letenneur', region: 'knee',
+      name: { en: 'Letenneur classification (Hoffa fracture)', ar: 'تصنيف ليتونور (كسر هوفا)' },
+      note: { en: 'Coronal-plane fracture of a femoral condyle (more often lateral), three types by fracture-line position relative to the posterior cortex and the ligament and tendon attachments.', ar: 'كسر في المستوى الإكليلي لأحد لقمتي الفخذ (الوحشية أكثر شيوعًا)، ثلاثة أنواع حسب موضع خط الكسر بالنسبة للقشرة الخلفية ومرفقات الأربطة والأوتار.' },
+      grades: [
+        ['I', 'Vertical fracture line parallel to the posterior femoral cortex involving the entire condyle; the line often lies where the anterior cruciate and lateral collateral ligaments attach, and the popliteus tendon and lateral head of gastrocnemius remain attached to the fragment. The most common type.', 'خط كسر عمودي موازٍ للقشرة الخلفية للفخذ يشمل اللقمة كاملة؛ وغالبًا ما يقع الخط حيث ترتبط الرباط الصليبي الأمامي والرباط الجانبي الوحشي، ويبقى وتر الرضفة (البوبليتيوس) والرأس الوحشي للعضلة التوأمية مرتبطين بالقطعة. النوع الأكثر شيوعًا.'],
+        ['II', 'Fracture line posterior and parallel to the posterior femoral cortex line, behind the lateral collateral ligament attachment; subdivided a, b and c by fragment size as a percentage of condyle diameter (a = 75%, b = 50%, c = 25%). Least soft-tissue attachment and highest reported risk of nonunion or delayed healing.', 'خط الكسر خلفي وموازٍ لخط القشرة الخلفية للفخذ، خلف مرفق الرباط الجانبي الوحشي؛ ويُقسم إلى a وb وc حسب حجم القطعة كنسبة من قطر اللقمة (a = ٧٥٪ وb = ٥٠٪ وc = ٢٥٪). أقل الأنواع مرفقات رخوة وأعلاها خطرًا مذكورًا لعدم الالتحام أو التأخر.'],
+        ['III', 'Oblique fracture of the femoral condyle with the fracture line anterior to the joint capsule, anterior cruciate ligament, lateral collateral ligament, popliteus tendon and lateral gastrocnemius head attachments.', 'كسر مائل في لقمة الفخذ وخط الكسر أمام مرفقات المحفظة المفصلية والرباط الصليبي الأمامي والرباط الجانبي الوحشي ووتر البوبليتيوس والرأس الوحشي للعضلة التوأمية.']
+      ],
+      verify: V(2, 'Two independent reviews agree on the three types and their core descriptions: Zhou et al. (Medicine 2019, systematic review) and a 2023 PMC review of distal femoral fractures, both describing the original Letenneur 1978 system. The type II subdivision is given as fragment-size percentages (75/50/25%) by the 2023 review; the Zhou figure legend ties the same a/b/c lines to remaining soft-tissue attachment, which is consistent with fragment size. Zhou reports types I and III have a better prognosis than II because of blood supply, while noting Gavaskar et al. found no evidence confirming that correlation; flagged here. Radiopaedia confirms the epidemiology (usually lateral condyle, high-energy) but does not describe the classification. AO/OTA classifies a Hoffa fracture as 33-B3.2.', 'مراجعتان مستقلتان تتفقان على الأنواع الثلاثة وأوصافها الأساسية: Zhou وآخرون (Medicine 2019، مراجعة منهجية) ومراجعة 2023 في PMC لكسور الفخذ السفلية، وكلتاهما تصف نظام Letenneur الأصلي لعام 1978. يُذكر تقسيم النوع II كنسب حجم القطعة (٧٥/٥٠/٢٥٪) في مراجعة 2023؛ ويربط شرح شكل Zhou الخطوط a/b/c نفسها بالمرفقات الرخوة المتبقية، وهو متسق مع حجم القطعة. يذكر Zhou أن النوعين I وIII إنذارهما أفضل من II بسبب التروية الدموية، مع الإشارة إلى أن Gavaskar وآخرين لم يجدوا دليلًا يؤكد هذه العلاقة؛ وهذا موضح هنا. يؤكد Radiopaedia الوبائيات (اللقمة الوحشية عادةً، وطأة عالية) دون وصف التصنيف. يصنف AO/OTA كسر هوفا بأنه 33-B3.2.'),
+      sources: [
+        { t: 'Zhou Y et al. Hoffa fracture of the femoral condyle: injury mechanism, classification, diagnosis, and treatment. Medicine (Baltimore) 2019;98(8):e14633', u: 'https://journals.lww.com/md-journal/fulltext/2019/02220/hoffa_fracture_of_the_femoral_condyle__injury.81.aspx' },
+        { t: 'Management of distal femoral fractures: a review article (PMC10746499, 2023)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10746499/' },
+        { t: 'Radiopaedia: Hoffa fracture (rID 16584)', u: 'https://radiopaedia.org/articles/hoffa-fracture' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
