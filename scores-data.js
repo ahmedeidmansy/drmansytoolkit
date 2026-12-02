@@ -834,6 +834,46 @@
       { t: 'PMC3167401: sporting activity after hip resurfacing, UCLA table', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3167401/' }
     ]
   });
+  defs.push({
+    id: 'oxfordhip', area: 'hip', noPoints: true,
+    name: { en: 'Oxford Hip Score - score entry and interpretation', ar: 'درجة أكسفورد للورك - إدخال الدرجة وتفسيرها' },
+    intro: { en: 'The Oxford Hip Score questionnaire is copyright (Oxford University Innovation) and its items are not reproduced here. Complete the licensed questionnaire elsewhere and enter the total (0 to 48, higher is better) for interpretation.', ar: 'استبيان درجة أكسفورد للورك محمي بحقوق النشر (Oxford University Innovation) وبنوده غير منقولة هنا. أكمل الاستبيان المرخص في مكانه وأدخل المجموع (٠ إلى ٤٨، الأعلى أفضل) للتفسير.' },
+    fields: [num('score', 'Total Oxford Hip Score (0-48)', 'مجموع درجة أكسفورد للورك (٠-٤٨)', 0, 48)],
+    calc: function (v) {
+      var s = Math.round(Number(v.score));
+      if (isNaN(s) || s < 0 || s > 48) return { total: null, text: { en: 'Out of range: the Oxford Hip Score total must be a whole number from 0 to 48. No interpretation shown.', ar: 'خارج النطاق: يجب أن يكون مجموع درجة أكسفورد للورك رقمًا صحيحًا من ٠ إلى ٤٨. لا يظهر تفسير.' } };
+      var band = s >= 40 ? { en: '40 to 48: may indicate satisfactory joint function; may not require formal treatment.', ar: '٤٠ إلى ٤٨: قد يشير إلى وظيفة مفصلية مرضية؛ وقد لا يحتاج علاجًا رسميًا.' }
+        : s >= 30 ? { en: '30 to 39: may indicate mild to moderate hip arthritis; may benefit from non-surgical treatment (exercise, weight loss, anti-inflammatory medication).', ar: '٣٠ إلى ٣٩: قد يشير إلى خشونة ورك خفيفة إلى متوسطة؛ وقد يفيد العلاج غير الجراحي (تمارين وإنقاص وزن ومضادات التهاب).' }
+        : s >= 20 ? { en: '20 to 29: may indicate moderate to severe hip arthritis; assessment and consideration of an orthopaedic consult are suggested.', ar: '٢٠ إلى ٢٩: قد يشير إلى خشونة ورك متوسطة إلى شديدة؛ يُقترح التقييم والنظر في استشارة جراح عظام.' }
+        : { en: '0 to 19: may indicate severe hip arthritis; surgical intervention is highly likely to be needed.', ar: '٠ إلى ١٩: قد يشير إلى خشونة ورك شديدة؛ والتدخل الجراحي مرجح بشدة.' };
+      return { total: null, text: { en: 'Score ' + s + ' / 48. ' + band.en + ' Interpretation bands from Kalairajah et al. 2005; they guide, not decide.', ar: 'الدرجة ' + s + ' / ٤٨. ' + band.ar + ' فئات التفسير من Kalairajah وآخرين ٢٠٠٥؛ وهي إرشاد لا قرار.' } };
+    },
+    verify: { level: 2,
+      en: 'The 0-48 scoring direction (higher is better) and the four interpretation bands agree between Physio-pedia (Oxford Hip Score, citing Kalairajah et al., J Bone Joint Surg Br 2005) and the Kalairajah paper itself (Bone and Joint Journal). The questionnaire is proprietary, so this page is score-entry only by design; the older reversed 12-60 scoring exists in some papers, and this page assumes the standard 0-48 form.',
+      ar: 'اتجاه الدرجات ٠-٤٨ (الأعلى أفضل) وفئات التفسير الأربع متفقة بين Physio-pedia (يستشهد بـ Kalairajah وآخرين J Bone Joint Surg Br 2005) وورقة Kalairajah نفسها. الاستبيان محمي، لذا صُممت هذه الصفحة لإدخال الدرجة فقط؛ وتوجد في بعض الأوراق صيغة معكوسة ١٢-٦٠، وهذه الصفحة تفترض الصيغة المعتادة ٠-٤٨.' },
+    sources: [
+      { t: 'Physio-pedia: Oxford Hip Score (interpretation bands)', u: 'https://www.physio-pedia.com/Oxford_Hip_Score' },
+      { t: 'Kalairajah Y et al. Health outcome measures in the evaluation of total hip arthroplasty. J Bone Joint Surg Br 2005;89-B:1035-41', u: 'https://boneandjoint.org.uk/Article/10.1302/0301-620X.89B8.19424' }
+    ]
+  });
+  defs.push({
+    id: 'lefs', area: 'general', noPoints: true,
+    name: { en: 'Lower Extremity Functional Scale (LEFS) - score entry and interpretation', ar: 'مقياس الوظيفة للطرف السفلي (LEFS) - إدخال الدرجة وتفسيرها' },
+    intro: { en: 'The LEFS questionnaire is copyright (J M Binkley 1996) and its 20 items are not reproduced here. Complete the questionnaire elsewhere and enter the total (0 to 80, higher is better).', ar: 'استبيان LEFS محمي بحقوق النشر (J M Binkley 1996) وبنوده العشرون غير منقولة هنا. أكمل الاستبيان في مكانه وأدخل المجموع (٠ إلى ٨٠، الأعلى أفضل).' },
+    fields: [num('score', 'Total LEFS (0-80)', 'مجموع LEFS (٠-٨٠)', 0, 80)],
+    calc: function (v) {
+      var s = Math.round(Number(v.score));
+      if (isNaN(s) || s < 0 || s > 80) return { total: null, text: { en: 'Out of range: the LEFS total must be a whole number from 0 to 80. No interpretation shown.', ar: 'خارج النطاق: يجب أن يكون مجموع LEFS رقمًا صحيحًا من ٠ إلى ٨٠. لا يظهر تفسير.' } };
+      return { total: null, text: { en: 'Score ' + s + ' / 80 (higher is better; 80 is full function). Minimal detectable change and minimal clinically important difference are both about 9 points, and the measurement error is about 5 points: a change smaller than 9 points may not be real or meaningful.', ar: 'الدرجة ' + s + ' / ٨٠ (الأعلى أفضل؛ ٨٠ وظيفة كاملة). أصغر تغير قابل للكشف وأصغر فرق مهم سريريًا نحو ٩ نقاط، وخطأ القياس نحو ٥ نقاط: التغير الأقل من ٩ نقاط قد لا يكون حقيقيًا أو ذا معنى.' } };
+    },
+    verify: { level: 2,
+      en: 'The 0-80 total (20 items, 0 to 4 each), the error of about 5 scale points, and the MDC and MCID of 9 points agree between the APTA-hosted copy of the instrument and the Shirley Ryan AbilityLab (sralab) measure summary, which also marks the instrument free to use clinically. The questionnaire is copyrighted, so this page is score-entry only by design.',
+      ar: 'المجموع ٠-٨٠ (٢٠ بندًا، من ٠ إلى ٤ لكل بند) وخطأ نحو ٥ نقاط وMDC وMCID بقيمة ٩ نقاط متفقة بين نسخة APTA للأداة وملخص مقياس Shirley Ryan AbilityLab الذي يذكر أيضًا أن الأداة مجانية الاستخدام السريري. الاستبيان محمي، لذا صُممت الصفحة لإدخال الدرجة فقط.' },
+    sources: [
+      { t: 'APTA: Lower Extremity Functional Scale (instrument copy)', u: 'https://www.apta.org/contentassets/d6463ac2e3fd454cb0c9f8b6ba7c495b/lefs-test.pdf' },
+      { t: 'Shirley Ryan AbilityLab: Lower Extremity Functional Scale', u: 'https://www.sralab.org/rehabilitation-measures/lower-extremity-functional-scale' }
+    ]
+  });
   S.pending = [
     { name: { en: 'Caton-Deschamps index (patella height)', ar: 'مؤشر Caton-Deschamps (ارتفاع الرضفة)' },
       note: { en: 'Published cut-offs conflict between sources (0.6 to 1.3 normal in one, alta at 1.2 or more in another); original paper not opened.', ar: 'الحدود المنشورة متضاربة بين المصادر (طبيعي ٠٫٦ إلى ١٫٣ في أحدها والعالية ١٫٢ أو أكثر في آخر)؛ لم تُفتح الورقة الأصلية.' } },

@@ -55,6 +55,18 @@ assert.ok(/High-risk factor/.test(cb({ pares: true })), 'ccsr paraesthesia -> im
 assert.ok(/no cervical spine imaging required/.test(cb({ lr_sit: true, rotate: true })), 'ccsr low-risk + rotation -> clear');
 assert.ok(/unable to rotate/.test(cb({ lr_amb: true, rotate: false })), 'ccsr low-risk, no rotation -> image');
 assert.ok(/No low-risk factor/.test(cb({ rotate: true })), 'ccsr rotation alone -> image');
+
+// Oxford Hip Score entry bands and range refusal
+const oh = (v) => S.defs.find(d => d.id === 'oxfordhip').calc(v).text.en;
+assert.ok(/satisfactory/.test(oh({ score: 44 })), 'ohs 44 satisfactory');
+assert.ok(/mild to moderate/.test(oh({ score: 35 })), 'ohs 35 mild-moderate');
+assert.ok(/moderate to severe/.test(oh({ score: 25 })), 'ohs 25 mod-severe');
+assert.ok(/severe/.test(oh({ score: 10 })), 'ohs 10 severe');
+assert.ok(/Out of range/.test(oh({ score: 52 })), 'ohs 52 refused');
+// LEFS entry
+const lf = (v) => S.defs.find(d => d.id === 'lefs').calc(v).text.en;
+assert.ok(/Score 64 \/ 80/.test(lf({ score: 64 })), 'lefs 64 echo');
+assert.ok(/Out of range/.test(lf({ score: 81 })), 'lefs 81 refused');
 const rb = (v) => S.compute(S.defs.find(d => d.id === 'rcri'), v).band.en;
 assert.ok(/0\.4%/.test(rb({}))); assert.ok(/6\.6%/.test(rb({ ihd: true, chf: true }))); assert.ok(/3 or more/.test(rb({ surg: true, ihd: true, chf: true })));
 console.log('scores tests passed: ' + S.defs.length + ' scores, ' + nEx + ' examples');
