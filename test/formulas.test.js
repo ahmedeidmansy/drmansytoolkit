@@ -54,4 +54,13 @@ has(P({ crp: true, esr: true, hist: true }), /Pre-operative 3 plus intraoperativ
 has(P({ crp: true, intra: true, cult: true }), /= 4: Inconclusive/);
 has(P({ esr: true, intra: true, cult: true }), /= 3: Not infected/);
 has(P({ swbc: true, adef: true, spmn: true, scrp: true, crp: true, esr: true }), /score 12 of 12/);
+// Tranexamic acid renal table (SmPC)
+has(run('txarenal', { w: 70, scr: 100 }), /no reduction/);
+has(run('txarenal', { w: 70, scr: 120 }), /10 mg\/kg IV every 12 hours = 700 mg/);
+has(run('txarenal', { w: 70, scr: 249 }), /every 12 hours/);
+has(run('txarenal', { w: 80, scr: 250 }), /every 24 hours = 800 mg/);
+has(run('txarenal', { w: 80, scr: 500 }), /every 24 hours = 800 mg/);
+has(run('txarenal', { w: 80, scr: 501 }), /No dose is shown/);
+has(run('txarenal', { w: 8, scr: 200 }), /Out of range/);
+has(run('txarenal', { w: 80, scr: 2.1 }), /Out of range/);
 console.log('formula tests passed');

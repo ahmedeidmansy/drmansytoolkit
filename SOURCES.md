@@ -33,6 +33,8 @@ LRINEC (original abstract, systematic review PMC5449710, Colorado protocol, emed
 
 Caprini 2013 (Cronin 2019 completion guide, StatPearls table), SARC-F (PMC4799853, Physiopedia, a sarcopenia programme PDF, US Office on Women's Health). LRINEC now cites the Fernando 2019 meta-analysis. Caird-modified Kocher criteria are on the Not yet verified page because published probabilities disagree.
 
+Tranexamic acid renal dose table (two emc SmPCs, NICE QS206, NHS Blood and Transplant toolkit). The standard arthroplasty dose is not calculated; the over-500 micromol/L row is withheld because the same SmPC contraindicates severe renal impairment.
+
 ## Re-audit of the first six (2 Dec 2026)
 
 - MESS: point values agree in four sources. Ischaemia wording now follows the Johansen 1990 Table II transcription. Threshold "7 or more". Low sensitivity in the Bosse 2001 prospective study is now stated beside the result.

@@ -537,6 +537,32 @@
     ]
   });
 
+  defs.push({
+    id: 'txarenal', area: 'arthroplasty', noPoints: true,
+    name: { en: 'Tranexamic acid: reduced IV dose for renal impairment (SmPC table)', ar: 'حمض الترانيكساميك: الجرعة الوريدية المخفضة عند القصور الكلوي (جدول ملخص خصائص المنتج)' },
+    intro: { en: 'Adults. Looks up the SmPC dose for mild to moderate renal impairment from serum creatinine and weight. It does not give the standard dose for normal renal function: for hip or knee replacement NICE says to see the BNF or SmPC, and an NHS Blood and Transplant toolkit gives 1 g by slow IV bolus over 10 minutes before surgery. NICE also says the total of IV plus topical tranexamic acid must not exceed 3 g, with 1 g to 2 g topical.', ar: 'للبالغين. يبحث عن جرعة ملخص خصائص المنتج للقصور الكلوي الخفيف إلى المتوسط حسب كرياتينين المصل والوزن. لا يعطي الجرعة المعتادة لوظيفة الكلى الطبيعية: في استبدال الورك أو الركبة تحيل NICE إلى BNF أو ملخص خصائص المنتج، ويذكر دليل NHS Blood and Transplant جرعة ١ غ وريديًا ببطء خلال ١٠ دقائق قبل الجراحة. وتنص NICE أيضًا ألا يتجاوز مجموع الوريدي والموضعي ٣ غ، مع ١ إلى ٢ غ موضعيًا.' },
+    fields: [num('w', 'Weight (kg)', 'الوزن (كغ)', 30, 250), num('scr', 'Serum creatinine (micromol/L)', 'كرياتينين المصل (ميكرومول/لتر)', 20, 2000)],
+    calc: function (v) {
+      var b = bad(v, txaDef); if (b === undefined) return null; if (b) return b;
+      var w = v.w, c = v.scr, en, ar;
+      if (c < 120) { en = 'Serum creatinine under 120: the SmPC table gives no reduction. Use the standard dose from the BNF or product information.'; ar = 'كرياتينين المصل أقل من ١٢٠: لا يذكر جدول ملخص خصائص المنتج تخفيضًا. استخدم الجرعة المعتادة من BNF أو معلومات المنتج.'; }
+      else if (c <= 249) { en = 'Creatinine 120 to 249: 10 mg/kg IV every 12 hours = ' + Math.round(10 * w) + ' mg per dose for ' + w + ' kg.'; ar = 'كرياتينين ١٢٠ إلى ٢٤٩: ١٠ ملغ/كغ وريديًا كل ١٢ ساعة = ' + Math.round(10 * w) + ' ملغ للجرعة لوزن ' + w + ' كغ.'; }
+      else if (c <= 500) { en = 'Creatinine 250 to 500: 10 mg/kg IV every 24 hours = ' + Math.round(10 * w) + ' mg per dose for ' + w + ' kg.'; ar = 'كرياتينين ٢٥٠ إلى ٥٠٠: ١٠ ملغ/كغ وريديًا كل ٢٤ ساعة = ' + Math.round(10 * w) + ' ملغ للجرعة لوزن ' + w + ' كغ.'; }
+      else { return { total: null, text: { en: 'Creatinine over 500: the SmPC table lists 5 mg/kg every 24 hours but the same SmPC lists severe renal impairment as a contraindication. No dose is shown. Take specialist advice. ' + CHECK.en, ar: 'كرياتينين أكثر من ٥٠٠: يذكر الجدول ٥ ملغ/كغ كل ٢٤ ساعة لكن الملخص نفسه يعدّ القصور الكلوي الشديد مانع استعمال. لا تُعرض جرعة. استشر مختصًا. ' + CHECK.ar } }; }
+      en += ' Source: emc SmPCs for tranexamic acid injection, read 2 Dec 2026. Total IV plus topical for arthroplasty must not exceed 3 g (NICE QS206). Check contraindications in the SmPC (for example acute thrombosis, history of convulsions). ' + CHECK.en;
+      ar += ' المصدر: ملخصات emc لحقن حمض الترانيكساميك، قُرئت ٢ ديسمبر ٢٠٢٦. يجب ألا يتجاوز مجموع الوريدي والموضعي في استبدال المفصل ٣ غ (NICE QS206). راجع موانع الاستعمال في الملخص (مثل الخثار الحاد وتاريخ التشنجات). ' + CHECK.ar;
+      return { total: null, text: { en: en, ar: ar } };
+    },
+    tests: 'txa',
+    verify: { level: 2, en: 'The creatinine bands and doses (120 to 249: 10 mg/kg every 12 h; 250 to 500: 10 mg/kg every 24 h; over 500: 5 mg/kg every 24 h) match in two emc SmPCs from different manufacturers, though generic SmPCs often share wording, so they may not be fully independent. NICE QS206 confirms that a reduced IV dose on serum creatinine as in the SmPC is intended in mild to moderate impairment and that severe impairment is a contraindication; the over-500 row conflicts with that, so it is withheld. The arthroplasty standard dose is not calculated. Dose per kg uses actual body weight as the SmPC states.', ar: 'نطاقات الكرياتينين والجرعات (١٢٠ إلى ٢٤٩: ١٠ ملغ/كغ كل ١٢ ساعة؛ ٢٥٠ إلى ٥٠٠: ١٠ ملغ/كغ كل ٢٤ ساعة؛ أكثر من ٥٠٠: ٥ ملغ/كغ كل ٢٤ ساعة) متطابقة في ملخصي emc لمصنّعين مختلفين، لكن ملخصات الأدوية الجنيسة كثيرًا ما تتشارك الصياغة فقد لا تكون مستقلة تمامًا. وتؤكد NICE QS206 أن المقصود جرعة وريدية مخفضة حسب كرياتينين المصل كما في الملخص عند القصور الخفيف إلى المتوسط، وأن القصور الشديد مانع استعمال؛ وصف "أكثر من ٥٠٠" يتعارض مع ذلك فلا يُعرض. الجرعة المعتادة في استبدال المفصل لا تُحسب. الجرعة لكل كغ بالوزن الفعلي كما في الملخص.' },
+    sources: [
+      { t: 'NICE QS206 Statement 3: Tranexamic acid during hip and knee replacement', u: 'https://www.nice.org.uk/guidance/qs206/chapter/Statement-3-Tranexamic-acid-during-hip-and-knee-replacement' },
+      { t: 'emc SmPC: Tranexamic acid 500 mg/5 mL solution for injection/infusion', u: 'https://www.medicines.org.uk/emc/product/8835/smpc' },
+      { t: 'emc SmPC: Tranexamic acid 100 mg/mL solution for injection', u: 'https://www.medicines.org.uk/emc/product/11894/smpc' },
+      { t: 'NHS Blood and Transplant, Tranexamic acid in the prevention and management of bleeding (toolkit, 2026)', u: 'https://nhsbtdbe.blob.core.windows.net/umbraco-assets-corp/39032/txa-pbm-toolkit-final-2026.pdf' }
+    ]
+  }); var txaDef = defs[defs.length - 1]; prep(txaDef);
+
   S.pending = [
     { name: { en: 'Caird modified Kocher criteria (five predictors, with CRP)', ar: 'معايير Kocher المعدّلة من Caird (خمسة عوامل مع CRP)' },
       note: { en: 'Published probabilities disagree: a children\'s hospital pathway table lists 93.1% for the top row and a review and a PMC update list 98% when all five are present. The original paper (JBJS 2006) was not opened. Kocher with four predictors is live.', ar: 'الاحتمالات المنشورة متضاربة: جدول مسار مستشفى أطفال يذكر ٩٣٫١٪ لأعلى صف، ومراجعة وتحديث في PMC يذكران ٩٨٪ عند وجود العوامل الخمسة. لم تُفتح الورقة الأصلية (JBJS 2006). معايير Kocher بأربعة عوامل معروضة.' } },
