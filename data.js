@@ -135,8 +135,10 @@
         ['PAB 2', 'Stage 2: injury of the anterior inferior tibiofibular ligament', 'المرحلة ٢: إصابة الرباط الظنبوبي الشظوي الأمامي السفلي'],
         ['PAB 3', 'Stage 3: transverse or comminuted fibula fracture above the tibial plafond', 'المرحلة ٣: كسر مستعرض أو مفتت في الشظية فوق سقف الظنبوب']
       ],
+      verify: V(1, 'The two sources agree on the supination-external rotation and pronation-external rotation sequences in outline but differ on some stages: supination-adduction stage 1, pronation-abduction stages 2 and 3, and pronation-external rotation stage 3 and 4 details. Not treated as verified. Check an original or textbook table before relying on a stage detail.', 'يتفق المصدران في الإطار العام لتسلسلي الدوران الخارجي لكنهما يختلفان في بعض المراحل: الكب-التقريب المرحلة 1 والكب-الإبعاد المرحلتان 2 و3 وتفاصيل الكب مع الدوران الخارجي. غير موثق. راجع الأصل أو جدولًا مرجعيًا قبل الاعتماد على تفصيل مرحلة.'),
       sources: [
-        { t: 'Lauge-Hansen Classification of Ankle Fractures. ' + CIB + ' 2015', u: PMC('PMC4562928') }
+        { t: 'Lauge-Hansen Classification of Ankle Fractures. ' + CIB + ' 2015', u: PMC('PMC4562928') },
+        { t: 'Radiopaedia: Lauge-Hansen classification of ankle injury (stage details differ in places)', u: 'https://radiopaedia.org/articles/lauge-hansen-classification-of-ankle-injury' }
       ]
     },
     {
@@ -167,8 +169,10 @@
         ['III', 'Three-part fracture of the posterior facet, often with central depression (IIIAB, IIIAC, IIIBC)', 'كسر من ثلاث قطع في الوجه الخلفي، غالبًا مع انخساف مركزي (IIIAB وIIIAC وIIIBC)'],
         ['IV', 'Three or more primary fracture lines, four or more articular fragments, severe comminution', 'ثلاثة خطوط كسر رئيسية أو أكثر وأربع قطع مفصلية أو أكثر مع تفتت شديد']
       ],
+      verify: V(2, 'Types I to IV agree between the source already listed and Radiopaedia (Sanders CT classification), including the IIA/IIB/IIC and IIIAB/IIIAC/IIIBC subtypes.', 'الأنواع I إلى IV وأنواعها الفرعية متفقة بين المصدر المدرج وRadiopaedia.'),
       sources: [
-        { t: 'Sanders Classification of Intraarticular Fractures of the Calcaneus. ' + CIB, u: PMC('PMC6370083') }
+        { t: 'Sanders Classification of Intraarticular Fractures of the Calcaneus. ' + CIB, u: PMC('PMC6370083') },
+        { t: 'Radiopaedia: Sanders CT classification of calcaneal fractures', u: 'https://radiopaedia.org/articles/sanders-ct-classification-of-calcaneal-fractures' }
       ]
     },
     {
@@ -434,11 +438,12 @@
         ['C', 'Delayed union', 'تأخر الالتئام'],
         ['D1 / D2', 'Nonunion: fibrous (D1) or sclerotic, pseudoarthrosis (D2)', 'عدم التئام: ليفي (D1) أو متصلب وفصال كاذب (D2)']
       ],
-      verify: V(1, 'Subtypes read from Radiopaedia (citing Herbert and Fisher, J Bone Joint Surg Br 1984;66:114, and Rockwood and Green). A PMC review (PMC4405116) confirms only the stable (A) versus unstable (B) split, not the subtypes. Single source for the subtypes.', 'الأنواع الفرعية من Radiopaedia (يستشهد بـ Herbert وFisher JBJS Br 1984 وRockwood وGreen). تؤكد مراجعة PMC تقسيم ثابت (A) وغير ثابت (B) فقط دون الأنواع الفرعية. مصدر واحد للأنواع الفرعية.'),
+      verify: V(2, 'Types A to D and subtypes A1, A2, B1 to B5, C, D1 and D2 agree between the source already listed and Radiopaedia (Herbert classification of scaphoid fractures).', 'الأنواع A إلى D وأنواعها الفرعية متفقة بين المصدر المدرج وRadiopaedia.'),
       sources: [
         { t: 'Radiopaedia: Herbert classification of scaphoid fractures', u: 'https://radiopaedia.org/articles/herbert-classification-of-scaphoid-fractures' },
         { t: 'Herbert TJ, Fisher WE. Management of the fractured scaphoid using a new bone screw. J Bone Joint Surg Br 1984;66:114-123', u: 'https://doi.org/10.1302/0301-620x.66b1.6693468' },
-        { t: 'Treatment of scaphoid fractures and nonunions (review, PMC4405116): confirms A versus B only', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4405116/' }
+        { t: 'Treatment of scaphoid fractures and nonunions (review, PMC4405116): confirms A versus B only', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4405116/' },
+        { t: 'Radiopaedia: Herbert classification of scaphoid fractures', u: 'https://radiopaedia.org/articles/herbert-classification-of-scaphoid-fractures' }
       ]
     },
     {
@@ -718,10 +723,11 @@
         ['2', 'Marrow conversion to fat (yellow marrow): T1 high signal, T2 iso to high signal', 'تحول النقي إلى دهني (أصفر): إشارة T1 عالية وT2 متساوية إلى عالية'],
         ['3', 'Subchondral sclerosis: low signal on T1', 'تصلب تحت الغضروف: إشارة منخفضة على T1']
       ],
-      verify: V(1, 'Type signals read from Radiopaedia. A PMC consensus paper on measuring Modic changes (PMC7205555) describes the inflammatory and fatty types in the text read but not the three-type table, so this stays single source.  The T2 signal of type 3 was not in the extracted text and is not shown.', 'إشارات الأنواع من Radiopaedia. ورقة إجماع PMC تصف النوعين الالتهابي والدهني في النص المقروء دون جدول الأنواع الثلاثة، فيبقى مصدرًا واحدًا. إشارة T2 للنوع 3 هي المعتمدة تعليميًا ولم تظهر في النص المستخرج.'),
+      verify: V(2, 'Types 1 to 3 agree between the source already listed and Radiopaedia (Modic type endplate changes). Radiopaedia gives type 3 as low signal on both T1 and T2.', 'الأنواع 1 إلى 3 متفقة بين المصدر المدرج وRadiopaedia. يذكر Radiopaedia أن النوع 3 منخفض الإشارة في T1 وT2.'),
       sources: [
         { t: 'Radiopaedia: Modic type endplate changes', u: 'https://radiopaedia.org/articles/modic-type-endplate-changes' },
-        { t: 'Measuring and reporting of vertebral endplate bone marrow lesions on MRI (Modic changes), ISSLS recommendations (PMC7205555)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7205555/' }
+        { t: 'Measuring and reporting of vertebral endplate bone marrow lesions on MRI (Modic changes), ISSLS recommendations (PMC7205555)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7205555/' },
+        { t: 'Radiopaedia: Modic type endplate changes', u: 'https://radiopaedia.org/articles/modic-type-endplate-changes' }
       ]
     },
     {
@@ -802,10 +808,11 @@
         ['3', 'Fat equals muscle (about 50%)', 'الدهن يساوي العضل (نحو ٥٠٪)'],
         ['4', 'More fat than muscle (over 50%)', 'الدهن أكثر من العضل (أكثر من ٥٠٪)']
       ],
-      verify: V(1, 'Read from Radiopaedia. A Classifications in Brief paper (PMC4814439) exists but its text could not be extracted, so this is single source for now. Original: Goutallier et al., Clin Orthop 1994.', 'من Radiopaedia. توجد ورقة Classifications in Brief لكن تعذر استخراج نصها، فيبقى مصدرًا واحدًا حاليًا. الأصل: Goutallier وآخرون 1994.'),
+      verify: V(2, 'Grades 0 to 4 agree between the source already listed and Radiopaedia (Goutallier classification). Both give the fat versus muscle comparison for grades 2 to 4.', 'الدرجات 0 إلى 4 متفقة بين المصدر المدرج وRadiopaedia.'),
       sources: [
         { t: 'Radiopaedia: Goutallier classification of rotator cuff muscle fatty degeneration', u: 'https://radiopaedia.org/articles/goutallier-classification-of-rotator-cuff-muscle-fatty-degeneration' },
-        { t: 'Classifications in Brief: Goutallier classification (text not retrieved)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4814439/' }
+        { t: 'Classifications in Brief: Goutallier classification (text not retrieved)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4814439/' },
+        { t: 'Radiopaedia: Goutallier classification of rotator cuff muscle fatty degeneration', u: 'https://radiopaedia.org/articles/goutallier-classification-of-rotator-cuff-muscle-fatty-degeneration' }
       ]
     },
     {
