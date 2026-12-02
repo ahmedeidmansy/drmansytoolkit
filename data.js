@@ -1474,6 +1474,44 @@
         { t: 'The Bone School: Subtrochanteric fractures (Russell-Taylor)', u: 'https://www.boneschool.com/hip/hip-fractures/subtrochanteric-fractures' }
       ]
     },
+    {
+      id: 'allenferguson', region: 'spine',
+      name: { en: 'Allen and Ferguson classification (subaxial cervical spine injury)', ar: 'تصنيف ألين وفرغسون (إصابات العمود الرقبي تحت المحوري)' },
+      note: { en: 'Mechanistic (1982): injuries group into six phylogenies by the dominant force vector and neck position, each with a spectrum of severity. The probability of a neurologic lesion rises with injury severity within each group. Superseded in practice by SLIC and the AO Spine subaxial system (both on this site).',
+              ar: 'قائم على الآلية (١٩٨٢): تتجمع الإصابات في ست مجموعات بحسب متجه القوة الغالب ووضعية الرقبة، ولكل منها طيف من الشدة. ويزداد احتمال الإصابة العصبية مع شدة الإصابة داخل كل مجموعة. حل محلها عمليًا نظاما SLIC وAO Spine تحت المحوري (موجودان في هذا الموقع).' },
+      grades: [
+        ['CF', 'Compressive flexion (flexion with axial load)', 'انضغاط مع انحناء (انحناء مع حمل محوري)'],
+        ['VC', 'Vertical compression (axial load with the neck neutral)', 'انضغاط عمودي (حمل محوري مع رقبة محايدة)'],
+        ['DF', 'Distractive flexion (flexion-distraction; includes facet joint dislocation)', 'شد مع انحناء (انحناء-شد؛ ويشمل خلع المفاصل الوجهية)'],
+        ['CE', 'Compressive extension (extension with axial load)', 'انضغاط مع بسط (بسط مع حمل محوري)'],
+        ['DE', 'Distractive extension (extension-distraction)', 'شد مع بسط (بسط-شد)'],
+        ['LF', 'Lateral flexion', 'انحناء وحشي']
+      ],
+      verify: V(2, 'The six mechanistic groups agree between Radiopaedia (Allen and Ferguson classification of subaxial cervical spine injuries, which also names facet dislocation under distractive flexion) and the abstract of the original 1982 Spine paper on Europe PMC. Naming order differs slightly (Radiopaedia says "flexion and compression", the original "compressive flexion"); the groups are the same.', 'المجموعات الآلية الست متفقة بين Radiopaedia (الذي يذكر خلع المفاصل الوجهية ضمن الشد مع الانحناء) وملخص الورقة الأصلية عام ١٩٨٢ في Spine على Europe PMC. يختلف ترتيب التسمية قليلًا والمجموعات نفسها.'),
+      sources: [
+        { t: 'Radiopaedia: Allen and Ferguson classification of subaxial cervical spine injuries', u: 'https://radiopaedia.org/articles/allen-and-ferguson-classification-of-subaxial-cervical-spine-injuries' },
+        { t: 'Allen BL Jr et al. Spine 1982;7(1):1-27 (original paper abstract)', u: 'https://europepmc.org/article/MED/7071658' }
+      ]
+    },
+    {
+      id: 'severin', region: 'paeds',
+      name: { en: 'Severin classification (radiographic outcome after DDH treatment)', ar: 'تصنيف سيفرين (النتيجة الشعاعية بعد علاج خلل التنسج الوركي)' },
+      note: { en: 'Radiographic outcome at maturity after treatment for developmental dysplasia of the hip (1941), based on congruency and the center-edge angle (CEA) for age. Classes I and II are concentric hips and usually do well; class III and worse correlate with earlier osteoarthritis. The CEA cutoffs differ between children (6 to 13 years) and those 14 and older.',
+              ar: 'النتيجة الشعاعية عند اكتمال النمو بعد علاج خلل التنسج الوركي (١٩٤١)، بناءً على تطابق المفصل وزاوية الحافة المركزية (CEA) للعمر. الفئتان I وII وركان متطابقان وعادة ما يكون مسارهما جيدًا؛ والفئة III فأسوأ ترتبط بخشونة أبكر. تختلف قيم CEA الحدية بين الأطفال (٦ إلى ١٣ سنة) ومن هم في ١٤ فأكبر.' },
+      grades: [
+        ['I', 'Normal or nearly normal hip; normal CEA for age (Ia fully normal, Ib slightly below the normal cutoff)', 'ورك طبيعي أو شبه طبيعي؛ CEA طبيعية للعمر (Ia طبيعي تمامًا وIb أقل قليلًا من الحد الطبيعي)'],
+        ['II', 'Concentric hip with moderate deformity of the femoral head, neck or acetabulum; CEA slightly reduced', 'ورك متطابق مع تشوه متوسط في رأس الفخذ أو عنقه أو الحُق؛ وCEA منخفضة قليلًا'],
+        ['III', 'Dysplastic hip without subluxation; low CEA', 'ورك خلي التنسج دون تحت خلع؛ وCEA منخفضة'],
+        ['IV', 'Subluxated hip, not concentric (IVa moderate, CEA about 0; IVb severe, CEA negative)', 'ورك تحت مخلوع غير متطابق (IVa متوسط وCEA نحو الصفر؛ وIVb شديد وCEA سالبة)'],
+        ['V', 'Femoral head articulates with a secondary (false) acetabulum in the superior part of the original acetabulum', 'رأس الفخذ يتمفصل مع حُق ثانوي (كاذب) في الجزء العلوي من الحُق الأصلي'],
+        ['VI', 'Redislocation (complete dislocation)', 'إعادة الخلع (خلع كامل)']
+      ],
+      verify: V(2, 'The six classes agree between the Severin classification reference page (sophiewell) and the Severin results table in Vandergugten et al. (Acta Orthopaedica Belgica), including the class IV split by CEA and the pseudoacetabulum definition of class V. A PJMHS series table matches the same definitions. The original is Severin, Acta Chir Scand 1941.', 'الفئات الست متفقة بين صفحة مرجع تصنيف سيفرين (sophiewell) وجدول نتائج سيفرين في Vandergugten وآخرين (Acta Orthopaedica Belgica)، بما في ذلك تقسيم الفئة IV حسب CEA وتعريف الحُق الكاذب للفئة V. وجدول سلسلة PJMHS يطابق التعريفات نفسها. الأصل لسيفرين Acta Chir Scand 1941.'),
+      sources: [
+        { t: 'Severin classification (DDH radiographic outcome) reference', u: 'https://sophiewell.com/tools/severin-ddh/' },
+        { t: 'Vandergugten et al. Acta Orthop Belg (Severin classification table)', u: 'http://actaorthopaedica.be/assets/2457/16-Vandergugten.pdf' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
