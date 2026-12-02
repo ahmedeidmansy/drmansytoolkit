@@ -38,6 +38,16 @@ has(run('catondeschamps', { a: 45, b: 45 }), /1\.00.*normal/);
 has(run('catondeschamps', { a: 63, b: 45 }), /1\.40.*alta/);
 has(run('catondeschamps', { a: 22, b: 45 }), /0\.49.*baja/);
 has(run('catondeschamps', { a: 45, b: 0 }), /positive numbers/, 'zero length refused');
+// Insall-Salvati: 50/45 = 1.11 normal; 56/45 = 1.24 alta; 35/45 = 0.78 baja; bad input refused
+has(run('insallsalvati', { a: 50, b: 45 }), /1\.11.*normal/);
+has(run('insallsalvati', { a: 56, b: 45 }), /1\.24.*alta/);
+has(run('insallsalvati', { a: 35, b: 45 }), /0\.78.*baja/);
+has(run('insallsalvati', { a: 50, b: 0 }), /positive numbers/, 'zero length refused');
+// Blackburne-Peel: 36/45 = 0.80 normal; 47/45 = 1.04 alta; 20/45 = 0.44 baja; bad input refused
+has(run('blackburnepeel', { a: 36, b: 45 }), /0\.80.*normal/);
+has(run('blackburnepeel', { a: 47, b: 45 }), /1\.04.*alta/);
+has(run('blackburnepeel', { a: 20, b: 45 }), /0\.44.*baja/);
+has(run('blackburnepeel', { a: 36, b: 0 }), /positive numbers/, 'zero length refused');
 // Local anaesthetic: 70 kg plain lidocaine 3 mg/kg = 210 mg; 1% = 21 mL
 has(run('lamax', { drug: 1, w: 70, conc: 1 }), /maximum 210 mg \(3 mg\/kg, absolute maximum 300 mg\).*at most 21\.0 mL/);
 has(run('lamax', { drug: 1, w: 120, conc: 1 }), /maximum 300 mg .*capped at the 300 mg/);

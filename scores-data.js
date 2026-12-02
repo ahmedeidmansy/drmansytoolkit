@@ -950,6 +950,56 @@
       { t: 'StatPearls: Patellar Instability', u: 'https://www.ncbi.nlm.nih.gov/books/NBK482427/' }
     ]
   });
+  defs.push({
+    id: 'insallsalvati', area: 'knee', noPoints: true,
+    name: { en: 'Insall-Salvati ratio (patellar height)', ar: 'نسبة Insall-Salvati (ارتفاع الرضفة)' },
+    intro: { en: 'Patellar height on a 30-degree flexed lateral knee radiograph (or sagittal MRI). A is the patellar tendon length, from the lower pole of the patella along the posterior tendon surface to its tibial insertion; B is the greatest pole-to-pole patellar length. The ratio is A divided by B. The modified Insall-Salvati uses the articular surface length instead of the whole patella when the lower pole is elongated.', ar: 'ارتفاع الرضفة على أشعة جانبية للركبة بثنية ٣٠ درجة (أو مقطعية رنينية سهمية). A هو طول وتر الرضفة من القطب السفلي على السطح الخلفي للوتر حتى منشئه الظنبوبي؛ وB هو أطول مسافة بين قطبي الرضفة. النسبة هي A مقسومًا على B. النسبة المعدلة تستخدم طول السطح المفصلي بدل كامل الرضفة عند استطالة القطب السفلي.' },
+    fields: [
+      num('a', 'A: patellar tendon length, lower pole to tibial insertion (mm)', 'A: طول وتر الرضفة من القطب السفلي إلى المنشأ الظنبوبي (ملم)', 1, 200),
+      num('b', 'B: greatest pole-to-pole patellar length (mm)', 'B: أطول مسافة بين قطبي الرضفة (ملم)', 1, 100)
+    ],
+    calc: function (v) {
+      var a = Number(v.a), b = Number(v.b);
+      if (isNaN(a) || isNaN(b) || a <= 0 || b <= 0) return { total: null, text: { en: 'Both distances must be positive numbers of millimetres. No ratio shown.', ar: 'يجب أن تكون المسافتان رقمين موجبين بالمليمتر. لا تظهر نسبة.' } };
+      var r = Math.round((a / b) * 100) / 100;
+      var band = r > 1.2 ? { en: 'over 1.2: patella alta', ar: 'أكثر من ١٫٢: رضفة عالية (alta)' }
+        : r < 0.8 ? { en: 'under 0.8: patella baja', ar: 'أقل من ٠٫٨: رضفة منخفضة (baja)' }
+        : { en: '0.8 to 1.2: normal patellar height', ar: '٠٫٨ إلى ١٫٢: ارتفاع رضفة طبيعي' };
+      return { total: r, text: { en: 'Insall-Salvati ratio ' + r.toFixed(2) + ' (' + band.en + '). These are radiograph thresholds; on MRI the accepted thresholds shift (baja under 0.74, alta over 1.5). The ratio is unreliable when the tibial tuberosity is abnormal, for example after Osgood-Schlatter disease or osteotomy; use Blackburne-Peel or Caton-Deschamps instead.', ar: 'نسبة Insall-Salvati ' + r.toFixed(2) + ' (' + band.ar + '). هذه عتبات الأشعة؛ أما في الرنين فتنزاح العتبات المقبولة (المنخفضة تحت ٠٫٧٤ والعالية فوق ١٫٥). النسبة غير موثوقة عند شذوذ الحديبة الظنبوبية كما بعد داء أوزغود-شلاتر أو قطع العظم؛ استخدم Blackburne-Peel أو Caton-Deschamps بدلًا منها.' } };
+    },
+    verify: { level: 2,
+      en: 'The landmarks (tendon length over greatest patellar length) and the radiograph thresholds (baja under 0.8, normal 0.8 to 1.2, alta over 1.2) agree between Radiopaedia (Insall-Salvati ratio, which also gives the MRI thresholds shown in the result text) and StatPearls (Patellar Instability). The tibial tuberosity caveat is stated by both Radiopaedia and the Cambridge Orthopaedics patellar height page.',
+      ar: 'المعالم (طول الوتر على أطول قياس للرضفة) وعتبات الأشعة (المنخفضة تحت ٠٫٨، الطبيعي ٠٫٨ إلى ١٫٢، العالية فوق ١٫٢) متفقة بين Radiopaedia (الذي يذكر أيضًا عتبات الرنين المعروضة في نص النتيجة) وStatPearls. وتنبيه الحديبة الظنبوبية مذكور في Radiopaedia وصفحة Cambridge Orthopaedics.' },
+    sources: [
+      { t: 'Radiopaedia: Insall-Salvati ratio', u: 'https://radiopaedia.org/articles/insall-salvati-ratio' },
+      { t: 'StatPearls: Patellar Instability', u: 'https://www.ncbi.nlm.nih.gov/books/NBK482427/' }
+    ]
+  });
+  defs.push({
+    id: 'blackburnepeel', area: 'knee', noPoints: true,
+    name: { en: 'Blackburne-Peel ratio (patellar height)', ar: 'نسبة Blackburne-Peel (ارتفاع الرضفة)' },
+    intro: { en: 'Patellar height on a lateral knee radiograph flexed at least 30 degrees. Draw a horizontal line along the tibial plateau. A is the perpendicular distance from that line to the inferior aspect of the patellar articular surface; B is the length of the patellar articular surface. The ratio is A divided by B. It does not depend on the tibial tuberosity, so it stays usable after Osgood-Schlatter disease or tuberosity osteotomy, and it has higher interobserver reliability than Insall-Salvati.', ar: 'ارتفاع الرضفة على أشعة جانبية للركبة بثنية ٣٠ درجة على الأقل. ارسم خطًا أفقيًا على مستوى هضبة الظنبوب. A هي المسافة العمودية من ذلك الخط إلى الحد السفلي للسطح المفصلي للرضفة؛ وB هو طول السطح المفصلي للرضفة. النسبة هي A مقسومًا على B. لا تعتمد على الحديبة الظنبوبية، لذا تبقى صالحة بعد داء أوزغود-شلاتر أو قطع عظم الحديبة، وهي أعلى اتفاقًا بين الفاحصين من Insall-Salvati.' },
+    fields: [
+      num('a', 'A: perpendicular distance, tibial plateau line to inferior patellar articular surface (mm)', 'A: المسافة العمودية من خط هضبة الظنبوب إلى الحد السفلي لسطح الرضفة المفصلي (ملم)', 1, 200),
+      num('b', 'B: length of the patellar articular surface (mm)', 'B: طول السطح المفصلي للرضفة (ملم)', 1, 100)
+    ],
+    calc: function (v) {
+      var a = Number(v.a), b = Number(v.b);
+      if (isNaN(a) || isNaN(b) || a <= 0 || b <= 0) return { total: null, text: { en: 'Both distances must be positive numbers of millimetres. No ratio shown.', ar: 'يجب أن تكون المسافتان رقمين موجبين بالمليمتر. لا تظهر نسبة.' } };
+      var r = Math.round((a / b) * 100) / 100;
+      var band = r > 1.0 ? { en: 'over 1.0: patella alta', ar: 'أكثر من ١٫٠: رضفة عالية (alta)' }
+        : r < 0.5 ? { en: 'under 0.5: patella baja', ar: 'أقل من ٠٫٥: رضفة منخفضة (baja)' }
+        : { en: '0.5 to 1.0: normal patellar height', ar: '٠٫٥ إلى ١٫٠: ارتفاع رضفة طبيعي' };
+      return { total: r, text: { en: 'Blackburne-Peel ratio ' + r.toFixed(2) + ' (' + band.en + '). The original description gave a normal value of 0.8.', ar: 'نسبة Blackburne-Peel ' + r.toFixed(2) + ' (' + band.ar + '). الوصف الأصلي ذكر القيمة الطبيعية ٠٫٨.' } };
+    },
+    verify: { level: 2,
+      en: 'The landmarks and thresholds (normal 0.5 to 1.0, alta over 1.0, baja under 0.5) agree between Radiopaedia (Blackburne-Peel ratio, normal value 0.8) and StatPearls (Patellar Instability: 0.5 to 1, alta over 1). The Cambridge Orthopaedics page agrees on the 0.8 normal and the alta threshold of 1.0. The reliability and tuberosity-independence advantages are stated by Radiopaedia and StatPearls.',
+      ar: 'المعالم والعتبات (الطبيعي ٠٫٥ إلى ١٫٠، العالية فوق ١٫٠، المنخفضة تحت ٠٫٥) متفقة بين Radiopaedia (القيمة الطبيعية ٠٫٨) وStatPearls (٠٫٥ إلى ١، العالية فوق ١). وتوافق صفحة Cambridge Orthopaedics على الطبيعي ٠٫٨ وعتبة العالية ١٫٠. ميزتا الموثوقية والاستغناء عن الحديبة مذكورتان في Radiopaedia وStatPearls.' },
+    sources: [
+      { t: 'Radiopaedia: Blackburne-Peel ratio', u: 'https://radiopaedia.org/articles/blackburne-peel-ratio' },
+      { t: 'StatPearls: Patellar Instability', u: 'https://www.ncbi.nlm.nih.gov/books/NBK482427/' }
+    ]
+  });
   S.pending = [
     { name: { en: 'Local anaesthetic maximum dose: ropivacaine, levobupivacaine', ar: 'الجرعة القصوى للمخدر الموضعي: روبيفاكايين، ليفوبيوبيفاكايين' },
       note: { en: 'Only one source gives a per-kg figure (WFSA 2007: ropivacaine 3 to 4 mg/kg, levobupivacaine 2.5 to 3 mg/kg) and it marks both as insufficient data. The BNF gives absolute block doses only, so a second agreeing per-kg source is still needed.', ar: 'مصدر واحد فقط يعطي قيمة لكل كغ (WFSA 2007: روبيفاكايين ٣ إلى ٤ ملغ/كغ، وليفوبيوبيفاكايين ٢٫٥ إلى ٣ ملغ/كغ) ويصف كليهما بأنها بيانات غير كافية. وBNF يعطي جرعات مطلقة للإحصار فقط، لذا ما زال يلزم مصدر ثانٍ متفق لكل كغ.' } }
