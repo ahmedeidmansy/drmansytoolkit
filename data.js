@@ -545,6 +545,37 @@
         { t: 'StatPearls: Lisfranc dislocation (NBK448147)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK448147/' },
         { t: 'BOFAS Hyperbook: Lisfranc injury', u: 'https://www.bofas.org.uk/hyperbook/trauma/lisfranc-injury' }
       ]
+    },
+    {
+      id: 'boydgriffin', region: 'hip',
+      name: { en: 'Boyd and Griffin classification (trochanteric fracture)', ar: 'تصنيف بويد وغريفين (كسر المدور)' },
+      note: { en: 'Covers fractures from the extracapsular neck to about 5 cm below the lesser trochanter. Types are by comminution and subtrochanteric extension.', ar: 'يشمل الكسور من العنق خارج المحفظة حتى نحو ٥ سم تحت المدور الصغير. الأنواع حسب التفتت وامتداد الكسر تحت المدور.' },
+      grades: [
+        ['I', 'Linear intertrochanteric fracture', 'كسر خطي بين المدورين'],
+        ['II', 'Comminution of the trochanteric region', 'تفتت في منطقة المدور'],
+        ['III', 'Comminution with a subtrochanteric component', 'تفتت مع مكوّن تحت المدور'],
+        ['IV', 'Oblique fracture of the shaft with extension into the subtrochanteric region', 'كسر مائل في الجسم يمتد إلى منطقة تحت المدور']
+      ],
+      verify: V(2, 'Two sources agree: Radiopaedia (Trochanteric fracture) and the International Journal of Orthopaedic Surgery review (four groups, extracapsular neck to 5 cm below the lesser trochanter). Original: Boyd and Griffin, Arch Surg 1949 (not opened).', 'مصدران متفقان: Radiopaedia ومراجعة International Journal of Orthopaedic Surgery (أربع مجموعات، من العنق خارج المحفظة حتى ٥ سم تحت المدور الصغير). الأصل: Boyd وGriffin Arch Surg 1949 (لم يُفتح).'),
+      sources: [
+        { t: 'Radiopaedia: Trochanteric fracture', u: 'https://radiopaedia.org/articles/trochanteric-fracture' },
+        { t: 'Intertrochanteric fracture: relevant anatomy and classification. Int J Orthop Surg (2022)', u: 'https://journals.lww.com/iots/fulltext/2022/30020/intertrochanteric_fracture__relevant_anatomy_and.4.aspx' },
+        { t: 'Boyd HB, Griffin LL. Classification and treatment of trochanteric fractures. Arch Surg 1949;58:853-866', u: 'https://doi.org/10.1001/archsurg.1949.01240030864012' }
+      ]
+    },
+    {
+      id: 'evans', region: 'hip',
+      name: { en: 'Evans classification (intertrochanteric fracture): stable versus unstable only', ar: 'تصنيف إيفانز (كسر بين المدورين): ثابت أو غير ثابت فقط' },
+      note: { en: 'Only the basic split is listed here. The detailed Evans and Evans-Jensen types are not shown yet because the sources read did not agree clearly.', ar: 'يُعرض هنا التقسيم الأساسي فقط. أنواع إيفانز وإيفانز يانسن التفصيلية غير معروضة بعد لأن المصادر المقروءة لم تتفق بوضوح.' },
+      grades: [
+        ['Stable', 'Posteromedial cortex intact or minimally comminuted', 'القشرة الخلفية الإنسية سليمة أو تفتتها قليل'],
+        ['Unstable', 'Greater comminution of the posteromedial cortex. After reduction, an unstable fracture can become stable if the posteromedial support is restored', 'تفتت أكبر في القشرة الخلفية الإنسية. بعد الرد قد يصبح الكسر غير الثابت ثابتًا إذا استُعيد الدعم الخلفي الإنسي']
+      ],
+      verify: V(2, 'Two sources agree on the stable versus unstable principle: the International Journal of Orthopaedic Surgery review (Evans 1949) and Acta Orthopaedica Scandinavica 1980 (Jensen). Detailed type lists are withheld. Original: Evans, J Bone Joint Surg Br 1949;31:190 (not opened).', 'مصدران متفقان على مبدأ ثابت وغير ثابت: مراجعة International Journal of Orthopaedic Surgery وActa Orthopaedica Scandinavica 1980. القوائم التفصيلية محجوبة. الأصل: Evans JBJS Br 1949 (لم يُفتح).'),
+      sources: [
+        { t: 'Intertrochanteric fracture: relevant anatomy and classification. Int J Orthop Surg (2022)', u: 'https://journals.lww.com/iots/fulltext/2022/30020/intertrochanteric_fracture__relevant_anatomy_and.4.aspx' },
+        { t: 'Jensen JS. Classification of trochanteric fractures. Acta Orthop Scand 1980;51:803-810', u: 'https://doi.org/10.3109/17453678008990877' }
+      ]
     }
   ];
 
