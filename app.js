@@ -237,7 +237,7 @@
 
   function footer() {
     return el('footer', {}, [el('p', { class: 'disc', text: t('disclaimer') }), el('p', { text: t('author') }), el('p', { text: t('offline') }),
-      el('p', {}, [el('a', { href: 'https://github.com/ahmedeidmansy/ortho-toolkit', target: '_blank', rel: 'noopener', dir: 'ltr', text: 'github.com/ahmedeidmansy/ortho-toolkit' })])]);
+      el('p', {}, [el('a', { href: 'https://github.com/ahmedeidmansy/drmansytoolkit', target: '_blank', rel: 'noopener', dir: 'ltr', text: 'github.com/ahmedeidmansy/drmansytoolkit' })])]);
   }
 
   function home() {

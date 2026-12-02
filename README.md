@@ -2,7 +2,7 @@
 
 Free, open-source orthopaedic scores, decision rules and classifications. English and Arabic (one language per screen). Opens from a plain link on any phone, no install, works offline after the first load.
 
-**Live site:** https://ahmedeidmansy.github.io/ortho-toolkit/
+**Live site:** https://ahmedeidmansy.github.io/drmansytoolkit/
 
 Author: [@ahmedeidmansy](https://github.com/ahmedeidmansy). Licence: MIT.
 
