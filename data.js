@@ -1044,6 +1044,21 @@
         { t: 'POSNA: Tibial spine fractures study guide', u: 'https://posna.org/physician-education/study-guide/tibial-spine-fractures' },
         { t: 'orthofracs: Tibial spine fractures classification', u: 'https://www.orthofracs.com/adult-fractures/principles/classifications/tibial-spine-fractures/' }
       ]
+    },
+    {
+      id: 'transitional', region: 'paeds',
+      name: { en: 'Transitional ankle fractures (juvenile Tillaux and triplane)', ar: 'كسور الكاحل الانتقالية (تيلو اليافع والثلاثية المستويات)' },
+      note: { en: 'Occur in adolescents as the distal tibial physis closes asymmetrically (about 14 years in girls and 16 in boys). Both are external rotation injuries. CT is often used to map the fragments. Dias-Tachdjian (the paediatric counterpart of Lauge-Hansen) is not detailed here.', ar: 'تحدث عند المراهقين مع الإغلاق غير المتناظر لصفيحة النمو الظنبوبية البعيدة (نحو ١٤ سنة للبنات و١٦ للأولاد). كلاهما إصابة دوران خارجي. كثيرًا ما تُستخدم الأشعة المقطعية لتحديد القطع. تصنيف Dias-Tachdjian (المقابل الطفلي لـ Lauge-Hansen) غير مفصل هنا.' },
+      grades: [
+        ['Juvenile Tillaux', 'Salter-Harris III fracture of the anterolateral distal tibial epiphysis (biplane); supinated foot, external rotation, avulsion by the anteroinferior tibiofibular ligament', 'كسر سالتر-هاريس III في المشاش الأمامي الوحشي للظنبوب البعيد (ثنائي المستوى)؛ قدم مقلوبة مع دوران خارجي وقلع بالرباط الظنبوبي الشظوي الأمامي السفلي'],
+        ['Triplane', 'Multiple fracture lines in three planes (two-part or three-part); about 5 to 15% of paediatric ankle fractures', 'خطوط كسر متعددة في ثلاثة مستويات (جزءان أو ثلاثة)؛ نحو ٥ إلى ١٥٪ من كسور كاحل الأطفال']
+      ],
+      verify: V(2, 'Two sources agree: Musculoskeletal Key (Transitional ankle fractures) and a PMC review of paediatric ankle fractures (PMC7851308). Triplane description is the general definition only; detailed subtypes are not listed.', 'مصدران متفقان: Musculoskeletal Key ومراجعة PMC7851308. وصف الثلاثية المستويات عام فقط ولا تُدرج الأنواع الفرعية.'),
+      sources: [
+        { t: 'Musculoskeletal Key: Transitional ankle fractures, juvenile Tillaux and triplane', u: 'https://musculoskeletalkey.com/transitional-ankle-fractures-juvenile-tillaux-and-triplane-fractures/' },
+        { t: 'PMC review: paediatric ankle fractures (PMC7851308)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7851308/' },
+        { t: 'Cambridge Orthopaedics: Paediatric ankle fractures (Dias-Tachdjian)', u: 'https://www.cambridgeorthopaedics.com/easytrauma/classification/paediatric/p%20ankle/paediatric_ankle_fractures.htm' }
+      ]
     }
   ];
 
