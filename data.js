@@ -507,6 +507,44 @@
         { t: 'Radiopaedia: Dameron-Lawrence-Botte classification of proximal 5th metatarsal fractures', u: 'https://radiopaedia.org/articles/dameron-lawrence-botte-classification-of-proximal-5th-metatarsal-fractures' },
         { t: 'Proximal fifth metatarsal fractures: anatomy, classification, treatment and complications (PMC5251206)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5251206/' }
       ]
+    },
+    {
+      id: 'aospine', region: 'spine',
+      name: { en: 'AO Spine thoracolumbar injury classification', ar: 'تصنيف AO Spine لإصابات الصدري القطني' },
+      note: { en: 'Three parts: morphology (type A, B or C with subtype), neurological status (N) and clinical modifiers (M). With combined injuries, list each injury and put the more severe first, for example T5-T6 B2; T6 A1.', ar: 'ثلاثة أجزاء: الشكل (النوع A أو B أو C مع النوع الفرعي) والحالة العصبية (N) والمعدّلات السريرية (M). في الإصابات المشتركة تُذكر كل إصابة والأشد أولًا، مثل T5-T6 B2; T6 A1.' },
+      grades: [
+        ['A0', 'Minor, non-structural fracture (spinous or transverse process)', 'كسر صغير غير بنيوي (الناتئ الشوكي أو المستعرض)'],
+        ['A1', 'Wedge compression of a single endplate, not involving the posterior wall', 'انضغاط إسفيني لصفيحة نهائية واحدة دون إصابة الجدار الخلفي'],
+        ['A2', 'Split or pincer fracture', 'كسر شقي أو ملقطي'],
+        ['A3', 'Incomplete burst', 'انفجار غير كامل'],
+        ['A4', 'Complete burst', 'انفجار كامل'],
+        ['B1', 'Transosseous tension band disruption, monosegmental (Chance fracture)', 'تمزق الشريط الشادّ عبر العظم، قطعة واحدة (كسر تشانس)'],
+        ['B2', 'Posterior tension band disruption (osseoligamentous), with or without bony involvement', 'تمزق الشريط الشادّ الخلفي (عظمي رباطي) مع أو دون إصابة عظمية'],
+        ['B3', 'Hyperextension injury with violation of the anterior tension band; more common in an ankylosed spine', 'إصابة بسط مع تمزق الشريط الشادّ الأمامي؛ أشيع في العمود المتيبس'],
+        ['C', 'Translation (displacement or dislocation) injury; no subtypes', 'إصابة انزياح (إزاحة أو خلع)؛ بلا أنواع فرعية'],
+        ['N0 to N4, NX', 'N0 intact; N1 transient deficit; N2 radicular symptoms; N3 incomplete cord injury or any cauda equina injury; N4 complete cord injury; NX cannot be examined; "+" for continued cord compression', 'N0 سليم؛ N1 عجز عابر؛ N2 أعراض جذرية؛ N3 إصابة نخاع غير كاملة أو أي إصابة للفرس الذيلي؛ N4 إصابة نخاع كاملة؛ NX لا يمكن فحصه؛ "+" لاستمرار انضغاط النخاع'],
+        ['M1, M2', 'M1 indeterminate tension band injury on imaging or examination; M2 patient-specific comorbidity that may affect surgery (for example ankylosing spondylitis, burns over the injury)', 'M1 إصابة غير محددة للشريط الشادّ بالتصوير أو الفحص؛ M2 مرض مرافق خاص بالمريض قد يؤثر على الجراحة (مثل التهاب الفقار المقسط أو حروق فوق الإصابة)']
+      ],
+      verify: V(2, 'Two sources agree: Classifications in Brief (Clin Orthop Relat Res 2020, PMC7438146) and the AO Spine pocket card for the thoracolumbar system. The A2 and A3 wording is the short card wording, not the full definition. Original: Vaccaro et al., Spine 2013. No treatment rules are included.', 'مصدران متفقان: Classifications in Brief (CORR 2020) وبطاقة AO Spine الجيبية. صياغة A2 وA3 مختصرة من البطاقة وليست التعريف الكامل. الأصل: Vaccaro وآخرون Spine 2013. لا تتضمن قواعد علاج.'),
+      sources: [
+        { t: 'Classifications in Brief: AO thoracolumbar classification system. Clin Orthop Relat Res 2020;478:434-441', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7438146/' },
+        { t: 'AO Spine thoracolumbar injury classification system, pocket card', u: 'https://media.aofoundation.org/spine/-/media/project/aocd/aospine/documents/aos_injury_classification_pocket_card_thoracolumbar.pdf?rev=5059' }
+      ]
+    },
+    {
+      id: 'myerson', region: 'ankle',
+      name: { en: 'Hardcastle and Myerson classification (Lisfranc, tarsometatarsal injury)', ar: 'تصنيف هاردكاسل ومايرسون (إصابة ليسفرانك)' },
+      note: { en: 'Based on the pattern of tarsometatarsal incongruity. The quality of anatomical reduction is the strongest predictor of outcome whatever the classification (StatPearls).', ar: 'يعتمد على نمط عدم تطابق المفاصل الرسغية المشطية. جودة الرد التشريحي هي أقوى متنبئ بالنتيجة أياً كان التصنيف (StatPearls).' },
+      grades: [
+        ['A', 'Total incongruity: all five metatarsal bases displaced in the same direction (lateral or dorsoplantar; homolateral)', 'عدم تطابق كامل: قواعد المشط الخمسة كلها مزاحة في الاتجاه نفسه (وحشي أو ظهري أخمصي)'],
+        ['B', 'Partial incongruity (StatPearls says isolated). BOFAS subdivides: B1 medial column (1st metatarsal) displaced; B2 lateral column (2nd to 5th) displaced', 'عدم تطابق جزئي (StatPearls: منعزل). يقسم BOFAS: B1 العمود الإنسي (المشط الأول)؛ B2 العمود الوحشي (الثاني إلى الخامس)'],
+        ['C', 'Divergent incongruity. C1 partial (some joints), C2 total (all tarsometatarsal joints)', 'عدم تطابق متباعد. C1 جزئي (بعض المفاصل)، C2 كلي (جميع المفاصل الرسغية المشطية)']
+      ],
+      verify: V(2, 'Two sources agree on types A, B and C and the C1/C2 split: StatPearls (Lisfranc dislocation, NBK448147) and the BOFAS Hyperbook. The B1/B2 subdivision is from BOFAS only. Radiopaedia also illustrates this system. Original: Myerson et al., Foot Ankle 1986, modifying Hardcastle 1982 (not opened).', 'مصدران متفقان على الأنواع A وB وC وتقسيم C1/C2: StatPearls وBOFAS. تقسيم B1/B2 من BOFAS فقط. الأصل: Myerson وآخرون 1986 معدلًا عن Hardcastle 1982 (لم يُفتح).'),
+      sources: [
+        { t: 'StatPearls: Lisfranc dislocation (NBK448147)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK448147/' },
+        { t: 'BOFAS Hyperbook: Lisfranc injury', u: 'https://www.bofas.org.uk/hyperbook/trauma/lisfranc-injury' }
+      ]
     }
   ];
 
