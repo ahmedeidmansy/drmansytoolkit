@@ -1012,6 +1012,38 @@
         { t: 'Radiopaedia: Green and O\'Brien classification of thumb metacarpal fractures', u: 'https://radiopaedia.org/articles/green-and-obrien-classification-of-thumb-metacarpal-fractures' },
         { t: 'StatPearls: Rolando fracture (NBK542207)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK542207/' }
       ]
+    },
+    {
+      id: 'patella', region: 'knee',
+      name: { en: 'Patellar fracture patterns (descriptive)', ar: 'أنماط كسر الرضفة (وصفي)' },
+      note: { en: 'A descriptive pattern list, not a numbered score. A skyline view helps find vertical and marginal fractures. Check the extensor mechanism.', ar: 'قائمة أنماط وصفية وليست درجات مرقمة. تساعد الصورة المماسية (skyline) في كشف الكسور العمودية والحافية. افحص الجهاز الباسط.' },
+      grades: [
+        ['Transverse', 'Most common; often from indirect quadriceps loading', 'الأشيع؛ غالبًا من شد غير مباشر للعضلة رباعية الرؤوس'],
+        ['Comminuted / stellate', 'Direct blow; often with cartilage damage', 'ضربة مباشرة؛ غالبًا مع أذى غضروفي'],
+        ['Vertical / marginal', 'Least common; extensor mechanism usually intact', 'الأقل شيوعًا؛ الجهاز الباسط سليم غالبًا'],
+        ['Osteochondral', 'After patellar dislocation, usually the medial facet', 'بعد خلع الرضفة، عادة من الوجه الإنسي']
+      ],
+      verify: V(2, 'Two sources agree on the patterns: Radiopaedia (Patellar fracture) and orthofracs (Patellar fractures).', 'مصدران متفقان على الأنماط: Radiopaedia وorthofracs.'),
+      sources: [
+        { t: 'Radiopaedia: Patellar fracture', u: 'https://radiopaedia.org/articles/patellar-fracture-2' },
+        { t: 'orthofracs: Patellar fractures classification', u: 'https://www.orthofracs.com/adult-fractures/principles/classifications/patellar-fractures/' }
+      ]
+    },
+    {
+      id: 'meyersmckeever', region: 'paeds',
+      name: { en: 'Meyers and McKeever classification (tibial spine / ACL avulsion fracture)', ar: 'تصنيف مايرز وماكيفر (كسر الشوكة الظنبوبية / قلع الرباط الصليبي الأمامي)' },
+      note: { en: 'Mostly used in children and adolescents. Subtype IIIb and type IV come from later modifications; the orthofracs page lists them and POSNA names types I to III only.', ar: 'يُستخدم غالبًا عند الأطفال والمراهقين. النوع IIIb والنوع IV من تعديلات لاحقة تذكرها orthofracs، بينما تذكر POSNA الأنواع I إلى III فقط.' },
+      grades: [
+        ['I', 'Undisplaced or minimally displaced (partial elevation)', 'غير منزاح أو انزياح بسيط (ارتفاع جزئي)'],
+        ['II', 'Anterior elevation with the posterior hinge intact', 'ارتفاع أمامي مع بقاء المفصلة الخلفية سليمة'],
+        ['III', 'Completely displaced from the tibial bed (IIIa no contact; IIIb rotated)', 'انزياح كامل عن مكانه (IIIa بلا تماس؛ IIIb مع دوران)'],
+        ['IV', 'Comminuted (added by Zaricznyj)', 'مفتت (أضافه Zaricznyj)']
+      ],
+      verify: V(2, 'Types I to III agree between POSNA (Tibial spine fractures study guide) and orthofracs (Tibial spine fractures). IIIa/IIIb and IV from orthofracs only. Original: Meyers and McKeever, J Bone Joint Surg Am 1959.', 'الأنواع I إلى III متفقة بين POSNA وorthofracs. IIIa/IIIb وIV من orthofracs فقط. الأصل: Meyers وMcKeever 1959.'),
+      sources: [
+        { t: 'POSNA: Tibial spine fractures study guide', u: 'https://posna.org/physician-education/study-guide/tibial-spine-fractures' },
+        { t: 'orthofracs: Tibial spine fractures classification', u: 'https://www.orthofracs.com/adult-fractures/principles/classifications/tibial-spine-fractures/' }
+      ]
     }
   ];
 
