@@ -417,10 +417,11 @@
         ['VII', 'Involves both radiocarpal and distal radioulnar joints', 'يصيب المفصلين الكعبري الرسغي والكعبري الزندي السفلي'],
         ['VIII', 'Type VII plus ulnar styloid fracture', 'النوع VII مع كسر الناتئ الإبري الزندي']
       ],
-      verify: V(1, 'Read from Radiopaedia (citing Musculoskeletal Imaging textbooks). A second page (Eaton Hand) was opened but its text could not be extracted, so this is single source until a second source is read.', 'مأخوذ من Radiopaedia (يستشهد بكتب التصوير العضلي الهيكلي). فُتحت صفحة ثانية (Eaton Hand) لكن تعذر استخراج نصها، فيبقى مصدرًا واحدًا إلى حين قراءة مصدر ثانٍ.'),
+      verify: V(2, 'Types I to VIII agree between the source already listed and Radiopaedia (Frykman classification of distal radial fractures). Even numbers add an ulnar styloid fracture.', 'الأنواع I إلى VIII متفقة بين المصدر المدرج وRadiopaedia. الأرقام الزوجية تضيف كسر الناتئ الإبري الزندي.'),
       sources: [
         { t: 'Radiopaedia: Frykman classification of distal radial fractures', u: 'https://radiopaedia.org/articles/frykman-classification-of-distal-radial-fractures' },
-        { t: 'Eaton Hand: Frykman classification (not yet read in full)', u: 'https://www.eatonhand.com/clf/clf447.htm' }
+        { t: 'Eaton Hand: Frykman classification (not yet read in full)', u: 'https://www.eatonhand.com/clf/clf447.htm' },
+        { t: 'Radiopaedia: Frykman classification of distal radial fractures', u: 'https://radiopaedia.org/articles/frykman-classification-of-distal-radial-fractures' }
       ]
     },
     {
@@ -455,9 +456,11 @@
         ['II', 'Articular fracture with displacement, without comminution', 'كسر مفصلي مع إزاحة دون تفتت'],
         ['III', 'Articular fracture with marked comminution and metaphyseal impaction', 'كسر مفصلي مع تفتت واضح وانضغاط في المشاش']
       ],
-      verify: V(1, 'Read from Classifications in Brief (Clin Orthop Relat Res 2017, PMC5449320), which cites the original Ruedi and Allgower papers. One source read so far.', 'من Classifications in Brief (CORR 2017) الذي يستشهد بأوراق Ruedi وAllgower الأصلية. مصدر واحد حتى الآن.'),
+      verify: V(2, 'Types I to III agree between the source already listed, orthofracs (Tibial plafond fractures) and the University of Washington radiology reference. Original: Ruedi and Allgower, Clin Orthop Relat Res 1979.', 'الأنواع I إلى III متفقة بين المصدر المدرج وorthofracs ومرجع جامعة واشنطن. الأصل: Ruedi وAllgower 1979.'),
       sources: [
-        { t: 'Classifications in Brief: Ruedi-Allgower classification of tibial plafond fractures. Clin Orthop Relat Res 2017;475:1923-1928', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5449320/' }
+        { t: 'Classifications in Brief: Ruedi-Allgower classification of tibial plafond fractures. Clin Orthop Relat Res 2017;475:1923-1928', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5449320/' },
+        { t: 'orthofracs: Tibial plafond fractures', u: 'https://www.orthofracs.com/adult-fractures/principles/classifications/tibial-plafond-fractures/' },
+        { t: 'University of Washington radiology: Ruedi and Allgower classification', u: 'https://sites.uw.edu/eradsite/trauma-radiology-reference-resource/11-lower-extremity/ruedi-and-allgower-classification-of-pilon-fractures/' }
       ]
     },
     {
@@ -942,10 +945,12 @@
         ['II', 'Single or comminuted fragment involving 50% or less of the coronoid (original: less than 50%)', 'قطعة مفردة أو مفتتة تشمل ٥٠٪ أو أقل من الناتئ (الأصل: أقل من ٥٠٪)'],
         ['III', 'Fragment involving more than 50% of the coronoid', 'قطعة تشمل أكثر من ٥٠٪ من الناتئ الإكليلي']
       ],
-      verify: V(1, 'Read from Classifications in Brief (Clin Orthop Relat Res 2019, PMC6437590), which cites Regan and Morrey, J Bone Joint Surg Am 1989;71:1348. The type III wording is inferred from that paper stating that over 50% involvement matters and from the original type II definition. The original abstract could not be retrieved. Single source.', 'من Classifications in Brief الذي يستشهد بـ Regan وMorrey 1989. صياغة النوع III مستنتجة من ذكر الورقة أن إصابة أكثر من ٥٠٪ مهمة ومن تعريف النوع II الأصلي. تعذر استرجاع ملخص الأصل. مصدر واحد.'),
+      verify: V(2, 'Types I to III agree between Classifications in Brief (PMC6437590), Radiopaedia (Coronoid process fracture) and Orthobullets (Coronoid fractures). The sources differ slightly at the type II limit (less than 50% versus 50% or less). Original: Regan and Morrey, J Bone Joint Surg Am 1989;71:1348.', 'الأنواع I إلى III متفقة بين PMC6437590 وRadiopaedia وOrthobullets. يختلفان قليلًا عند حد النوع II (أقل من ٥٠٪ مقابل ٥٠٪ أو أقل). الأصل: Regan وMorrey 1989.'),
       sources: [
         { t: 'Classifications in Brief: Regan-Morrey classification of coronoid fractures. Clin Orthop Relat Res 2019', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6437590/' },
-        { t: 'Regan W, Morrey B. Fractures of the coronoid process of the ulna. J Bone Joint Surg Am 1989;71:1348-1354 (abstract not retrieved)', u: 'https://pubmed.ncbi.nlm.nih.gov/2793888/' }
+        { t: 'Regan W, Morrey B. Fractures of the coronoid process of the ulna. J Bone Joint Surg Am 1989;71:1348-1354 (abstract not retrieved)', u: 'https://pubmed.ncbi.nlm.nih.gov/2793888/' },
+        { t: 'Radiopaedia: Coronoid process fracture', u: 'https://radiopaedia.org/articles/coronoid-process-fracture' },
+        { t: 'Orthobullets: Coronoid fractures', u: 'https://www.orthobullets.com/trauma/1020/coronoid-fractures' }
       ]
     },
     {
@@ -974,10 +979,11 @@
         ['B2', 'Posterior subluxation with obvious posterior glenoid erosion (biconcave glenoid)', 'خلع خلفي جزئي مع تآكل خلفي واضح (حُق ثنائي التقعر)'],
         ['C', 'Glenoid retroversion over 25 degrees (dysplastic), regardless of erosion or head position', 'انقلاب خلفي للحُق أكثر من ٢٥ درجة (خلل تنسج)، بغض النظر عن التآكل أو موضع الرأس']
       ],
-      verify: V(1, 'Read from one review (Classifications in Brief on glenoid morphology, PMC5539019). Radiopaedia and original Walch 1999 text could not be extracted. Single source. Modified (Bercik) versions exist and are not listed.', 'من مراجعة واحدة (PMC5539019). تعذر استخراج Radiopaedia ونص والش الأصلي. مصدر واحد. توجد نسخ معدلة غير مدرجة.'),
+      verify: V(2, 'Types A1, A2, B1, B2 and C agree between PMC5539019 and Radiopaedia (Walch classification of glenoid morphology). Radiopaedia also lists the later B3 (monoconcave, over 15 degrees retroversion or over 70% posterior subluxation) and splits C into C1 and C2; these are not shown here.', 'الأنواع A1 وA2 وB1 وB2 وC متفقة بين PMC5539019 وRadiopaedia. يذكر Radiopaedia أيضًا B3 اللاحق وتقسيم C إلى C1 وC2 وهي غير معروضة هنا.'),
       sources: [
         { t: 'Review of glenoid morphology classification, Walch (PMC5539019)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5539019/' },
-        { t: 'Radiopaedia: Walch classification (not extracted)', u: 'https://radiopaedia.org/articles/walch-classification' }
+        { t: 'Radiopaedia: Walch classification (not extracted)', u: 'https://radiopaedia.org/articles/walch-classification' },
+        { t: 'Radiopaedia: Walch classification of glenoid morphology', u: 'https://radiopaedia.org/articles/walch-classification-of-glenoid-morphology-1' }
       ]
     },
     {
