@@ -52,8 +52,10 @@
         ['B3', 'Around or just below the stem, stem loose, poor bone stock', 'حول الساق أو أسفلها مباشرة، والساق سائبة، والعظم المحيط ضعيف'],
         ['C', 'Well below the tip of the stem', 'أسفل طرف الساق الصناعية بمسافة واضحة']
       ],
+      verify: V(2, 'Types A, B1, B2, B3 and C agree between the source already listed and Radiopaedia (Vancouver classification). Radiopaedia also splits A into greater (AG) and lesser (AL) trochanter.', 'الأنواع A وB1 وB2 وB3 وC متفقة بين المصدر المدرج وRadiopaedia. يقسم Radiopaedia النوع A إلى المدور الكبير (AG) والصغير (AL).'),
       sources: [
-        { t: 'Vancouver Classification of Postoperative Periprosthetic Femur Fractures. ' + CIB + ' 2010', u: PMC('PMC3069264') }
+        { t: 'Vancouver Classification of Postoperative Periprosthetic Femur Fractures. ' + CIB + ' 2010', u: PMC('PMC3069264') },
+        { t: 'Radiopaedia: Vancouver classification of periprosthetic hip fractures', u: 'https://radiopaedia.org/articles/vancouver-classification-of-periprosthetic-hip-fractures' }
       ]
     },
     {
@@ -106,9 +108,11 @@
         ['3', 'Definite joint space narrowing, moderate osteophytes, some sclerosis, possible deformity of bone ends', 'ضيق واضح في الفراغ المفصلي، نوابت عظمية متوسطة، بعض التصلب، وربما تشوه في نهايات العظام'],
         ['4', 'Large osteophytes, severe joint space narrowing, marked sclerosis, definite deformity of bone ends', 'نوابت عظمية كبيرة، ضيق شديد في الفراغ المفصلي، تصلب واضح، وتشوه مؤكد في نهايات العظام']
       ],
+      verify: V(2, 'Grades 0 to 4 agree between the source already listed and Radiopaedia (Kellgren and Lawrence system).', 'الدرجات 0 إلى 4 متفقة بين المصدر المدرج وRadiopaedia.'),
       sources: [
         { t: 'Kellgren JH, Lawrence JS. Radiological assessment of osteo-arthrosis. Ann Rheum Dis 1957;16:494-502', u: PMC('PMC4925407') },
-        { t: 'Kellgren-Lawrence Classification of Osteoarthritis. ' + CIB + ' 2016', u: PMC('PMC4925407') }
+        { t: 'Kellgren-Lawrence Classification of Osteoarthritis. ' + CIB + ' 2016', u: PMC('PMC4925407') },
+        { t: 'Radiopaedia: Kellgren and Lawrence system for classification of osteoarthritis', u: 'https://radiopaedia.org/articles/kellgren-and-lawrence-system-for-classification-of-osteoarthritis' }
       ]
     },
     {
@@ -146,8 +150,10 @@
         ['III', 'Dislocation of both the tibiotalar and subtalar joints', 'خلع في المفصلين الظنبوبي الكاحلي وتحت الكاحلي معًا'],
         ['IV', 'Also dislocation of the talonavicular joint (Canale and Kelly)', 'مع خلع في المفصل الكاحلي الزورقي (كانالي وكيلي)']
       ],
+      verify: V(2, 'Types I to III agree between the source already listed and Radiopaedia (Talar neck fracture). Type IV (Canale and Kelly) is from the listed source only. Radiopaedia notes most talar neck fractures cannot be classified by Hawkins and many are really body fractures extending into the neck.', 'الأنواع I إلى III متفقة بين المصدر المدرج وRadiopaedia. النوع IV (Canale وKelly) من المصدر المدرج فقط. يشير Radiopaedia إلى أن معظم كسور عنق الاستالة لا تُصنف بـ Hawkins وأن كثيرًا منها كسور جسم تمتد إلى العنق.'),
       sources: [
-        { t: 'Current Concepts in Talar Neck Fracture Management (Hawkins classification section)', u: PMC('PMC6105488') }
+        { t: 'Current Concepts in Talar Neck Fracture Management (Hawkins classification section)', u: PMC('PMC6105488') },
+        { t: 'Radiopaedia: Talar neck fracture', u: 'https://radiopaedia.org/articles/talar-neck-fracture' }
       ]
     },
     {
@@ -175,9 +181,11 @@
         ['2', 'Marginal sector fracture with displacement (segment impacted, depressed or tilted)', 'كسر قطاعي حافي مع إزاحة (القطعة منغرزة أو منخسفة أو مائلة)'],
         ['3', 'Comminuted fracture involving the whole radial head', 'كسر مفتت يشمل رأس الكعبرة كله']
       ],
+      verify: V(2, 'Types 1 to 3 agree between the source already listed and Radiopaedia (Mason classification of radial head fractures). Radiopaedia also lists type IV (radial head fracture with elbow dislocation, Johnston), which is not shown here, and defines type II as displaced over 2 mm.', 'الأنواع 1 إلى 3 متفقة بين المصدر المدرج وRadiopaedia. يذكر Radiopaedia أيضًا النوع IV (مع خلع المرفق، Johnston) غير المعروض هنا، ويعرّف النوع II بإزاحة أكثر من ٢ مم.'),
       sources: [
         { t: 'Mason ML. Some observations on fractures of the head of the radius with a review of one hundred cases. Br J Surg 1954;42:123-132', u: PMC('PMC3348319') },
-        { t: 'The Mason Classification of Radial Head Fractures. In Brief, Clin Orthop Relat Res', u: PMC('PMC3348319') }
+        { t: 'The Mason Classification of Radial Head Fractures. In Brief, Clin Orthop Relat Res', u: PMC('PMC3348319') },
+        { t: 'Radiopaedia: Mason classification of radial head fractures', u: 'https://radiopaedia.org/articles/mason-classification-of-radial-head-fractures-1' }
       ]
     },
     {
@@ -215,8 +223,10 @@
         ['IIIC', 'Coronal fracture of the lunate', 'كسر إكليلي في العظم الهلالي'],
         ['IV', 'Pancarpal arthritis, including radiocarpal arthritis', 'التهاب مفصلي شامل للرسغ يشمل المفصل الكعبري الرسغي']
       ],
+      verify: V(2, 'Stages I to IV agree in outline between the source already listed and Radiopaedia (Lichtman classification). They differ on stage I: Radiopaedia says normal radiograph with changes on MRI or bone scan, and adds stage 0 (prenecrotic). Check the stage I wording before relying on it.', 'المراحل I إلى IV متفقة في الإطار بين المصدر المدرج وRadiopaedia. يختلفان في المرحلة I: يذكر Radiopaedia أشعة طبيعية مع تغيرات في الرنين أو المسح العظمي، ويضيف المرحلة 0 (ما قبل النخر). راجع صياغة المرحلة I.'),
       sources: [
-        { t: 'The Lichtman Classification for Kienbock Disease. In Brief, Clin Orthop Relat Res', u: PMC('PMC6554122') }
+        { t: 'The Lichtman Classification for Kienbock Disease. In Brief, Clin Orthop Relat Res', u: PMC('PMC6554122') },
+        { t: 'Radiopaedia: Lichtman classification of Kienbock disease', u: 'https://radiopaedia.org/articles/lichtman-classification-of-kienbock-disease' }
       ]
     },
     {
@@ -249,8 +259,10 @@
         ['IV', 'Crosses the physis, through epiphysis and metaphysis', 'يعبر صفيحة النمو عبر المشاش والكردوس'],
         ['V', 'Crush injury of the physis', 'سحق في صفيحة النمو']
       ],
+      verify: V(2, 'Types I to IV agree between the source already listed and Radiopaedia (Salter-Harris classification). Type V (crush) is in the listed source.', 'الأنواع I إلى IV متفقة بين المصدر المدرج وRadiopaedia. النوع V (السحق) مذكور في المصدر المدرج.'),
       sources: [
-        { t: 'Classifications In Brief: Salter-Harris Classification of Pediatric Physeal Fractures. Clin Orthop Relat Res 2016', u: PMC('PMC5052189') }
+        { t: 'Classifications In Brief: Salter-Harris Classification of Pediatric Physeal Fractures. Clin Orthop Relat Res 2016', u: PMC('PMC5052189') },
+        { t: 'Radiopaedia: Salter-Harris classification', u: 'https://radiopaedia.org/articles/salter-harris-classification' }
       ]
     },
     {
@@ -266,8 +278,10 @@
         ['APC I', 'Symphysis widening under 2.5 cm; no posterior instability', 'اتساع الارتفاق أقل من ٢٫٥ سم؛ لا عدم ثبات خلفي'],
         ['APC II', 'Symphysis widening with posterior instability from disruption of the anterior sacroiliac complex', 'اتساع الارتفاق مع عدم ثبات خلفي نتيجة تمزق المركب العجزي الحرقفي الأمامي']
       ],
+      verify: V(2, 'Patterns and APC I and II agree between the source already listed and Radiopaedia (Young and Burgess classification). Radiopaedia also describes APC III and LC I to III, which are not itemised here.', 'الأنماط وAPC I وII متفقة بين المصدر المدرج وRadiopaedia. يصف Radiopaedia أيضًا APC III وLC I إلى III غير المفصلة هنا.'),
       sources: [
-        { t: 'Young and Burgess Classification of Pelvic Ring Injuries. ' + CIB, u: PMC('PMC4079881') }
+        { t: 'Young and Burgess Classification of Pelvic Ring Injuries. ' + CIB, u: PMC('PMC4079881') },
+        { t: 'Radiopaedia: Young and Burgess classification of pelvic ring fractures', u: 'https://radiopaedia.org/articles/young-and-burgess-classification-of-pelvic-ring-fractures' }
       ]
     },
     {
