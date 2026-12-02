@@ -69,4 +69,10 @@ has(run('das28', { tjc: 0, sjc: 0, esr: 5, gh: 10 }), /1\.\d\d: remission/);
 has(run('das28', { tjc: 20, sjc: 15, esr: 90, gh: 90 }), /high disease activity/);
 has(run('das28', { tjc: 30, sjc: 2, esr: 20, gh: 50 }), /Out of range/);
 has(run('das28', { tjc: 4, sjc: 2, esr: 0, gh: 50 }), /Out of range/, 'ln(0) refused');
+// Insall-Salvati: 40/40 = 1.00 normal; 52/38 = 1.37 alta; 25/40 = 0.62 baja; boundaries 0.8 and 1.2 are normal
+has(run('isr', { tl: 40, pl: 40 }), /Ratio 1\.00, 0\.8 to 1\.2: normal/);
+has(run('isr', { tl: 52, pl: 38 }), /Ratio 1\.37, above 1\.2: patella alta/);
+has(run('isr', { tl: 25, pl: 40 }), /Ratio 0\.63, below 0\.8: patella baja/);
+has(run('isr', { tl: 32, pl: 40 }), /normal/); has(run('isr', { tl: 48, pl: 40 }), /normal/);
+has(run('isr', { tl: 4, pl: 40 }), /Out of range/, 'cm entered as mm refused');
 console.log('formula tests passed');

@@ -582,7 +582,30 @@
     ]
   }); prep(defs[defs.length - 1]);
 
+  defs.push({
+    id: 'isr', area: 'knee', noPoints: true,
+    name: { en: 'Insall-Salvati ratio (patella height)', ar: 'نسبة Insall-Salvati (ارتفاع الرضفة)' },
+    intro: { en: 'On a lateral knee view: patellar tendon length (lower pole of the patella to the tibial tubercle, posterior surface) divided by the greatest diagonal length of the patella.', ar: 'في الصورة الجانبية للركبة: طول وتر الرضفة (من القطب السفلي للرضفة إلى الحدبة الظنبوبية) مقسومًا على أكبر طول قطري للرضفة.' },
+    fields: [num('tl', 'Patellar tendon length (mm)', 'طول وتر الرضفة (ملم)', 10, 100), num('pl', 'Patellar length (mm)', 'طول الرضفة (ملم)', 10, 80)],
+    calc: function (v) {
+      var r = v.tl / v.pl, c;
+      if (r < 0.8) c = ['below 0.8: patella baja (low-riding)', 'أقل من ٠٫٨: رضفة منخفضة'];
+      else if (r <= 1.2) c = ['0.8 to 1.2: normal', '٠٫٨ إلى ١٫٢: طبيعي'];
+      else c = ['above 1.2: patella alta (high-riding)', 'أكثر من ١٫٢: رضفة عالية'];
+      return { total: null, text: { en: 'Ratio ' + N(r, 2) + ', ' + c[0] + '. Other published cut-offs exist (for example baja at 0.74 or less in a 2024 table of original-paper definitions; 0.74 and 1.5 as MRI criteria in Radiopaedia). Measure on the same view and method each time.', ar: 'النسبة ' + N(r, 2) + '، ' + c[1] + '. توجد حدود منشورة أخرى (مثل ٠٫٧٤ أو أقل للرضفة المنخفضة في جدول ٢٠٢٤ لتعريفات الأوراق الأصلية؛ و٠٫٧٤ و١٫٥ كمعايير الرنين في Radiopaedia). قِس بنفس الطريقة كل مرة.' } };
+    },
+    tests: 'isr',
+    verify: { level: 2, en: 'Ratio definition and the 0.8 to 1.2 normal range agree between Radiopaedia and a PMC instructional review on patella height (PMC9397114). A 2024 Scientific Reports table gives baja as 0.74 or less and alta as 1.2 or more (original-paper definitions), so the cut-offs are not settled; both are shown. The Caton-Deschamps index is not live: its published cut-offs conflict (Radiopaedia 0.6 to 1.3, Scientific Reports alta at 1.2 or more).', ar: 'تعريف النسبة والمدى الطبيعي ٠٫٨ إلى ١٫٢ متفقان بين Radiopaedia ومراجعة تعليمية في PMC (PMC9397114). وجدول في Scientific Reports 2024 يعطي الرضفة المنخفضة ٠٫٧٤ أو أقل والعالية ١٫٢ أو أكثر (تعريفات الأوراق الأصلية) فالحدود غير محسومة؛ وتُعرض كلتاهما. مؤشر Caton-Deschamps غير معروض لأن حدوده المنشورة متضاربة (Radiopaedia من ٠٫٦ إلى ١٫٣، وScientific Reports العالية ١٫٢ أو أكثر).' },
+    sources: [
+      { t: 'Radiopaedia, Insall-Salvati ratio', u: 'https://radiopaedia.org/articles/insall-salvati-ratio' },
+      { t: 'Evaluation of patella height in native knees and arthroplasty: an instructional review (PMC9397114)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9397114/' },
+      { t: 'Scientific Reports 2024, Table 2: definitions of patella alta and baja per original papers', u: 'https://www.nature.com/articles/s41598-024-83663-2/tables/2' }
+    ]
+  }); prep(defs[defs.length - 1]);
+
   S.pending = [
+    { name: { en: 'Caton-Deschamps index (patella height)', ar: 'مؤشر Caton-Deschamps (ارتفاع الرضفة)' },
+      note: { en: 'Published cut-offs conflict between sources (0.6 to 1.3 normal in one, alta at 1.2 or more in another); original paper not opened.', ar: 'الحدود المنشورة متضاربة بين المصادر (طبيعي ٠٫٦ إلى ١٫٣ في أحدها والعالية ١٫٢ أو أكثر في آخر)؛ لم تُفتح الورقة الأصلية.' } },
     { name: { en: 'Caird modified Kocher criteria (five predictors, with CRP)', ar: 'معايير Kocher المعدّلة من Caird (خمسة عوامل مع CRP)' },
       note: { en: 'Published probabilities disagree: a children\'s hospital pathway table lists 93.1% for the top row and a review and a PMC update list 98% when all five are present. The original paper (JBJS 2006) was not opened. Kocher with four predictors is live.', ar: 'الاحتمالات المنشورة متضاربة: جدول مسار مستشفى أطفال يذكر ٩٣٫١٪ لأعلى صف، ومراجعة وتحديث في PMC يذكران ٩٨٪ عند وجود العوامل الخمسة. لم تُفتح الورقة الأصلية (JBJS 2006). معايير Kocher بأربعة عوامل معروضة.' } },
     { name: { en: 'Local anaesthetic maximum dose: prilocaine, ropivacaine, levobupivacaine, bupivacaine with adrenaline', ar: 'الجرعة القصوى للمخدر الموضعي: بريلوكايين، روبيفاكايين، ليفوبيوبيفاكايين، بوبيفاكايين مع أدرينالين' },
