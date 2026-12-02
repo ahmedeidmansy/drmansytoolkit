@@ -771,6 +771,38 @@
       { t: 'orthomeasure: Mayo Elbow Performance Score (free to use)', u: 'https://orthomeasure.com/tools/mayo-elbow-performance-score/' }
     ]
   });
+  defs.push({
+    id: 'tegner', area: 'knee',
+    name: { en: 'Tegner activity level scale', ar: 'مقياس تيغنر لمستوى النشاط' },
+    intro: { en: 'One-item activity grading from 0 to 10 used alongside functional knee scores (for example Lysholm) in knee ligament evaluation. Pick the highest level the patient can participate in; record before injury and current levels (Tegner and Lysholm 1985).', ar: 'تقييم نشاط من بند واحد من ٠ إلى ١٠ يُستخدم مع درجات الركبة الوظيفية (مثل Lysholm) في إصابات أربطة الركبة. اختر أعلى مستوى يستطيع المريض ممارسته؛ وسجّل مستوى ما قبل الإصابة والمستوى الحالي (Tegner وLysholm 1985).' },
+    fields: [
+      { id: 'lvl', type: 'sel', label: { en: 'Highest activity level', ar: 'أعلى مستوى نشاط' }, opts: [
+        { v: 10, en: '10 - Competitive sports: soccer, football, rugby (national elite)', ar: '١٠ - رياضات تنافسية: كرة قدم وروغبي (نخبة وطنية)' },
+        { v: 9, en: '9 - Competitive sports: soccer, football, rugby (lower divisions), ice hockey, wrestling, gymnastics, basketball', ar: '٩ - رياضات تنافسية: كرة قدم وروغبي (درجات أدنى)، هوكي جليد، مصارعة، جمباز، كرة سلة' },
+        { v: 8, en: '8 - Competitive sports: racquetball (or bandy), squash or badminton, track and field (jumping), downhill skiing', ar: '٨ - رياضات تنافسية: راكيت بول (أو باندي)، إسكواش أو كرة ريشة، ألعاب قوى (قفز)، تزلج منحدر' },
+        { v: 7, en: '7 - Competitive sports: tennis, running, motorcar speedway, handball; recreational: soccer, football, rugby, ice hockey, basketball, squash, racquetball, running', ar: '٧ - تنافسية: تنس وجري وسباق سيارات وكرة يد؛ ترفيهية: كرة قدم وروغبي وهوكي جليد وكرة سلة وإسكواش وراكيت بول وجري' },
+        { v: 6, en: '6 - Recreational sports: tennis and badminton, handball, racquetball, downhill skiing, jogging at least 5 times per week', ar: '٦ - رياضات ترفيهية: تنس وكرة ريشة وكرة يد وراكيت بول وتزلج منحدر وهرولة ٥ مرات أسبوعيًا على الأقل' },
+        { v: 5, en: '5 - Work: heavy labor (construction); competitive: cycling, cross-country skiing; recreational: jogging on uneven ground at least twice weekly', ar: '٥ - عمل: جهد ثقيل (بناء)؛ تنافسية: دراجات وتزلج ريفي؛ ترفيهية: هرولة على أرض وعرة مرتين أسبوعيًا على الأقل' },
+        { v: 4, en: '4 - Work: moderately heavy labor (truck driving); recreational: cycling, cross-country skiing, jogging on even ground at least twice weekly', ar: '٤ - عمل: جهد متوسط الثقل (قيادة شاحنات)؛ ترفيهية: دراجات وتزلج ريفي وهرولة على أرض مستوية مرتين أسبوعيًا على الأقل' },
+        { v: 3, en: '3 - Work: light labor (nursing); competitive and recreational: swimming; walking in forest possible', ar: '٣ - عمل: جهد خفيف (تمريض)؛ تنافسية وترفيهية: سباحة؛ والمشي في الغابة ممكن' },
+        { v: 2, en: '2 - Work: light labor; walking on uneven ground possible, but impossible to backpack or hike', ar: '٢ - عمل: جهد خفيف؛ المشي على أرض وعرة ممكن لكن يستحيل حمل حقيبة ظهر أو التنزه الطويل' },
+        { v: 1, en: '1 - Work: sedentary (secretarial)', ar: '١ - عمل: مكتبي (سكرتارية)' },
+        { v: 0, en: '0 - Sick leave or disability pension because of knee problems', ar: '٠ - إجازة مرضية أو معاش عجز بسبب مشكلات الركبة' }
+      ]}
+    ],
+    examples: [
+      { vals: { lvl: 10 }, total: 10 },
+      { vals: { lvl: 5 }, total: 5 },
+      { vals: { lvl: 0 }, total: 0 }
+    ],
+    verify: { level: 2,
+      en: 'All eleven level descriptions agree between the LOINC answer list LL6097-1 (the coded form of the scale) and a knee surgery reference quoting the original Tegner and Lysholm 1985 table. Minor wording variants: the 1985 table also lists bandy at levels 7 and 8, which the LOINC list omits; level 4 and 3 sport items are truncated in the knee reference extract but present in LOINC. The LOINC wording is shown, with bandy added at level 8 in parentheses from the original. The scale grades activity only; pair it with a functional score, since low activity can mask limited knee function.',
+      ar: 'أوصاف المستويات الأحد عشر كلها متفقة بين قائمة إجابات LOINC (LL6097-1، الصيغة المشفرة للمقياس) ومرجع جراحة ركبة ينقل جدول Tegner وLysholm الأصلي لعام 1985. فروق صياغة طفيفة: يذكر جدول 1985 أيضًا لعبة الباندي في المستويين 7 و8 وهو محذوف في قائمة LOINC؛ وبنود الرياضة في المستويين 4 و3 مقتطعة في المرجع لكنها موجودة في LOINC. المعروض صياغة LOINC مع إضافة الباندي في المستوى 8 بين قوسين من الأصل. المقياس يدرج النشاط فقط؛ اقرنه بدرجة وظيفية لأن النشاط المنخفض قد يخفي قصور وظيفة الركبة.' },
+    sources: [
+      { t: 'LOINC answer list LL6097-1: Tegner Activity Scale', u: 'https://loinc.org/LL6097-1' },
+      { t: 'Tegner and Lysholm 1985 activity grading (reproduced by kneejointsurgery.com)', u: 'https://www.kneejointsurgery.com/tegner-activity/' }
+    ]
+  });
   S.pending = [
     { name: { en: 'Caton-Deschamps index (patella height)', ar: 'مؤشر Caton-Deschamps (ارتفاع الرضفة)' },
       note: { en: 'Published cut-offs conflict between sources (0.6 to 1.3 normal in one, alta at 1.2 or more in another); original paper not opened.', ar: 'الحدود المنشورة متضاربة بين المصادر (طبيعي ٠٫٦ إلى ١٫٣ في أحدها والعالية ١٫٢ أو أكثر في آخر)؛ لم تُفتح الورقة الأصلية.' } },
