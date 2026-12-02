@@ -1607,6 +1607,196 @@
         { t: 'StatPearls: Osteonecrosis Imaging, Table 3 (Steinberg staging)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK604199/table/article-155093.table2/' }
       ]
     },
+    {
+      id: 'icrs', region: 'knee',
+      name: { en: 'ICRS classification (articular cartilage lesions)', ar: 'تصنيف ICRS (آفات الغضروف المفصلي)' },
+      note: { en: 'Arthroscopic depth grading from the International Cartilage Repair Society; grade the deepest part of the lesion with a probe. The MRI adaptation reports the same grades by signal and depth. Used in research and repair decisions alongside the lesion size and location map.',
+              ar: 'تدريب تنظيري للعمق من الجمعية الدولية لإصلاح الغضاريف؛ تُدرج الآفة بأعمق جزء فيها باستخدام المسبار. التكيّف الرنيني يبلغ الدرجات نفسها بالإشارة والعمق. يُستخدم في الأبحاث وقرارات الإصلاح مع خريطة حجم الآفة وموقعها.' },
+      grades: [
+        ['0', 'Normal cartilage', 'غضروف طبيعي'],
+        ['1a', 'Nearly normal: soft indentation (softening, intact surface)', 'شبه طبيعي: انطباع لين (تليّن مع سطح سليم)'],
+        ['1b', 'Nearly normal: superficial fissures and cracks', 'شبه طبيعي: شقوق وتشققات سطحية'],
+        ['2', 'Abnormal: lesion extending less than half the cartilage depth', 'غير طبيعي: آفة تمتد لأقل من نصف سماكة الغضروف'],
+        ['3a', 'Severely abnormal: more than half the depth but not to the calcified layer', 'شديد الشذوذ: أكثر من نصف العمق دون بلوغ الطبقة المتكلسة'],
+        ['3b', 'Severely abnormal: down to the calcified layer', 'شديد الشذوذ: نزولًا إلى الطبقة المتكلسة'],
+        ['3c', 'Severely abnormal: down to but not through the subchondral plate', 'شديد الشذوذ: نزولًا إلى الصفيحة تحت الغضروف دون اختراقها'],
+        ['3d', 'Severely abnormal: blistering (delamination)', 'شديد الشذوذ: فقاعات (انفصام الطبقات)'],
+        ['4', 'Severely abnormal: through the subchondral bone', 'شديد الشذوذ: مخترق للعظم تحت الغضروف']
+      ],
+      verify: V(2, 'Grades 0 to 4 with the subdivisions agree between the ICRS-based reference (Arcane Physio clinical tool, citing the ICRS evaluation package) and the PMC imaging review (Imaging update on cartilage, ICRS grading section), including the 50 percent depth split and the subchondral-bone threshold of grade 4.', 'الدرجات 0 إلى 4 بتقسيماتها الفرعية متفقة بين المرجع القائم على ICRS (أداة Arcane Physio) ومراجعة التصوير في PMC، بما في ذلك فصل ٥٠٪ من العمق وحد العظم تحت الغضروف للدرجة 4.'),
+      sources: [
+        { t: 'ICRS Cartilage Injury Evaluation Package (official)', u: 'https://cartilage.org/wp-content/uploads/2024/07/ICRS_evaluation1-1.pdf' },
+        { t: 'Imaging update on cartilage (J Clin Orthop Trauma, ICRS grading)', u: PMC('PMC8531853') }
+      ]
+    },
+    {
+      id: 'bigliani', region: 'upper',
+      name: { en: 'Bigliani classification (acromial morphology)', ar: 'تصنيف بيغلياني (شكل الأخرم)' },
+      note: { en: 'Acromion shape on the supraspinatus outlet view or sagittal oblique MRI (best slice just lateral to the AC joint). Type III was linked to impingement and cuff tears in the original work, but the correlation is contested and the classification does not direct treatment by itself. Type IV (convex) was added later.',
+              ar: 'شكل الأخرم في صورة مخرج فوق الشوكة أو المقطعية الرنينية السهمية المائلة (أفضل مقطع مجاور وحشيًا للمفصل الأخرمي الترقوي). ارتبط النوع III بالمنعكس ودموع الكفة في العمل الأصلي، لكن الارتباط محل خلاف والتصنيف لا يوجه العلاج وحده. أضيف النوع IV (المحدب) لاحقًا.' },
+      grades: [
+        ['I', 'Flat undersurface', 'سطح سفلي مستوٍ'],
+        ['II', 'Curved: concave undersurface parallel to the humeral head, down-sloping in the middle third; the most common type', 'منحنٍ: سطح سفلي مقعر موازٍ لرأس العضد مع ميلان للأسفل في الثلث الأوسط؛ وهو الأكثر شيوعًا'],
+        ['III', 'Hooked: anterior down-sloping hook of the anterior third', 'معقوف: خطاف مائل للأسفل في الثلث الأمامي'],
+        ['IV', 'Convex (upturned) undersurface near the distal end; later addition', 'سطح سفلي محدب (منقلب للأعلى) قرب الطرف القاصي؛ إضافة لاحقة']
+      ],
+      verify: V(2, 'Types I to III and the later type IV agree between Classifications in Brief (Bigliani classification of acromial morphology, PMC7000014) and Radiopaedia (Bigliani classification of acromial types), including the best MRI slice position.', 'الأنواع I إلى III والنوع IV اللاحق متفقة بين Classifications in Brief وRadiopaedia، بما في ذلك موضع أفضل مقطع رنيني.'),
+      sources: [
+        { t: 'Bigliani Classification of Acromial Morphology. ' + CIB + ' 2019', u: PMC('PMC7000014') },
+        { t: 'Radiopaedia: Bigliani classification of acromial types', u: 'https://radiopaedia.org/articles/bigliani-classification-of-acromial-types' }
+      ]
+    },
+    {
+      id: 'patte', region: 'upper',
+      name: { en: 'Patte classification (rotator cuff tendon retraction)', ar: 'تصنيف باتي (ارتداد وتر الكفة المدورة)' },
+      note: { en: 'Grades retraction of the torn supraspinatus stump on frontal-plane (coronal) images. The wider Patte system also scores tear extent in both planes, tendon quality and biceps involvement; retraction staging is the part in common use. Retraction does not by itself predict repairability: combine with Goutallier fatty infiltration and chronicity.',
+              ar: 'يدرج ارتداد جذع فوق الشوكة المقطوع في المقاطع الجبهية (الإكليلية). نظام باتي الأوسع يسجل امتداد الدمع في المستويين ونوعية الوتر وإصابة العضلة ذات الرأسين؛ وتدريج الارتداد هو الجزء الشائع الاستخدام. الارتداد وحده لا يتنبأ بقابلية الإصلاح: اجمعه مع الارتشاح الدهني لـ Goutallier ومزمنة الدمع.' },
+      grades: [
+        ['1', 'Proximal stump remains near the bony insertion', 'الجذع الداني قريب من منشأ العظم'],
+        ['2', 'Proximal stump retracted to the level of the humeral head', 'ارتداد الجذع الداني إلى مستوى رأس العضد'],
+        ['3', 'Proximal stump retracted to the level of the glenoid or further', 'ارتداد الجذع الداني إلى مستوى الحفرة الحقابية أو أبعد']
+      ],
+      verify: V(2, 'The three retraction stages agree between Radiopaedia (Patte classification of rotator cuff tendon retraction) and the Annals of Joint review of rotator cuff tears in elderly patients (Patte section), including the coronal-plane application and the humeral-head and glenoid landmarks.', 'مراحل الارتداد الثلاث متفقة بين Radiopaedia ومراجعة Annals of Joint لدموع الكفة عند المسنين، بما في ذلك التطبيق في المستوى الإكليلي ومعالم رأس العضد والحفرة الحقابية.'),
+      sources: [
+        { t: 'Radiopaedia: Patte classification of rotator cuff tendon retraction', u: 'https://radiopaedia.org/articles/patte-classification-of-rotator-cuff-tendon-retraction' },
+        { t: 'Rotator cuff tears in elderly patients (Annals of Joint, Patte section)', u: 'https://aoj.amegroups.org/article/view/5864/html' }
+      ]
+    },
+    {
+      id: 'milch', region: 'paeds',
+      name: { en: 'Milch classification (lateral humeral condyle fracture, children)', ar: 'تصنيف ميلش (كسر اللقمة الوحشية للعضد عند الأطفال)' },
+      note: { en: 'Anatomic classification by where the fracture line crosses the trochlea. It guides stability thinking but correlates poorly with displacement on plain films, so pair it with the Jakob displacement stages (I articular surface intact, II disrupted, III rotated), which drive treatment.',
+              ar: 'تصنيف تشريحي حسب موضع عبور خط الكسر للبكرة. يوجه التفكير في الثبات لكنه يتطابق ضعيفًا مع الإزاحة على الأشعة البسيطة، لذا اقترنه بمراحل الإزاحة لجاكوب (I سطح مفصلي سليم، II مضطرب، III مدوَّر)، وهي التي توجه العلاج.' },
+      grades: [
+        ['I', 'Fracture line passes lateral to the trochlear groove into the capitellotrochlear groove; a Salter-Harris IV pattern; the elbow is usually stable', 'خط الكسر يمر وحشيًا عن أخدود البكرة إلى الأخدود اللقمي البكري؛ نمط Salter-Harris IV؛ والمرفق مستقر عادة'],
+        ['II', 'Fracture line enters the trochlear groove (may appear Salter-Harris II on radiographs because cartilage is not visible); the elbow can be unstable; the more common type', 'خط الكسر يدخل أخدود البكرة (قد يبدو Salter-Harris II شعاعيًا لأن الغضروف غير مرئي)؛ وقد يكون المرفق غير مستقر؛ وهو الأكثر شيوعًا']
+      ],
+      verify: V(2, 'Both types agree between Radiopaedia (Milch classification of lateral humeral condyle fractures) and the Shoulder and Elbow review of lateral condyle fractures (PMC5851120), including the trochlear-groove landmark and the stability implications.', 'النوعان متفقان بين Radiopaedia ومراجعة Shoulder and Elbow لكسور اللقمة الوحشية، بما في ذلك معلم أخدود البكرة ودلالات الثبات.'),
+      sources: [
+        { t: 'Radiopaedia: Milch classification of lateral humeral condyle fractures', u: 'https://radiopaedia.org/articles/milch-classification-of-lateral-humeral-condyle-fractures' },
+        { t: 'Diagnosis, management and complications of distal humerus lateral condyle fractures in children (Shoulder Elbow 2018)', u: PMC('PMC5851120') }
+      ]
+    },
+    {
+      id: 'waldenstrom', region: 'paeds',
+      name: { en: 'Waldenström staging (Perthes disease)', ar: 'تدريب فالدنشتروم (داء بيرثيس)' },
+      note: { en: 'Radiographic staging of the temporal evolution of Legg-Calve-Perthes disease. The original 1922 numbering differed (IA initial, IB fragmentation, II healing, III growing, IV definite); the widely used form shown here follows Canale. It stages where the disease is in its course; severity and prognosis come from Catterall or Herring (lateral pillar), and residual deformity from Stulberg.',
+              ar: 'تدريب شعاعي للتطور الزمني لداء ليغ-كالفيه-بيرثيس. اختلف ترقيم 1922 الأصلي (IA بداية، IB تفتت، II التئام، III نمو، IV نهائي)؛ والشكل الشائع المعروض هنا يتبع Canale. يدرج موضع المرض في مساره؛ أما الشدة والإنذار فيؤخذان من Catterall أو Herring (العمود الوحشي)، والتشوه المتبقي من Stulberg.' },
+      grades: [
+        ['I', 'Initial (necrosis): increased epiphyseal density, smaller epiphysis on the affected side, widened medial joint space, blurred physis, metaphyseal radiolucency', 'البداية (النخر): زيادة كثافة النوى المشاشية، وصغر حجمها في الجهة المصابة، واتساع المسافة المفصلية الإنسية، وضبابية الصفيحة المشاشية، ورقاوة شعاعية في المشاش الداني'],
+        ['II', 'Fragmentation: subchondral lucency (crescent sign), epiphysis fragments, mottled density, head outline hard to make out, variable collapse', 'التفتت: رقاوة تحت الغضروف (علامة الهلال)، وتفتت المشاشة، وكثافة مرقطة، ويصعب تمييز محيط الرأس، مع انهيار متفاوت'],
+        ['III', 'Reossification (reparative): new bone forms, the head outline becomes better defined, bone density returns', 'إعادة التعظم (الإصلاحي): تكوّن عظم جديد، ويتضح محيط الرأس، وتعود كثافة العظم'],
+        ['IV', 'Healed: the head may be nearly normal or show residual flattening superiorly with widening of the head and neck', 'الالتئام: قد يكون الرأس شبه طبيعي أو يظهر تسطحًا متبقيًا في الأعلى مع توسع الرأس والعنق']
+      ],
+      verify: V(2, 'The four stages agree between Radiopaedia (Waldenström classification of Perthes disease, including the radiographic signs of each stage) and StatPearls (Legg-Calve-Perthes Disease, NBK513230: initial, fragmentation, re-ossification, healed). Radiopaedia also notes the 1922 original numbering differed; the Canale-form numbering is shown.', 'المراحل الأربع متفقة بين Radiopaedia (مع علامات كل مرحلة الشعاعية) وStatPearls (البداية والتفتت وإعادة التعظم والالتئام). ويذكر Radiopaedia أن ترقيم 1922 الأصلي اختلف؛ والمعروض ترقيم صيغة Canale.'),
+      sources: [
+        { t: 'Radiopaedia: Waldenström classification of Perthes disease', u: 'https://radiopaedia.org/articles/waldenstrom-classification-of-perthes-disease' },
+        { t: 'StatPearls: Legg-Calve-Perthes Disease', u: 'https://www.ncbi.nlm.nih.gov/books/NBK513230/' }
+      ]
+    },
+    {
+      id: 'campanacci', region: 'general',
+      name: { en: 'Campanacci classification (giant cell tumour of bone)', ar: 'تصنيف كامباناتشي (الورم العرطلي العملاق الخلوي في العظم)' },
+      note: { en: 'Radiographic grading of giant cell tumour aggressiveness, derived from Enneking staging of benign bone tumours. Correlates with local aggressiveness and recurrence risk and helps choose between intralesional curettage and wider resection, but grading from radiographs alone is unreliable; combine with MRI and biopsy.',
+              ar: 'تدريب شعاعي لعدوانية الورم العرطلي العملاق الخلوي، مشتق من تدريب Enneking للأورام العظمية الحميدة. يترابط مع العدوانية الموضعية وخطر النكس ويساعد في الاختيار بين التجريف داخل الآفة والاستئصال الأوسع، لكن التدريج من الأشعة وحدها غير موثوق؛ اجمعه مع الرنين والخزعة.' },
+      grades: [
+        ['I', 'Latent: well-marginated border with a thin rim of mature bone; cortex intact or slightly thinned, not deformed', 'كامنة: حدود واضحة مع حافة رقيقة من العظم الناضج؛ والقشرة سليمة أو رقيقة قليلًا دون تشوه'],
+        ['II', 'Active: relatively well-defined margins but no sclerotic rim; cortex thin and moderately expanded but present; lesions with a fracture are graded separately', 'نشطة: حدود واضحة نسبيًا دون حافة متصلبة؛ والقشرة رقيقة ومتوسعة باعتدال لكنها موجودة؛ والآفات المصحوبة بكسر تدرج على حدة'],
+        ['III', 'Aggressive: fuzzy borders suggesting rapid permeative growth; tumour bulges into soft tissues without a reactive bone shell', 'عدوانية: حدود غير واضحة توحي بنمو سريع مخترق؛ ويبرز الورم إلى الأنسجة الرخوة دون غلاف عظمي تفاعلي']
+      ],
+      verify: V(2, 'The three radiographic grades agree between the giant cell tumour overview (PMC4733230, including the thin mature-bone rim of grade I and the separately graded grade II with fracture) and GCT Support (giantcelltumor.org, grades of GCT), which follows the Campanacci description.', 'الدرجات الشعاعية الثلاث متفقة بين مراجعة الورم العرطلي العملاق الخلوي (PMC4733230، بما فيها حافة العظم الناضج الرقيقة للدرجة I وتدريج الدرجة II مع كسر على حدة) وموقع GCT Support.'),
+      sources: [
+        { t: 'Giant Cell Tumor of Bone: An Overview (PMC4733230)', u: PMC('PMC4733230') },
+        { t: 'GCT Support: Grades of GCT', u: 'https://www.giantcelltumor.org/grades-of-gct.html' }
+      ]
+    },
+    {
+      id: 'lodwick', region: 'general',
+      name: { en: 'Lodwick classification (margin of lytic bone lesions)', ar: 'تصنيف لودويك (حواف الآفات العظمية الحالّة)' },
+      note: { en: 'Grades the margin of a lytic lesion on plain radiographs as a proxy for growth rate. Only vaguely ordinal: a higher number suggests more aggressive behaviour but does not diagnose malignancy (osteomyelitis can look permeative, treated metastases can look sclerotic). A 2016 modified Lodwick-Madewell system refined the malignancy risk weighting.',
+              ar: 'يدرج حافة الآفة الحالّة على الأشعة البسيطة كبديل عن سرعة النمو. الترتيب تقريبي فقط: الرقم الأعلى يوحي بسلوك أكثر عدوانية لكنه لا يشخص الخباثة (قد يبدو التهاب العظم والنقي مخترقًا، وقد تبدو النقائل المعالجة متصلبة). طُوّر نظام Lodwick-Madewell المعدل في 2016 لتحسين وزن خطر الخباثة.' },
+      grades: [
+        ['IA', 'Geographic with a thin sclerotic margin; usually slow-growing, benign kinetics', 'جغرافية بحافة متصلبة رقيقة؛ نمو بطيء حميد عادة'],
+        ['IB', 'Geographic with a distinct, well-marginated but non-sclerotic border', 'جغرافية بحدود واضحة محددة لكن غير متصلبة'],
+        ['IC', 'Geographic with an indistinct, ill-defined border', 'جغرافية بحدود غير واضحة المعالم'],
+        ['II', 'Moth-eaten pattern', 'نمط مثقوب (مثل أكل العث)'],
+        ['III', 'Permeative pattern; the most aggressive appearance', 'نمط مخترق؛ أكثر المظاهر عدوانية']
+      ],
+      verify: V(2, 'The margin grades agree between Radiopaedia (Lodwick classification of lytic bone lesions: 1A, 1B, 1C, 2, 3 with the caveat that the scheme is vaguely ordinal) and the decision-tree paper on the Lodwick growth-rate grading (PMC8854272), which presents the same geographic, moth-eaten and permeative descriptors with the IA to III growth grades.', 'درجات الحواف متفقة بين Radiopaedia (1A و1B و1C و2 و3 مع التنبيه أن النظام تقريبي الترتيب) وورقة شجرة القرار لتدريج معدل نمو لودويك (PMC8854272) التي تعرض الوصفات نفسها.'),
+      sources: [
+        { t: 'Radiopaedia: Lodwick classification of lytic bone lesions', u: 'https://radiopaedia.org/articles/lodwick-classification-of-lytic-bone-lesions' },
+        { t: 'Lodwick classification for grading growth rate of lytic bone tumors: a decision tree approach (Skeletal Radiol 2021)', u: PMC('PMC8854272') }
+      ]
+    },
+    {
+      id: 'tsukayama', region: 'general',
+      name: { en: 'Tsukayama classification (periprosthetic joint infection)', ar: 'تصنيف تسوكاياما (العدوى المحيطة بالمفصل الاصطناعي)' },
+      note: { en: 'Four categories of prosthetic joint infection by timing and presumed route; guides management (early postoperative and acute hematogenous infections may suit debridement with implant retention; late chronic infection usually needs staged exchange). Reviews number the categories inconsistently, so identify them by name rather than number; the numbering shown follows the original paper. The 1-month cutoff between early and late is the original one; other cutoffs (6 weeks, 3 months) are used by other systems.',
+              ar: 'أربع فئات لعدوى المفصل الاصطناعي حسب التوقيت والطريق المفترض؛ توجه التدبير (العدوى المبكرة بعد الجراحة والدموية الحادة قد تصلحان للتنضير مع الاحتفاظ بالغرسة؛ والمتأخرة المزمنة تحتاج عادة لاستبدال مدرج). ترقّم المراجع الفئات بشكل غير متسق، لذا حددها بالاسم لا بالرقم؛ والترقيم المعروض يتبع الورقة الأصلية. حد الشهر الواحد بين المبكرة والمتأخرة هو الأصلي؛ وتستخدم أنظمة أخرى حدودًا مختلفة (6 أسابيع، 3 أشهر).' },
+      grades: [
+        ['I', 'Positive intraoperative cultures: unexpected growth during revision for presumed aseptic failure (2 or more positive cultures)', 'مزارع داخل الجراحة إيجابية: نمو غير متوقع أثناء مراجعة لقصور يُظن أنه لا إنتاني (مزرعتان إيجابيتان أو أكثر)'],
+        ['II', 'Early postoperative infection: onset within one month of the index operation', 'عدوى مبكرة بعد الجراحة: بداية خلال شهر من العملية الأصلية'],
+        ['III', 'Acute hematogenous infection: sudden onset in a previously well-functioning joint after hematogenous seeding', 'عدوى دموية حادة: بداية مفاجئة في مفصل كان يعمل جيدًا بعد بذر دموي'],
+        ['IV', 'Late (chronic) infection: indolent course, symptoms present for more than one month', 'عدوى متأخرة (مزمنة): مسار خامل، أعراض لأكثر من شهر']
+      ],
+      verify: V(2, 'The four categories and the one-month cutoff agree between the Clinical Microbiology Reviews PJI review (Tande and Patel 2014, citing the original 1996 paper, in the order shown) and the Annals of Joint PJI classification review (PMC6348918, Table 2). Numbering caveat: the Annals of Joint table numbers acute hematogenous III and late chronic IV, the Open Orthopaedics Journal review (2013) numbers early postoperative I and positive cultures IV, and the Tande and Patel review orders late chronic third and acute hematogenous last; the category names are shown with the original-paper numbering.', 'الفئات الأربع وحد الشهر الواحد متفقة بين مراجعة Clinical Microbiology Reviews (Tande وPatel 2014، مستشهدة بالورقة الأصلية لعام 1996 بالترتيب المعروض) ومراجعة Annals of Joint لتصنيفات العدوى حول المفصل (PMC6348918). تنبيه الترقيم: ترقّم مراجعة Annals of Joint الدموية الحادة III والمتأخرة المزمنة IV، بينما ترقّم مراجعة Open Orthopaedics Journal (2013) المبكرة I والمزارع الإيجابية IV؛ لذا تُعرض أسماء الفئات مع ترقيم الورقة الأصلية.'),
+      sources: [
+        { t: 'Tande AJ, Patel R. Prosthetic Joint Infection. Clin Microbiol Rev 2014', u: 'https://journals.asm.org/doi/10.1128/cmr.00111-13' },
+        { t: 'Annals of Joint: Classification of prosthetic joint infection (Table 2)', u: PMC('PMC6348918') }
+      ]
+    },
+    {
+      id: 'samilson-prieto', region: 'upper',
+      name: { en: 'Samilson-Prieto classification (glenohumeral osteoarthritis)', ar: 'تصنيف ساميلسون-برييتو (خشونة المفصل الحقاني العضدي)' },
+      note: { en: 'Grades glenohumeral osteoarthritis by the size of the inferior humeral or glenoid osteophyte on a true AP shoulder radiograph. Developed for arthritis after instability; simple and reproducible, but it does not capture glenoid morphology, head subluxation or the posterior wear pattern, so combine it with Walch when planning arthroplasty.',
+              ar: 'يدرج خشونة المفصل الحقاني العضدي بحجم الناتئ العظمي السفلي للعضد أو الحق في صورة الكتف الأمامية الخلفية الحقيقية. طُوّر لخشونة ما بعد عدم الاستقرار؛ وهو بسيط وقابل للتكرار، لكنه لا يلتقط تشكل الحق أو انزياح الرأس أو نمط التآكل الخلفي، لذا اجمعه مع Walch عند تخطيط الاستبدال.' },
+      grades: [
+        ['I', 'Mild: inferior exostosis less than 3 mm', 'خفيفة: ناتئ سفلي أقل من 3 ملم'],
+        ['II', 'Moderate: inferior exostosis 3 to 7 mm, with or without slight joint irregularity', 'متوسطة: ناتئ سفلي من 3 إلى 7 ملم، مع أو دون عدم انتظام مفصلي طفيف'],
+        ['III', 'Severe: inferior exostosis over 7 mm, with joint narrowing and sclerosis', 'شديدة: ناتئ سفلي أكثر من 7 ملم، مع تضيق مفصلي وتصلب']
+      ],
+      verify: V(2, 'The three grades and the 3 mm and 7 mm osteophyte cutoffs agree between the Shoulder and Elbow Society classification summary (including the joint narrowing and sclerosis of grade III) and EMET Education (Samilson-Prieto classification, with the same 3 and 7 mm separators and the 1983 JBJS origin).', 'الدرجات الثلاث وحدّا الناتئ 3 و7 ملم متفقان بين ملخص Shoulder and Elbow Society (بما فيه التضيق والتصلب في الدرجة III) وEMET Education (مع نفس الفاصلين 3 و7 ملم وأصل JBJS لعام 1983).'),
+      sources: [
+        { t: 'Shoulder and Elbow Society: Glenohumeral Joint Osteoarthritis Classifications', u: 'https://www.shoulderelbowsociety.org/blog/Glenohumeral%20Joint%20Osteoarthritis%20Classifications' },
+        { t: 'EMET Education: Samilson-Prieto classification', u: 'https://www.emet-education.com/en/classifications/samilson-prieto/' }
+      ]
+    },
+    {
+      id: 'mrc-power', region: 'general',
+      name: { en: 'MRC scale for muscle power', ar: 'مقياس MRC للقوة العضلية' },
+      note: { en: 'The Medical Research Council scale grades muscle power from 0 to 5 against the maximum expected for that muscle, testing key muscle groups against the examiner\u0027s resistance. Most reliable for weak muscles (grades 0 to 3); distinguishing 4 from 5 is subjective. The MRC sum score adds six bilateral muscle groups (shoulder abduction, elbow flexion, wrist extension, hip flexion, knee extension, ankle dorsiflexion) for ICU-acquired weakness screening. First published 1943; reproduced with the permission of the Medical Research Council.',
+              ar: 'يدرج مقياس مجلس البحوث الطبية القوة العضلية من 0 إلى 5 بالنسبة للحد الأقصى المتوقع لتلك العضلة، باختبار مجموعات عضلية رئيسية ضد مقاومة الفاحص. أكثر موثوقية للعضلات الضعيفة (الدرجات 0 إلى 3)؛ والتمييز بين 4 و5 ذاتي. مجموع MRC يجمع ست مجموعات عضلية ثنائية (تبعيد الكتف، وثني المرفق، بسط الرسغ، وثني الورك، بسط الركبة، وثني الكاحل الظهري) لكشف الضعف المكتسب في العناية المركزة. نُشر أول مرة عام 1943؛ وأعيد إنتاجه بإذن من مجلس البحوث الطبية.' },
+      grades: [
+        ['0', 'No contraction', 'لا انقباض'],
+        ['1', 'Flicker or trace of contraction', 'ومضة أو أثر انقباض'],
+        ['2', 'Active movement with gravity eliminated', 'حركة فعالة مع إلغاء الجاذبية'],
+        ['3', 'Active movement against gravity', 'حركة فعالة ضد الجاذبية'],
+        ['4', 'Active movement against gravity and resistance', 'حركة فعالة ضد الجاذبية والمقاومة'],
+        ['5', 'Normal power', 'قوة طبيعية']
+      ],
+      verify: V(2, 'The six grades agree word for word between StatPearls (Muscle Strength Grading, NBK436008) and the structured manual muscle testing review (PMC10624435). The MRC\u0027s own page (UKRI) confirms the 0 to 5 scale, its 1943 origin and its reuse terms under the Open Government Licence, which are honoured by the attribution in the note.', 'الدرجات الست متفقة حرفيًا بين StatPearls ومراجعة الاختبار العضلي اليدوي المنهجي (PMC10624435). وتؤكد صفحة MRC الرسمية (UKRI) المقياس من 0 إلى 5 وأصله في 1943 وشروط إعادة الاستخدام بموجب رخصة الحكومة المفتوحة، وهي مرعية في الإسناد داخل الملاحظة.'),
+      sources: [
+        { t: 'StatPearls: Muscle Strength Grading', u: 'https://www.ncbi.nlm.nih.gov/books/NBK436008/' },
+        { t: 'Structured Manual Muscle Testing of the Lower Limbs (Cureus 2023)', u: PMC('PMC10624435') },
+        { t: 'MRC Muscle Scale (official, UKRI)', u: 'https://www.ukri.org/councils/mrc/facilities-and-resources/find-an-mrc-facility-or-resource/mrc-muscle-scale/' }
+      ]
+    },
+    {
+      id: 'weiss', region: 'paeds',
+      name: { en: 'Weiss classification (lateral humeral condyle fracture, children)', ar: 'تصنيف فايس (كسر اللقمة الوحشية للعضد عند الأطفال)' },
+      note: { en: 'Adds articular cartilage status (on arthrogram or MRI) to the displacement threshold of the Song classification, measured on an internal oblique view. It predicts complications in surgically treated fractures and guides treatment: type 1 nonoperative, type 2 closed reduction and pinning, type 3 open reduction. Combine with Milch for the fracture line anatomy.',
+              ar: 'يضيف حالة الغضروف المفصلي (بالتصوير المفصلي أو الرنين) إلى عتبة الإزاحة في تصنيف Song، مقاسة في صورة مائلة إنسية للمرفق. يتنبأ بالمضاعفات في الكسور المعالجة جراحيًا ويوجه العلاج: النوع 1 غير جراحي، والنوع 2 رد مغلق وتثبيت بأسلاك، والنوع 3 رد مفتوح. اجمعه مع Milch لتشريح خط الكسر.' },
+      grades: [
+        ['1', 'Displacement under 2 mm with an intact articular surface', 'إزاحة أقل من 2 ملم مع سطح مفصلي سليم'],
+        ['2', 'Displacement of 2 mm or more with an intact articular cartilage', 'إزاحة 2 ملم أو أكثر مع غضروف مفصلي سليم'],
+        ['3', 'Displacement of 2 mm or more with a disrupted articular surface', 'إزاحة 2 ملم أو أكثر مع سطح مفصلي مضطرب']
+      ],
+      verify: V(2, 'The three types agree between Radiopaedia (Weiss classification of lateral humeral condyle fractures, including the internal oblique view and the treatment implications) and the JPOSNA review of pediatric lateral condyle fractures (PMC10296871: type 1 intact surface with less than 2 mm, type 2 intact surface with over 2 mm, type 3 articular incongruity with over 2 mm).', 'الأنواع الثلاثة متفقة بين Radiopaedia (بما فيها الصورة المائلة الإنسية ودلالات العلاج) ومراجعة JPOSNA لكسور اللقمة الوحشية عند الأطفال (PMC10296871).'),
+      sources: [
+        { t: 'Radiopaedia: Weiss classification of lateral humeral condyle fractures', u: 'https://radiopaedia.org/articles/weiss-classification-of-lateral-humeral-condyle-fractures' },
+        { t: 'Pediatric Lateral Humeral Condyle Fractures (JPOSNA 2020 review)', u: PMC('PMC10296871') }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
