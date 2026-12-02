@@ -29,6 +29,15 @@ has(run('abl', { sex: 1, h: 175, w: 80, hi: 40, hf: 30 }), /5\.15 L.*about 1470 
 has(run('abl', { sex: 0, h: 160, w: 60, hi: 38, hf: 30 }), /3\.63 L.*about 853 mL/);
 has(run('abl', { sex: 1, h: 175, w: 80, hi: 30, hf: 40 }), /must be below/);
 has(run('abl', { sex: 1, h: 175, w: 80, hi: 0.4, hf: 0.3 }), /Out of range/, 'fractions refused');
+// Caird: 2 predictors = 62.4%, all 5 = 97.5%
+has(run('caird', { fever: 1, wbc: 1 }), /2 of 5.*62\.4%/);
+has(run('caird', { fever: 1, nwb: 1, wbc: 1, esr: 1, crp: 1 }), /5 of 5.*97\.5%/);
+has(run('caird', {}), /0 of 5.*16\.9%/);
+// Caton-Deschamps: A 45 mm, B 45 mm = 1.00 normal; A 63, B 45 = 1.40 alta
+has(run('catondeschamps', { a: 45, b: 45 }), /1\.00.*normal/);
+has(run('catondeschamps', { a: 63, b: 45 }), /1\.40.*alta/);
+has(run('catondeschamps', { a: 22, b: 45 }), /0\.49.*baja/);
+has(run('catondeschamps', { a: 45, b: 0 }), /positive numbers/, 'zero length refused');
 // Local anaesthetic: 70 kg plain lidocaine 3 mg/kg = 210 mg; 1% = 21 mL
 has(run('lamax', { drug: 1, w: 70, conc: 1 }), /maximum 210 mg \(3 mg\/kg, absolute maximum 300 mg\).*at most 21\.0 mL/);
 has(run('lamax', { drug: 1, w: 120, conc: 1 }), /maximum 300 mg .*capped at the 300 mg/);
@@ -37,6 +46,12 @@ has(run('lamax', { drug: 2, w: 80, conc: 1 }), /maximum 500 mg .*capped at the 5
 has(run('lamax', { drug: 3, w: 70, conc: 0.5 }), /maximum 140 mg \(2 mg\/kg.*at most 28\.0 mL/);
 has(run('lamax', { drug: 3, w: 80, conc: 0.5 }), /maximum 150 mg .*capped at the 150 mg/);
 has(run('lamax', { drug: 3, w: 700, conc: 0.5 }), /Out of range/, 'weight in wrong unit refused');
+has(run('lamax', { drug: 4, w: 60, conc: 0.5 }), /maximum 120 mg \(2 mg\/kg/, 'bupi+adr lower figure');
+has(run('lamax', { drug: 4, w: 60, conc: 0.5 }), /Sources disagree/, 'bupi+adr disagreement stated');
+has(run('lamax', { drug: 5, w: 50, conc: 2 }), /maximum 300 mg \(6 mg\/kg.*at most 15\.0 mL/, 'prilocaine 50 kg');
+has(run('lamax', { drug: 5, w: 80, conc: 2 }), /maximum 400 mg .*capped at the 400 mg/, 'prilocaine cap');
+has(run('lamax', { drug: 6, w: 50, conc: 1 }), /maximum 400 mg \(8 mg\/kg/, 'prilocaine+adr lower figure');
+
 has(run('lamax', { drug: 3, w: 70, conc: 0.5 }), /Check against your local formulary/);
 // Every calculator that gives a clinical number must carry a Check line, and every output has Arabic
 ['crcl', 'lamax'].forEach(id => has(run(id, id === 'lamax' ? { drug: 1, w: 70, conc: 1 } : { sex: 1, age: 60, w: 80, scr: 100 }), /formulary/));

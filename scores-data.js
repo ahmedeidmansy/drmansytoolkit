@@ -318,35 +318,39 @@
   var LA = {
     lido: { name: { en: 'Lidocaine (plain)', ar: 'ليدوكايين (بدون أدرينالين)' }, mgkg: 3, cap: 300, sm: 'Cap 300 mg from the B. Braun SmPC (which allows up to 4.5 mg/kg; the more cautious 3 mg/kg used here is from WFSA and e-safe-anaesthesia).' },
     lidoadr: { name: { en: 'Lidocaine with adrenaline', ar: 'ليدوكايين مع الأدرينالين' }, mgkg: 7, cap: 500, sm: 'Cap 500 mg from two emc SmPCs.' },
-    bupi: { name: { en: 'Bupivacaine (plain)', ar: 'بوبيفاكايين (بدون أدرينالين)' }, mgkg: 2, cap: 150, sm: 'Cap 150 mg from two emc SmPCs.' }
+    bupi: { name: { en: 'Bupivacaine (plain)', ar: 'بوبيفاكايين (بدون أدرينالين)' }, mgkg: 2, cap: 150, sm: 'Cap 150 mg from two emc SmPCs.' },
+    pril: { name: { en: 'Prilocaine (plain)', ar: 'بريلوكايين (بدون أدرينالين)' }, mgkg: 6, cap: 400, sm: '' },
+    priladr: { name: { en: 'Prilocaine with adrenaline', ar: 'بريلوكايين مع الأدرينالين' }, mgkg: 8, cap: 400, sm: 'Sources disagree: WFSA 2007 gives 9 mg/kg and e-safe-anaesthesia 8 mg/kg; the lower figure is shown. ' },
+    bupiadr: { name: { en: 'Bupivacaine with adrenaline', ar: 'بوبيفاكايين مع الأدرينالين' }, mgkg: 2, cap: 150, sm: 'Sources disagree: WFSA 2007 gives 2.5 mg/kg and e-safe-anaesthesia 2 mg/kg; the lower figure is shown. ' }
   };
   var laDef;
   defs.push({
     id: 'lamax', area: 'general', noPoints: true,
     name: { en: 'Local anaesthetic maximum dose by weight', ar: 'الحد الأقصى لجرعة المخدر الموضعي حسب الوزن' },
-    intro: { en: 'Maximum single dose for infiltration, from weight, capped at the SmPC absolute maximum. Drugs where the sources disagree or only one source exists are not offered: see the Not yet verified list.', ar: 'الحد الأقصى للجرعة الواحدة للارتشاح حسب الوزن، مع سقف أقصى مطلق من ملخص خصائص المنتج. الأدوية التي تختلف فيها المصادر أو يتوفر لها مصدر واحد غير معروضة: انظر قائمة "لم يُتحقق منه بعد".' },
+    intro: { en: 'Maximum single dose for infiltration, from weight, capped at the SmPC absolute maximum. Where two sources disagree the lower (safer) figure is shown and the disagreement is stated in the result. Drugs with only one source are not offered: see the Not yet verified list.', ar: 'الحد الأقصى للجرعة الواحدة للارتشاح حسب الوزن، مع سقف أقصى مطلق من ملخص خصائص المنتج. عند اختلاف مصدرين تُعرض القيمة الأدنى (الأكثر أمانًا) مع ذكر الاختلاف في النتيجة. الأدوية ذات المصدر الواحد غير معروضة: انظر قائمة "لم يُتحقق منه بعد".' },
     fields: [
-      { id: 'drug', label: { en: 'Drug', ar: 'الدواء' }, opts: [opt(1, 'Lidocaine (plain)', 'ليدوكايين (بدون أدرينالين)'), opt(2, 'Lidocaine with adrenaline', 'ليدوكايين مع الأدرينالين'), opt(3, 'Bupivacaine (plain)', 'بوبيفاكايين (بدون أدرينالين)')] },
+      { id: 'drug', label: { en: 'Drug', ar: 'الدواء' }, opts: [opt(1, 'Lidocaine (plain)', 'ليدوكايين (بدون أدرينالين)'), opt(2, 'Lidocaine with adrenaline', 'ليدوكايين مع الأدرينالين'), opt(3, 'Bupivacaine (plain)', 'بوبيفاكايين (بدون أدرينالين)'), opt(4, 'Bupivacaine with adrenaline', 'بوبيفاكايين مع الأدرينالين'), opt(5, 'Prilocaine (plain)', 'بريلوكايين (بدون أدرينالين)'), opt(6, 'Prilocaine with adrenaline', 'بريلوكايين مع الأدرينالين')] },
       num('w', 'Weight (kg)', 'الوزن (كغ)', 2, 150),
       { id: 'conc', label: { en: 'Solution strength (for the volume)', ar: 'تركيز المحلول (لحساب الحجم)' }, opts: [opt(0.25, '0.25% (2.5 mg/mL)', '٠٫٢٥٪ (٢٫٥ ملغ/مل)'), opt(0.5, '0.5% (5 mg/mL)', '٠٫٥٪ (٥ ملغ/مل)'), opt(1, '1% (10 mg/mL)', '١٪ (١٠ ملغ/مل)'), opt(2, '2% (20 mg/mL)', '٢٪ (٢٠ ملغ/مل)')] }
     ],
     calc: function (v) {
       if (v.drug === undefined || v.conc === undefined) return null;
       var b = bad(v, laDef); if (b === undefined) return null; if (b) return b;
-      var d = LA[['', 'lido', 'lidoadr', 'bupi'][v.drug]], raw = d.mgkg * v.w, mg = Math.min(raw, d.cap), ml = mg / (v.conc * 10);
+      var d = LA[['', 'lido', 'lidoadr', 'bupi', 'bupiadr', 'pril', 'priladr'][v.drug]], raw = d.mgkg * v.w, mg = Math.min(raw, d.cap), ml = mg / (v.conc * 10);
       var capped = raw > d.cap;
-      return { total: null, text: { en: d.name.en + ': maximum ' + N(mg, 0) + ' mg (' + d.mgkg + ' mg/kg' + (capped ? ', capped at the ' + d.cap + ' mg absolute maximum' : ', absolute maximum ' + d.cap + ' mg') + '). At ' + v.conc + '% that is at most ' + N(ml) + ' mL. Total across all injections including blocks and any infusion. Source date: WFSA 2007, e-safe-anaesthesia, emc SmPCs read 2 Dec 2026. Use ideal body weight in obese patients (SmPC advice for children with high body weight). ' + CHECK.en,
+      return { total: null, text: { en: d.name.en + ': maximum ' + N(mg, 0) + ' mg (' + d.mgkg + ' mg/kg' + (capped ? ', capped at the ' + d.cap + ' mg absolute maximum' : ', absolute maximum ' + d.cap + ' mg') + '). ' + d.sm + 'At ' + v.conc + '% that is at most ' + N(ml) + ' mL. Total across all injections including blocks and any infusion. Source date: WFSA 2007, e-safe-anaesthesia, emc SmPCs read 2 Dec 2026. Use ideal body weight in obese patients (SmPC advice for children with high body weight). ' + CHECK.en,
         ar: d.name.ar + ': الحد الأقصى ' + N(mg, 0) + ' ملغ (' + d.mgkg + ' ملغ/كغ' + (capped ? '، مع سقف مطلق ' + d.cap + ' ملغ' : '، والسقف المطلق ' + d.cap + ' ملغ') + '). بتركيز ' + v.conc + '٪ يعادل ' + N(ml) + ' مل كحد أقصى. المجموع عبر كل الحقن بما فيها الإحصارات وأي تسريب. تاريخ المصادر: WFSA 2007 وe-safe-anaesthesia وملخصات emc بتاريخ ٢ ديسمبر ٢٠٢٦. استخدم الوزن المثالي لدى البدناء (إرشاد ملخص خصائص المنتج للأطفال ذوي الوزن الكبير). ' + CHECK.ar } };
     },
     tests: 'lamax',
-    verify: { level: 2, en: 'Per-kg maxima agree in at least two independent sources for each drug offered: lidocaine plain 3 mg/kg (WFSA Anaesthesia Tutorial 49, e-safe-anaesthesia), lidocaine with adrenaline 7 mg/kg (WFSA, e-safe, emc SmPC), bupivacaine 2 mg/kg (WFSA, e-safe, emc SmPC for children). Absolute caps are from emc SmPCs (500 mg lidocaine with adrenaline; 150 mg bupivacaine; 300 mg plain lidocaine from one SmPC). Sources differ for plain lidocaine (SmPC allows 4.5 mg/kg): the lower value is shown. Prilocaine, ropivacaine, levobupivacaine and bupivacaine with adrenaline are not offered because the sources disagree or are single.', ar: 'الحدود لكل كغ متفقة في مصدرين مستقلين على الأقل لكل دواء معروض: ليدوكايين بدون أدرينالين ٣ ملغ/كغ (WFSA وe-safe-anaesthesia)، ليدوكايين مع أدرينالين ٧ ملغ/كغ (WFSA وe-safe وemc)، بوبيفاكايين ٢ ملغ/كغ (WFSA وe-safe وemc للأطفال). السقوف المطلقة من ملخصات emc (٥٠٠ ملغ ليدوكايين مع أدرينالين؛ ١٥٠ ملغ بوبيفاكايين؛ ٣٠٠ ملغ للليدوكايين العادي من ملخص واحد). تختلف المصادر في الليدوكايين العادي (يسمح الملخص بـ ٤٫٥ ملغ/كغ) فتُعرض القيمة الأدنى. البريلوكايين والروبيفاكايين واللفوبيوبيفاكايين والبوبيفاكايين مع الأدرينالين غير معروضة لأن المصادر تختلف أو مفردة.' },
+    verify: { level: 2, en: 'Per-kg maxima agree in at least two independent sources for each drug offered: lidocaine plain 3 mg/kg (WFSA Anaesthesia Tutorial 49, e-safe-anaesthesia), lidocaine with adrenaline 7 mg/kg (WFSA, e-safe, emc SmPC), bupivacaine 2 mg/kg (WFSA, e-safe, emc SmPC for children). Absolute caps are from emc SmPCs (500 mg lidocaine with adrenaline; 150 mg bupivacaine; 300 mg plain lidocaine from one SmPC). Sources differ for plain lidocaine (SmPC allows 4.5 mg/kg): the lower value is shown. Prilocaine 6 mg/kg agrees between WFSA 2007 and e-safe-anaesthesia, with the 400 mg course cap from the BNF. Prilocaine with adrenaline (WFSA 9 vs e-safe 8 mg/kg) and bupivacaine with adrenaline (WFSA 2.5 vs e-safe 2 mg/kg) are offered at the lower figure with the disagreement stated in the result. Ropivacaine and levobupivacaine are not offered: only WFSA 2007 gives a per-kg figure and it marks both insufficient data; the BNF gives absolute block doses only.', ar: 'الحدود لكل كغ متفقة في مصدرين مستقلين على الأقل لكل دواء معروض: ليدوكايين بدون أدرينالين ٣ ملغ/كغ (WFSA وe-safe-anaesthesia)، ليدوكايين مع أدرينالين ٧ ملغ/كغ (WFSA وe-safe وemc)، بوبيفاكايين ٢ ملغ/كغ (WFSA وe-safe وemc للأطفال). السقوف المطلقة من ملخصات emc (٥٠٠ ملغ ليدوكايين مع أدرينالين؛ ١٥٠ ملغ بوبيفاكايين؛ ٣٠٠ ملغ للليدوكايين العادي من ملخص واحد). تختلف المصادر في الليدوكايين العادي (يسمح الملخص بـ ٤٫٥ ملغ/كغ) فتُعرض القيمة الأدنى. بريلوكايين ٦ ملغ/كغ متفق بين WFSA 2007 وe-safe-anaesthesia مع سقف ٤٠٠ ملغ للمسار من BNF. البريلوكايين مع الأدرينالين (٩ مقابل ٨ ملغ/كغ) والبوبيفاكايين مع الأدرينالين (٢٫٥ مقابل ٢ ملغ/كغ) معروضان بالقيمة الأدنى مع ذكر الاختلاف في النتيجة. الروبيفاكايين واللفوبيوبيفاكايين غير معروضين: WFSA 2007 وحده يعطي قيمة لكل كغ ويصفها بأنها بيانات غير كافية، وBNF يعطي جرعات مطلقة للإحصار فقط.' },
     sources: [
       { t: 'WFSA Anaesthesia Tutorial of the Week 49: Pharmacology for regional anaesthesia (2007)', u: 'https://resources.wfsahq.org/wp-content/uploads/049_english-1.pdf' },
       { t: 'e-safe-anaesthesia (e-LfH): maximum safe dose of local anaesthetic drugs', u: 'https://e-safe-anaesthesia.org/sessions/09_07/d/ELFH_Session/1308/tab_1485.html' },
       { t: 'emc SmPC: Lidocaine 1% with adrenaline 1:200,000', u: 'https://www.medicines.org.uk/emc/product/2397/smpc' },
       { t: 'emc SmPC: Lidocaine injection BP 2% (B. Braun)', u: 'https://www.medicines.org.uk/emc/product/15150/smpc' },
       { t: 'emc SmPC: Bupivacaine 0.5% (glass ampoules)', u: 'https://www.medicines.org.uk/emc/product/5763/smpc' },
-      { t: 'emc SmPC: Bupivacaine 0.5% w/v solution for injection', u: 'https://www.medicines.org.uk/emc/product/13991/smpc' }
+      { t: 'emc SmPC: Bupivacaine 0.5% w/v solution for injection', u: 'https://www.medicines.org.uk/emc/product/13991/smpc' },
+      { t: 'BNF (NICE): Prilocaine hydrochloride - maximum 400 mg per course', u: 'https://bnf.nice.org.uk/drugs/prilocaine-hydrochloride/' }
     ]
   }); laDef = defs[defs.length - 1]; prep(laDef);
 
@@ -897,12 +901,57 @@
       { t: 'Dawson J et al. J Bone Joint Surg Br 1998;80(1):63-9 (original instrument)', u: 'https://goravdatta.com/oxford-knee-score/' }
     ]
   });
+  defs.push({
+    id: 'caird', area: 'paeds',
+    name: { en: 'Caird modified Kocher criteria (septic arthritis vs transient synovitis of the hip)', ar: 'معايير Kocher المعدّلة من Caird (التهاب المفصل الإنتاني مقابل التهاب الزليل العابر في الورك)' },
+    intro: { en: 'In a child with an irritable hip, tick each predictor present. Caird et al. (JBJS 2006) added CRP as a fifth predictor to the four Kocher criteria and validated them prospectively in children who underwent hip aspiration. The probability shown is from that study cohort; it is an estimate, not a diagnosis, and these predictors do not reliably apply to other joints.', ar: 'في طفل مصاب بورك متهيج، علّم كل عامل تنبؤ موجود. أضاف Caird وآخرون (JBJS 2006) البروتين التفاعلي C كعامل خامس إلى معايير Kocher الأربعة وتحققوا منها مستقبليًا في أطفال خضعوا لبزل الورك. الاحتمال المعروض من تلك المجموعة الدراسية؛ وهو تقدير لا تشخيص، وهذه العوامل لا تنطبق بموثوقية على المفاصل الأخرى.' },
+    fields: [
+      chk('fever', 1, 'Fever over 38.5 C', 'حمى فوق ٣٨٫٥ درجة'),
+      chk('nwb', 1, 'Not bearing weight on the affected side', 'عدم التحميل على الطرف المصاب'),
+      chk('wbc', 1, 'Serum white cell count over 12,000 cells/microL', 'تعداد كريات الدم البيضاء فوق ١٢٠٠٠ خلية/ميكرولتر'),
+      chk('esr', 1, 'ESR 40 mm/hr or more', 'سرعة التثفل ٤٠ ملم/ساعة أو أكثر'),
+      chk('crp', 1, 'CRP over 2 mg/dL (20 mg/L)', 'البروتين التفاعلي C فوق ٢ ملغ/ديسيلتر (٢٠ ملغ/لتر)')
+    ],
+    calc: function (v) {
+      var n = (v.fever ? 1 : 0) + (v.nwb ? 1 : 0) + (v.wbc ? 1 : 0) + (v.esr ? 1 : 0) + (v.crp ? 1 : 0);
+      var p = [16.9, 36.7, 62.4, 82.6, 93.1, 97.5][n];
+      return { total: null, text: { en: n + ' of 5 predictors present: predicted probability of septic arthritis about ' + p + '% in the Caird 2006 cohort. A low probability does not exclude septic arthritis; the decision to aspirate is clinical.', ar: n + ' من ٥ عوامل موجودة: الاحتمال المتوقع لالتهاب المفصل الإنتاني نحو ' + p + '٪ في مجموعة Caird 2006. الاحتمال المنخفض لا يستبعد التهاب المفصل الإنتاني؛ وقرار البزل سريري.' } };
+    },
+    verify: { level: 2,
+      en: 'The five predictors and the full probability table (16.9, 36.7, 62.4, 82.6, 93.1, 97.5 percent for 0 to 5 predictors) agree between the Children\'s Hospital of Philadelphia infectious arthritis pathway and the UCSF infectious diseases programme Kocher/Caird page; both cite Caird et al., J Bone Joint Surg Am 2006. The four-predictor Kocher criteria are a separate calculator on this site.',
+      ar: 'العوامل الخمسة وجدول الاحتمالات الكامل (١٦٫٩ و٣٦٫٧ و٦٢٫٤ و٨٢٫٦ و٩٣٫١ و٩٧٫٥ بالمئة لعدد ٠ إلى ٥ من العوامل) متفقان بين مسار مستشفى فيلادلفيا للأطفال لالتهاب المفاصل العدوائي وصفحة برنامج UCSF للأمراض المعدية عن Kocher/Caird؛ وكلاهما يستشهد بـ Caird وآخرين J Bone Joint Surg Am 2006. معايير Kocher بأربعة عوامل حاسبة منفصلة في هذا الموقع.' },
+    sources: [
+      { t: 'CHOP Clinical Pathway: Infectious arthritis - Kocher/Caird criteria', u: 'https://www.chop.edu/clinical-pathway/infectious-arthritis-kocher-caird-criteria' },
+      { t: 'UCSF Infectious Diseases Management Program: Pediatric Kocher criteria for hip (Caird table)', u: 'https://idmp.ucsf.edu/kocher-criteria-hip' }
+    ]
+  });
+  defs.push({
+    id: 'catondeschamps', area: 'knee', noPoints: true,
+    name: { en: 'Caton-Deschamps index (patellar height)', ar: 'مؤشر Caton-Deschamps (ارتفاع الرضفة)' },
+    intro: { en: 'Patellar height on a lateral knee radiograph with the knee flexed 20 to 30 degrees. A is the distance from the inferior border of the patellar articular surface to the anterior angle of the tibial plateau; B is the length of the patellar articular surface. The index is A divided by B.', ar: 'ارتفاع الرضفة على أشعة جانبية للركبة بثنية ٢٠ إلى ٣٠ درجة. A هي المسافة من الحد السفلي للسطح المفصلي للرضفة إلى الزاوية الأمامية لهضبة الظنبوب؛ وB هو طول السطح المفصلي للرضفة. المؤشر هو A مقسومًا على B.' },
+    fields: [
+      num('a', 'A: inferior patellar articular surface to anterior tibial plateau angle (mm)', 'A: من الحد السفلي لسطح الرضفة المفصلي إلى زاوية الهضبة الظنبوبية الأمامية (ملم)', 1, 200),
+      num('b', 'B: length of the patellar articular surface (mm)', 'B: طول السطح المفصلي للرضفة (ملم)', 1, 100)
+    ],
+    calc: function (v) {
+      var a = Number(v.a), b = Number(v.b);
+      if (isNaN(a) || isNaN(b) || a <= 0 || b <= 0) return { total: null, text: { en: 'Both distances must be positive numbers of millimetres. No index shown.', ar: 'يجب أن تكون المسافتان رقمين موجبين بالمليمتر. لا يظهر مؤشر.' } };
+      var r = Math.round((a / b) * 100) / 100;
+      var band = r > 1.3 ? { en: 'over 1.3: patella alta', ar: 'أكثر من ١٫٣: رضفة عالية (alta)' }
+        : r < 0.6 ? { en: 'under 0.6: patella baja', ar: 'أقل من ٠٫٦: رضفة منخفضة (baja)' }
+        : { en: '0.6 to 1.3: normal patellar height', ar: '٠٫٦ إلى ١٫٣: ارتفاع رضفة طبيعي' };
+      return { total: r, text: { en: 'Caton-Deschamps index ' + r.toFixed(2) + ' (' + band.en + '). In children an age correction applies because patellar ossification starts proximally.', ar: 'مؤشر Caton-Deschamps ' + r.toFixed(2) + ' (' + band.ar + '). عند الأطفال يُطبق تصحيح للعمر لأن تعظم الرضفة يبدأ من جهته الدانية.' } };
+    },
+    verify: { level: 2,
+      en: 'The normal range 0.6 to 1.3, patella alta over 1.3 and patella baja under 0.6 agree between Radiopaedia (Caton-Deschamps index) and StatPearls (Patellar Instability), including the landmark definitions. An earlier draft source listing alta at 1.2 was not used because these two sources agree at 1.3.',
+      ar: 'النطاق الطبيعي ٠٫٦ إلى ١٫٣ والرضفة العالية فوق ١٫٣ والمنخفضة تحت ٠٫٦ متفقة بين Radiopaedia وStatPearls، بما في ذلك تعريفات المعالم. لم يُستخدم مصدر سابق يذكر العالية عند ١٫٢ لأن هذين المصدرين متفقان على ١٫٣.' },
+    sources: [
+      { t: 'Radiopaedia: Caton-Deschamps index (knee)', u: 'https://radiopaedia.org/articles/caton-deschamps-index-knee' },
+      { t: 'StatPearls: Patellar Instability', u: 'https://www.ncbi.nlm.nih.gov/books/NBK482427/' }
+    ]
+  });
   S.pending = [
-    { name: { en: 'Caton-Deschamps index (patella height)', ar: 'مؤشر Caton-Deschamps (ارتفاع الرضفة)' },
-      note: { en: 'Published cut-offs conflict between sources (0.6 to 1.3 normal in one, alta at 1.2 or more in another); original paper not opened.', ar: 'الحدود المنشورة متضاربة بين المصادر (طبيعي ٠٫٦ إلى ١٫٣ في أحدها والعالية ١٫٢ أو أكثر في آخر)؛ لم تُفتح الورقة الأصلية.' } },
-    { name: { en: 'Caird modified Kocher criteria (five predictors, with CRP)', ar: 'معايير Kocher المعدّلة من Caird (خمسة عوامل مع CRP)' },
-      note: { en: 'Published probabilities disagree: a children\'s hospital pathway table lists 93.1% for the top row and a review and a PMC update list 98% when all five are present. The original paper (JBJS 2006) was not opened. Kocher with four predictors is live.', ar: 'الاحتمالات المنشورة متضاربة: جدول مسار مستشفى أطفال يذكر ٩٣٫١٪ لأعلى صف، ومراجعة وتحديث في PMC يذكران ٩٨٪ عند وجود العوامل الخمسة. لم تُفتح الورقة الأصلية (JBJS 2006). معايير Kocher بأربعة عوامل معروضة.' } },
-    { name: { en: 'Local anaesthetic maximum dose: prilocaine, ropivacaine, levobupivacaine, bupivacaine with adrenaline', ar: 'الجرعة القصوى للمخدر الموضعي: بريلوكايين، روبيفاكايين، ليفوبيوبيفاكايين، بوبيفاكايين مع أدرينالين' },
-      note: { en: 'Sources disagree (prilocaine with adrenaline 9 vs 8 mg/kg; bupivacaine with adrenaline 2.5 vs 2 mg/kg) or only one source gives a figure (ropivacaine, levobupivacaine).', ar: 'المصادر تختلف (بريلوكايين مع أدرينالين ٩ مقابل ٨ ملغ/كغ؛ بوبيفاكايين مع أدرينالين ٢٫٥ مقابل ٢) أو يوجد مصدر واحد فقط (روبيفاكايين، ليفوبيوبيفاكايين).' } }
+    { name: { en: 'Local anaesthetic maximum dose: ropivacaine, levobupivacaine', ar: 'الجرعة القصوى للمخدر الموضعي: روبيفاكايين، ليفوبيوبيفاكايين' },
+      note: { en: 'Only one source gives a per-kg figure (WFSA 2007: ropivacaine 3 to 4 mg/kg, levobupivacaine 2.5 to 3 mg/kg) and it marks both as insufficient data. The BNF gives absolute block doses only, so a second agreeing per-kg source is still needed.', ar: 'مصدر واحد فقط يعطي قيمة لكل كغ (WFSA 2007: روبيفاكايين ٣ إلى ٤ ملغ/كغ، وليفوبيوبيفاكايين ٢٫٥ إلى ٣ ملغ/كغ) ويصف كليهما بأنها بيانات غير كافية. وBNF يعطي جرعات مطلقة للإحصار فقط، لذا ما زال يلزم مصدر ثانٍ متفق لكل كغ.' } }
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
