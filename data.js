@@ -1512,6 +1512,23 @@
         { t: 'Vandergugten et al. Acta Orthop Belg (Severin classification table)', u: 'http://actaorthopaedica.be/assets/2457/16-Vandergugten.pdf' }
       ]
     },
+    {
+      id: 'kalamchi', region: 'paeds',
+      name: { en: 'Kalamchi and MacEwen classification (avascular necrosis after DDH treatment)', ar: 'تصنيف كالامتشي وماكوين (النخر اللاوعائي بعد علاج خلل التنسج الوركي)' },
+      note: { en: 'Grades AVN of the femoral head after treatment of developmental dysplasia by where the damage sits: the ossific nucleus alone (I), the lateral physis (II), the central physis (III), or the whole head and physis (IV). Physeal involvement drives the late deformity: lateral damage tends to valgus, central damage to a short neck with trochanteric overgrowth and limb length difference, and total damage to the worst outcome. Bucholz-Ogden and Kruczynski are alternatives.',
+              ar: 'يدرج النخر اللاوعائي لرأس الفخذ بعد علاج خلل التنسج الوركي بحسب موضع الضرر: النوية العظمية وحدها (I)، أو الصفيحة النموية الوحشية (II)، أو المركزية (III)، أو الرأس والصفيحة كاملين (IV). إصابة الصفيحة النموية هي ما يقود التشوه المتأخر: الضرر الوحشي يميل إلى الرَوَح، والمركزي إلى عنق قصير مع فرط نمو المدور الأكبر وتفاوت طول الطرف، والضرر الكلي إلى أسوأ نتيجة. Bucholz-Ogden وKruczynski بدائل.' },
+      grades: [
+        ['I', 'Changes in the ossific nucleus only: delayed appearance or mottling; usually regains a spherical shape; occasional coxa magna; best prognosis', 'تغيرات في النوية العظمية فقط: تأخر الظهور أو تنقّع؛ تستعيد الشكل الكروي عادة؛ وأحيانًا coxa magna؛ وأفضل إنذار'],
+        ['II', 'Ossific nucleus changes plus lateral physeal damage (lateral ossification, irregularity or bridging, notching, lateral metaphyseal defect); valgus deformity develops by about age ten', 'تغيرات النوية مع ضرر وحشي في الصفيحة النموية (تعظم وحشي أو عدم انتظام أو جسور أو تنتوء أو عيب مشاشي وحشي)؛ ويتطور تشوه رَوَحي نحو سن العاشرة'],
+        ['III', 'Ossific nucleus changes plus central physeal damage; short femoral neck without varus or valgus, relative overgrowth of the greater trochanter and limb length discrepancy', 'تغيرات النوية مع ضرر مركزي في الصفيحة النموية؛ وعنق فخذ قصير دون رَوَح أو حَدَب، مع فرط نمو نسبي للمدور الأكبر وتفاوت طول الطرف'],
+        ['IV', 'Total damage to the femoral head and physis: early irregular head with varus, flattening and coxa magna; trochanteric overgrowth, limb length discrepancy and early arthritis', 'ضرر كامل في رأس الفخذ والصفيحة النموية: رأس غير منتظم مبكر مع حَدَب وتسطح وcoxa magna؛ وفرط نمو المدور وتفاوت الطول وخشونة مبكرة']
+      ],
+      verify: V(2, 'The four groups agree between Table 4 of the University of Pennsylvania Orthopaedic Journal review of AVN in DDH and the AIDI (Alfred I duPont) gait laboratory page, including the lateral-versus-central physeal split and the total-damage group IV.', 'المجموعات الأربع متفقة بين الجدول 4 من مراجعة University of Pennsylvania Orthopaedic Journal للنخر اللاوعائي في خلل التنسج الوركي وصفحة مختبر المشية في AIDI، بما في ذلك الفصل الوحشي مقابل المركزي والمجموعة IV للضرر الكلي.'),
+      sources: [
+        { t: 'A Review of Avascular Necrosis in Developmental Dysplasia of the Hip (Univ Penn Orthop J, Table 4)', u: 'https://www.upoj.org/wp-content/uploads/v13/v13_07.pdf' },
+        { t: 'AIDI: Avascular Necrosis and Growth Arrest after DDH', u: 'http://gait.aidi.udel.edu/educate/avn.htm' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
