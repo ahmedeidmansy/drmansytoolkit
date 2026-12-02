@@ -1344,6 +1344,60 @@
         { t: 'StatPearls: Terrible triad of the elbow (NBK589675), coronoid subclassification', u: 'https://www.ncbi.nlm.nih.gov/books/NBK589675/' }
       ]
     },
+    {
+      id: 'berndtharty', region: 'ankle',
+      name: { en: 'Berndt and Harty classification (osteochondral lesion of the talus)', ar: 'تصنيف بيرنت وهارتي (الآفة العظمية الغضروفية في عظمة القحب)' },
+      note: { en: 'Plain-radiograph staging from 1959; stage V was added by Loomer et al. (1993) for a lesion with a subchondral cyst (CT-based). MRI- and arthroscopy-based systems (Anderson, Hepple, Ferkel) exist and MRI correlates better with arthroscopic findings.',
+              ar: 'تدريج على الأشعة السينية البسيطة منذ ١٩٥٩؛ وأضيفت المرحلة V بواسطة Loomer وآخرين (١٩٩٣) لآفة مع كيس تحت الغضروف (بناءً على المقطعية). توجد أنظمة قائمة على الرنين والتنظير (Anderson وHepple وFerkel) والرنين يتطابق أكثر مع نتائج التنظير.' },
+      grades: [
+        ['I', 'Subchondral impaction (compression) fracture with intact cartilage', 'كسر انضغاطي تحت الغضروف مع غضروف سليم'],
+        ['II', 'Partially detached osteochondral fragment', 'جزء عظمي غضروفي منفصل جزئيًا'],
+        ['III', 'Completely detached osteochondral fragment, not displaced', 'جزء عظمي غضروفي منفصل تمامًا دون إزاحة'],
+        ['IV', 'Detached and displaced osteochondral fragment', 'جزء عظمي غضروفي منفصل ومزاح'],
+        ['V', 'Stage III lesion with a subchondral cyst (Loomer modification, CT-based)', 'آفة المرحلة III مع كيس تحت الغضروف (تعديل Loomer، قائم على المقطعية)']
+      ],
+      verify: V(2, 'Stages I to IV agree between Radiopaedia (Berndt and Harty classification of talar osteochondral lesions) and the PMC review table of the Berndt and Harty radiographic classification. Stage V (subchondral cyst, Loomer 1993 modification) is stated by Radiopaedia; the PMC review notes cyst-based stages in the MRI systems (Anderson 2a, Hepple V).', 'المراحل I إلى IV متفقة بين Radiopaedia وجدول مراجعة PMC لتصنيف بيرنت وهارتي الشعاعي. المرحلة V (كيس تحت الغضروف، تعديل Loomer ١٩٩٣) مذكورة في Radiopaedia؛ وتذكر مراجعة PMC مراحل الأكياس في أنظمة الرنين.'),
+      sources: [
+        { t: 'Radiopaedia: Berndt and Harty classification of talar osteochondral lesions', u: 'https://radiopaedia.org/articles/berndt-and-harty-classification-of-talar-osteochondral-lesions' },
+        { t: 'Current treatment concepts for osteochondral lesions of the talus (World J Orthop 2021, Tables 1-3)', u: PMC('PMC8323653') }
+      ]
+    },
+    {
+      id: 'arco', region: 'hip',
+      name: { en: 'ARCO classification, 2019 revision (osteonecrosis of the femoral head)', ar: 'تصنيف ARCO بمراجعة ٢٠١٩ (تنخر رأس عظمة الفخذ)' },
+      note: { en: 'The 2019 revision removed stage 0 and subclassifications of lesion size and location. Stages I and II are pre-collapse; stage III marks subchondral or necrotic fracture (head depression 2 mm or less is IIIA, more than 2 mm is IIIB); stage IV adds acetabular osteoarthritis. A separate 2021 ARCO system classifies lesion size and location on CT.',
+              ar: 'ألغت مراجعة ٢٠١٩ المرحلة 0 والتقسيمات الفرعية لحجم الآفة وموقعها. المرحلتان I وII قبل الانهيار؛ والمرحلة III تعني كسرًا تحت الغضروف أو في الجزء المنخر (انخساف الرأس ٢ مم أو أقل IIIA وأكثر من ٢ مم IIIB)؛ والمرحلة IV تضيف خشونة الحُق. يوجد نظام ARCO منفصل من ٢٠٢١ لحجم الآفة وموقعها على المقطعية.' },
+      grades: [
+        ['I', 'Normal radiograph; abnormal bone scan or MRI (typically a low-signal band on T1)', 'أشعة سينية طبيعية؛ مسح عظمي أو رنين غير طبيعي (عادة شريط منخفض الإشارة في T1)'],
+        ['II', 'Abnormal radiograph (sclerosis, cystic or osteolytic change, focal osteoporosis) without subchondral or necrotic fracture and without head flattening', 'أشعة غير طبيعية (تصلب أو تغير كيسي أو حل عظمي أو هشاشة بؤرية) دون كسر تحت الغضروف أو في المنخر ودون تسطح الرأس'],
+        ['IIIA', 'Subchondral or necrotic fracture with femoral head depression of 2 mm or less (early)', 'كسر تحت الغضروف أو في المنخر مع انخساف رأس الفخذ ٢ مم أو أقل (مبكر)'],
+        ['IIIB', 'Subchondral or necrotic fracture with femoral head depression of more than 2 mm (late)', 'كسر تحت الغضروف أو في المنخر مع انخساف رأس الفخذ أكثر من ٢ مم (متأخر)'],
+        ['IV', 'Osteoarthritis: joint space narrowing and degenerative acetabular change', 'خشونة: تضيق المسافة المفصلية وتغيرات تنكسية في الحُق']
+      ],
+      verify: V(2, 'The 2019 revised stages agree between Radiopaedia (ARCO classification of femoral head osteonecrosis) and Table II of the JBJS review "Nontraumatic Osteonecrosis of the Femoral Head: Where Do We Stand Today?" (PMC), including the 2 mm split of stage III and stage IV acetabular involvement.', 'مراحل مراجعة ٢٠١٩ متفقة بين Radiopaedia والجدول II من مراجعة JBJS لتنخر رأس الفخذ غير الرضي، بما في ذلك فصل المرحلة III عند ٢ مم وإشراك الحُق في المرحلة IV.'),
+      sources: [
+        { t: 'Radiopaedia: ARCO classification of femoral head osteonecrosis', u: 'https://radiopaedia.org/articles/arco-classification-of-femoral-head-osteonecrosis' },
+        { t: 'Nontraumatic Osteonecrosis of the Femoral Head: Where Do We Stand Today? JBJS 2020 (Table II)', u: PMC('PMC7508290') }
+      ]
+    },
+    {
+      id: 'leddypacker', region: 'upper',
+      name: { en: 'Leddy and Packer classification (jersey finger, FDP avulsion)', ar: 'تصنيف ليدي وباكر (إصبع الجيرسي، اقتلاع الوتر السطحي العميق FDP)' },
+      note: { en: 'Based on the level of tendon retraction and presence of fracture. The original 1977 paper described three types; type IV (Robins and Dobyns) and type V (Al-Qattan) were added later. Type I retracts into the palm and loses its blood supply from both vincula, so it needs repair within about 7 to 10 days.',
+              ar: 'قائم على مستوى ارتداد الوتر ووجود كسر. وصفت الورقة الأصلية عام ١٩٧٧ ثلاثة أنواع؛ وأضيف النوع IV (Robins وDobyns) والنوع V (Al-Qattan) لاحقًا. النوع I يرتد إلى الراحة ويفقد ترويته من الحبلين الوعائيين، لذا يحتاج إصلاحًا خلال نحو ٧ إلى ١٠ أيام.' },
+      grades: [
+        ['I', 'Tendon avulsed without fracture and retracted to the palm; both vincula ruptured', 'اقتلاع الوتر دون كسر مع ارتداده إلى الراحة؛ وتمزق الحبلين الوعائيين'],
+        ['II', 'Tendon retracts to the PIP joint level (held at the A2 pulley); a small bony avulsion may be present; long vinculum intact', 'ارتداد الوتر إلى مستوى المفصل بين السلاميات الداني (محجوز عند البكرة A2)؛ وقد يوجد اقتلاع عظمي صغير؛ والحبل الوعائي الطويل سليم'],
+        ['III', 'Large avulsion fracture limits retraction to the DIP joint (fragment caught at the A4 pulley)', 'كسر اقتلاعي كبير يحد الارتداد عند المفصل بين السلاميات القاصي (الجزء محجوز عند البكرة A4)'],
+        ['IV', 'Double avulsion: bony fragment at the DIP joint plus tendon avulsed from the fragment, retracting to the palm', 'اقتلاع مزدوج: جزء عظمي عند المفصل القاصي مع اقتلاع الوتر من الجزء وارتداده إلى الراحة'],
+        ['V', 'Bony avulsion with additional fracture of the distal phalanx (Va extra-articular, Vb intra-articular)', 'اقتلاع عظمي مع كسر إضافي في السلامى القاصية (Va خارج المفصل، Vb داخل المفصل)']
+      ],
+      verify: V(2, 'Types I to V agree between Radiopaedia (Leddy and Packer classification of jersey finger injuries) and Hand Surgery Resource (flexor tendon avulsion), including the retraction levels, the A2 and A4 pulley anatomy, and the Va/Vb split.', 'الأنواع I إلى V متفقة بين Radiopaedia وHand Surgery Resource، بما في ذلك مستويات الارتداد وتشريح البكرتين A2 وA4 والتقسيم Va/Vb.'),
+      sources: [
+        { t: 'Radiopaedia: Leddy and Packer classification of jersey finger injuries', u: 'https://radiopaedia.org/articles/leddy-and-packer-classification-of-jersey-finger-injuries' },
+        { t: 'Hand Surgery Resource: Flexor tendon avulsion (jersey finger)', u: 'https://www.handsurgeryresource.net/flexor-tendon-avulsion' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
