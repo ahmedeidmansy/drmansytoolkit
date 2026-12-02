@@ -647,6 +647,72 @@
         { t: 'Galeazzi fracture dislocations: an illustrated review (PMC7444983)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7444983/' },
         { t: 'Rettig ME, Raskin KB. Galeazzi fracture-dislocation: a new treatment-oriented classification. J Hand Surg Am 2001', u: 'https://pubmed.ncbi.nlm.nih.gov/11279568/' }
       ]
+    },
+    {
+      id: 'meyerding', region: 'spine',
+      name: { en: 'Meyerding classification (spondylolisthesis)', ar: 'تصنيف ميرديك (الانزلاق الفقاري)' },
+      note: { en: 'Percentage of slip of one vertebral body on the one below, measured on a standing neutral lateral radiograph. Grades I and II are called low grade, III to V high grade. Grade alone has limited prognostic value.', ar: 'نسبة انزلاق الفقرة على التي تحتها، تُقاس على صورة جانبية واقفة محايدة. الدرجتان I وII منخفضتا الدرجة، و III إلى V عاليتها. الدرجة وحدها قيمتها التنبؤية محدودة.' },
+      grades: [
+        ['I', '0 to 25% slip', 'انزلاق ٠ إلى ٢٥٪'],
+        ['II', '25 to 50% slip', 'انزلاق ٢٥ إلى ٥٠٪'],
+        ['III', '50 to 75% slip', 'انزلاق ٥٠ إلى ٧٥٪'],
+        ['IV', '75 to 100% slip', 'انزلاق ٧٥ إلى ١٠٠٪'],
+        ['V', 'Over 100% (spondyloptosis)', 'أكثر من ١٠٠٪ (سقوط الفقرة)']
+      ],
+      verify: V(2, 'Two sources agree: Classifications in Brief (Clin Orthop Relat Res, PMC7170696) and Radiopaedia. Radiopaedia writes the boundaries as 0-25, 26-50, 51-75, 76-100; the paper writes 0-25, 25-50 and so on. Original: Meyerding, Surg Gynecol Obstet 1932.', 'مصدران متفقان: Classifications in Brief وRadiopaedia. يكتب Radiopaedia الحدود ٠-٢٥ و٢٦-٥٠ و٥١-٧٥ و٧٦-١٠٠ بينما الورقة ٠-٢٥ و٢٥-٥٠ وهكذا. الأصل: Meyerding 1932.'),
+      sources: [
+        { t: 'Classification in Brief: The Meyerding classification system of spondylolisthesis. Clin Orthop Relat Res 2020', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7170696/' },
+        { t: 'Radiopaedia: Meyerding classification of spondylolisthesis', u: 'https://radiopaedia.org/articles/meyerding-classification-of-spondylolisthesis' }
+      ]
+    },
+    {
+      id: 'pfirrmann', region: 'spine',
+      name: { en: 'Pfirrmann grading (lumbar disc degeneration on MRI)', ar: 'تصنيف فيرمان (تنكس القرص القطني بالرنين)' },
+      note: { en: 'Graded on T2-weighted sagittal MRI by disc signal, structure and height.', ar: 'يُقيَّم على الرنين المغناطيسي T2 السهمي حسب إشارة القرص وبنيته وارتفاعه.' },
+      grades: [
+        ['I', 'Homogeneous, bright hyperintense signal, normal disc height', 'متجانس، إشارة ساطعة عالية، ارتفاع القرص طبيعي'],
+        ['II', 'Inhomogeneous but keeps the hyperintense white signal; normal height', 'غير متجانس مع بقاء الإشارة العالية البيضاء؛ الارتفاع طبيعي'],
+        ['III', 'Inhomogeneous, intermediate grey signal; height normal or slightly decreased', 'غير متجانس، إشارة رمادية متوسطة؛ الارتفاع طبيعي أو منخفض قليلًا'],
+        ['IV', 'Inhomogeneous, hypointense dark grey signal; height slightly to moderately decreased', 'غير متجانس، إشارة رمادية داكنة منخفضة؛ الارتفاع منخفض قليلًا إلى متوسطًا'],
+        ['V', 'Inhomogeneous, hypointense black signal (height description not read in the sources used)', 'غير متجانس، إشارة سوداء منخفضة (لم يُقرأ وصف الارتفاع في المصادر المستخدمة)']
+      ],
+      verify: V(2, 'Two sources agree on the five grades: Radiopaedia and a PMC imaging review (PMC8297484) that reproduces the grade table. Original: Pfirrmann et al., Spine 2001;26:1873 (PubMed abstract found, not read for the grade wording). The nucleus-annulus distinction column of the original table is not shown.', 'مصدران متفقان على الدرجات الخمس: Radiopaedia ومراجعة PMC. الأصل: Pfirrmann وآخرون Spine 2001 (وُجد الملخص ولم يُقرأ لصياغة الدرجات). عمود تمييز النواة والحلقة غير معروض.'),
+      sources: [
+        { t: 'Radiopaedia: Pfirrmann grading system (spine)', u: 'https://radiopaedia.org/articles/pfirrmann-grading-system-spine' },
+        { t: 'Imaging features of the aging spine (PMC8297484)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8297484/' },
+        { t: 'Pfirrmann CW et al. Magnetic resonance classification of lumbar intervertebral disc degeneration. Spine 2001;26:1873-1878', u: 'https://pubmed.ncbi.nlm.nih.gov/11568697/' }
+      ]
+    },
+    {
+      id: 'modic', region: 'spine',
+      name: { en: 'Modic classification (vertebral endplate changes on MRI)', ar: 'تصنيف موديك (تغيرات الصفيحة النهائية بالرنين)' },
+      note: { en: 'Signal changes in the bone marrow next to a degenerate endplate, in chronic low back pain. Type 1 has been discussed as possibly linked to low-grade infection; that link is not settled.', ar: 'تغيرات إشارة في نقي العظم بجوار صفيحة نهائية متنكسة، في ألم أسفل الظهر المزمن. نوقش ارتباط النوع 1 بعدوى خفيفة ولم يُحسم.' },
+      grades: [
+        ['1', 'Bone marrow oedema and inflammation: T1 low signal, T2 high signal, may enhance with gadolinium', 'وذمة والتهاب في نقي العظم: إشارة T1 منخفضة وT2 عالية، وقد يتعزز بالغادولينيوم'],
+        ['2', 'Marrow conversion to fat (yellow marrow): T1 high signal, T2 iso to high signal', 'تحول النقي إلى دهني (أصفر): إشارة T1 عالية وT2 متساوية إلى عالية'],
+        ['3', 'Subchondral sclerosis: low signal on T1 (and low on T2)', 'تصلب تحت الغضروف: إشارة منخفضة على T1 (ومنخفضة على T2)']
+      ],
+      verify: V(1, 'Type signals read from Radiopaedia. A PMC consensus paper on measuring Modic changes (PMC7205555) describes the inflammatory and fatty types in the text read but not the three-type table, so this stays single source. The T2 signal of type 3 is the standard teaching and was not visible in the extracted text.', 'إشارات الأنواع من Radiopaedia. ورقة إجماع PMC تصف النوعين الالتهابي والدهني في النص المقروء دون جدول الأنواع الثلاثة، فيبقى مصدرًا واحدًا. إشارة T2 للنوع 3 هي المعتمدة تعليميًا ولم تظهر في النص المستخرج.'),
+      sources: [
+        { t: 'Radiopaedia: Modic type endplate changes', u: 'https://radiopaedia.org/articles/modic-type-endplate-changes' },
+        { t: 'Measuring and reporting of vertebral endplate bone marrow lesions on MRI (Modic changes), ISSLS recommendations (PMC7205555)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7205555/' }
+      ]
+    },
+    {
+      id: 'crowe', region: 'hip',
+      name: { en: 'Crowe classification (developmental dysplasia of the hip, for arthroplasty)', ar: 'تصنيف كرو (خلل تنسج الورك، لتبديل المفصل)' },
+      note: { en: 'Measured on an AP pelvis radiograph: how far the femoral head has subluxed (or risen) relative to the height of the pelvis, using the teardrop reference line.', ar: 'يُقاس على صورة الحوض الأمامية الخلفية: مدى تحرك رأس الفخذ (أو ارتفاعه) نسبة إلى ارتفاع الحوض باستخدام خط مرجعي عند القطرة الدمعية.' },
+      grades: [
+        ['I', 'Subluxation under 50%, or proximal migration under 0.1 of pelvic height ratio (under 10%)', 'تحرك أقل من ٥٠٪ أو ارتفاع أقل من ١٠٪ من ارتفاع الحوض'],
+        ['II', 'Subluxation 50 to 75%, or proximal migration 10 to 15% of pelvic height', 'تحرك ٥٠ إلى ٧٥٪ أو ارتفاع ١٠ إلى ١٥٪ من ارتفاع الحوض'],
+        ['III', 'Subluxation 75 to 100%, or proximal migration 15 to 20% of pelvic height', 'تحرك ٧٥ إلى ١٠٠٪ أو ارتفاع ١٥ إلى ٢٠٪ من ارتفاع الحوض'],
+        ['IV', 'Subluxation over 100% (high dislocation)', 'تحرك أكثر من ١٠٠٪ (خلع عالٍ)']
+      ],
+      verify: V(2, 'Two sources agree on the four groups and the subluxation percentages: In Brief: Crowe classification (Clin Orthop Relat Res, PMC3008893) and OrthopaedicsOne. The proximal-migration percentages for types I to III are from the first source only; the group IV migration figure was not extracted. Original: Crowe et al., J Bone Joint Surg Am 1979.', 'مصدران متفقان على المجموعات الأربع ونسب التحرك: In Brief في CORR وOrthopaedicsOne. نسب الارتفاع للأنواع I إلى III من المصدر الأول فقط ولم يُستخرج رقم النوع IV. الأصل: Crowe وآخرون JBJS Am 1979.'),
+      sources: [
+        { t: 'In Brief: Crowe classification, arthroplasty in developmental dysplasia of the hip. Clin Orthop Relat Res', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3008893/' },
+        { t: 'OrthopaedicsOne: Hip dysplasia', u: 'https://www.orthopaedicsone.com/orthopaedicsone-articles-hip-dysplasia/' }
+      ]
     }
   ];
 
