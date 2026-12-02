@@ -654,6 +654,43 @@
     ]
   });
 
+  defs.push({
+    id: 'rcri', area: 'general',
+    name: { en: 'Revised Cardiac Risk Index (RCRI, Lee index)', ar: 'مؤشر الخطر القلبي المعدّل (RCRI، مؤشر لي)' },
+    intro: { en: 'Six yes/no predictors of major cardiac complications after non-cardiac surgery, one point each. Total 0 to 6.', ar: 'ستة عوامل (نعم/لا) تنبئ بالمضاعفات القلبية الكبرى بعد الجراحة غير القلبية، نقطة لكل عامل. المجموع من ٠ إلى ٦.' },
+    fields: [
+      chk('surg', 1, 'High-risk surgery (intraperitoneal, intrathoracic or suprainguinal vascular)', 'جراحة عالية الخطورة (داخل الصفاق أو الصدر أو وعائية فوق الأربية)'),
+      chk('ihd', 1, 'History of ischaemic heart disease', 'قصة مرض قلبي إقفاري'),
+      chk('chf', 1, 'History of heart failure', 'قصة قصور قلب'),
+      chk('cva', 1, 'History of cerebrovascular disease (stroke or TIA)', 'قصة مرض دماغي وعائي (سكتة أو نوبة إقفارية عابرة)'),
+      chk('ins', 1, 'Diabetes treated with insulin', 'سكري يُعالج بالإنسولين'),
+      chk('cr', 1, 'Preoperative creatinine above 2 mg/dL (177 micromol/L)', 'كرياتينين قبل الجراحة أعلى من ٢ ملغ/ديسيلتر (١٧٧ ميكرومول/لتر)')
+    ],
+    bands: [
+      { min: 0, max: 0, en: '0 points. Major cardiac complication risk: about 0.4% in the original 1999 validation cohort; about 3.9% in a contemporary meta-analysis.', ar: '٠ نقطة. خطر المضاعفات القلبية الكبرى: نحو ٠٫٤٪ في مجموعة التحقق الأصلية (١٩٩٩)؛ ونحو ٣٫٩٪ في تحليل تلوي حديث.' },
+      { min: 1, max: 1, en: '1 point. About 0.9% in the original cohort; about 6.0% in the contemporary meta-analysis.', ar: 'نقطة واحدة. نحو ٠٫٩٪ في المجموعة الأصلية؛ ونحو ٦٫٠٪ في التحليل التلوي الحديث.' },
+      { min: 2, max: 2, en: '2 points. About 6.6% in the original cohort; about 10.1% in the contemporary meta-analysis.', ar: 'نقطتان. نحو ٦٫٦٪ في المجموعة الأصلية؛ ونحو ١٠٫١٪ في التحليل التلوي الحديث.' },
+      { min: 3, max: 6, en: '3 or more points. About 11% in the original cohort; about 15% in the contemporary meta-analysis.', ar: '٣ نقاط أو أكثر. نحو ١١٪ في المجموعة الأصلية؛ ونحو ١٥٪ في التحليل التلوي الحديث.' }
+    ],
+    note: { en: 'The original 1999 rates came from a single hospital cohort; later pooled data give higher rates at every level. The index can underestimate risk in vascular surgery. It estimates risk; it does not decide whether to operate.', ar: 'جاءت نسب ١٩٩٩ الأصلية من مجموعة مستشفى واحد؛ وتعطي البيانات المجمعة اللاحقة نسبًا أعلى في كل مستوى. قد يقلل المؤشر من الخطر في الجراحة الوعائية. هو تقدير للخطر ولا يقرر إجراء الجراحة.' },
+    examples: [
+      { vals: {}, total: 0 },
+      { vals: { ihd: true, ins: true }, total: 2 },
+      { vals: { surg: true, ihd: true, chf: true, cva: true, ins: true, cr: true }, total: 6 }
+    ],
+    verify: { level: 3,
+      en: 'The six items and one point each agree in three sources (2 Minute Medicine summary of Lee 1999, MDTools RCRI, Canadian Cardiovascular Society guideline 2017). The risk percentages are shown twice and labelled: original-cohort figures (2 Minute Medicine, from Lee et al., Circulation 1999;100:1043) and contemporary pooled figures (a PMC review, PMC11765857, and the MDCalc updated review agree on 3.9, 6.0, 10.1 and about 15 percent).',
+      ar: 'العوامل الستة ونقطة لكل منها متفقة في ثلاثة مصادر (2 Minute Medicine وMDTools وإرشادات الجمعية الكندية للقلب 2017). تُعرض النسب المئوية بصيغتين مع تسميتهما: نسب المجموعة الأصلية (Lee 1999) والنسب المجمعة الحديثة (PMC11765857 ومراجعة MDCalc المحدثة تتفقان على ٣٫٩ و٦٫٠ و١٠٫١ ونحو ١٥٪).' },
+    sources: [
+      { t: 'Lee TH et al. Derivation and prospective validation of a simple index for prediction of cardiac risk of major noncardiac surgery. Circulation 1999;100:1043-1049', u: 'https://www.ahajournals.org/doi/10.1161/01.CIR.100.10.1043' },
+      { t: '2 Minute Medicine: The Lee index', u: 'https://www.2minutemedicine.com/the-lee-index-a-validated-model-to-predict-risk-of-major-cardiovascular-events-in-patients-undergoing-noncardiac-surgery-classics-series/' },
+      { t: 'MDTools: Revised Cardiac Risk Index', u: 'https://mdtools.org/rcri' },
+      { t: 'Canadian Cardiovascular Society guidelines on perioperative cardiac risk (2017)', u: 'https://onlinecjc.ca/article/S0828-282X(16)30980-1/fulltext' },
+      { t: 'PMC review of perioperative cardiac risk assessment (RCRI pooled risks)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11765857/' },
+      { t: 'MDCalc: Updated review of the Revised Cardiac Risk Index', u: 'https://mdcalc.scholasticahq.com/article/154409-updated-review-of-revised-cardiac-risk-index' }
+    ]
+  });
+
   S.pending = [
     { name: { en: 'Caton-Deschamps index (patella height)', ar: 'مؤشر Caton-Deschamps (ارتفاع الرضفة)' },
       note: { en: 'Published cut-offs conflict between sources (0.6 to 1.3 normal in one, alta at 1.2 or more in another); original paper not opened.', ar: 'الحدود المنشورة متضاربة بين المصادر (طبيعي ٠٫٦ إلى ١٫٣ في أحدها والعالية ١٫٢ أو أكثر في آخر)؛ لم تُفتح الورقة الأصلية.' } },
