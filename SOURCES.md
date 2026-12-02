@@ -17,10 +17,23 @@ All pages were read on 2 Dec 2026. Items were written from these pages and parap
 
 All from the open-access Clin Orthop Relat Res "Classifications in Brief" series on PubMed Central unless noted: Garden PMC6259691 (also source for Pauwels); Vancouver PMC3069264; Gustilo-Anderson PMC3462875; Schatzker PMC3549155; Kellgren-Lawrence PMC4925407; Lauge-Hansen PMC4562928; Sanders PMC6370083; Mason PMC3348319; Lichtman PMC6554122; Gartland PMC4294919; Salter-Harris PMC5052189; Young-Burgess PMC4079881. Hawkins: PMC6105488. Neer fragment definition: PMC3261246. All at `https://pmc.ncbi.nlm.nih.gov/articles/<id>/`.
 
+## Batch 2 scores (each verified against at least three sources, listed on the item's page)
+
+SINS, TLICS, SLIC, RUST (two sources), Beighton, Nottingham Hip Fracture Score (two sources), Ottawa knee rules. The per-item verification text on each page states which sources agree and what is unconfirmed.
+
+## Re-audit of the first six (2 Dec 2026)
+
+- MESS: point values agree in four sources. Ischaemia wording now follows the Johansen 1990 Table II transcription. Threshold "7 or more". Low sensitivity in the Bosse 2001 prospective study is now stated beside the result.
+- Kocher: the 2004 validation figures (lower risk) are now shown beside the 1999 figures. The original abstract says "history of fever"; Medscape says measured temperature above 38.5 C.
+- Mirels: size is worded as cortex fraction in one source and bone diameter in the other. Flagged.
+- Ottawa ankle: now three sources. QuickDASH: now three sources. ODI: interpretation bands added from the ncor.org.uk PDF (single source for the bands).
+
 ## Verification
 
 - `node test/calc.test.js` checks every calculator against its published formula, tables, thresholds and boundary values (for example QuickDASH all 1s = 0 and all 5s = 100; ODI with a skipped section uses a denominator reduced by 5; Mirels bands at 7, 8 and 9; Kocher probability for 0 to 4 predictors).
-- **Not verified against a published worked example:** no worked numerical example was found in the sources read for any calculator, so none could be tested that way. The calculators are verified against the published rules and tables instead.
+- Worked examples: TLICS (three cases, totals 1, 4, 8) and SLIC (burst, intact, intact = 2) are tested against cases published in the cited articles. For the other calculators no numeric worked example was found, so they are tested against the published rules, tables and boundaries.
+- `node test/scores.test.js` also checks that every data-driven score has two or more sources, a verification line, English and Arabic text, and that its interpretation bands cover every possible total with no gaps or overlaps.
+- The 16 classifications currently show "Single source" and are being second-sourced.
 
 ## Left out on purpose
 

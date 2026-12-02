@@ -11,7 +11,7 @@ Author: [@ahmedeidmansy](https://github.com/ahmedeidmansy). Licence: MIT.
 ## What is included
 
 **Calculators** (tick or enter each item, get the total and the published interpretation):
-Mirels score, MESS, Kocher criteria (paediatric hip), Ottawa ankle rules, QuickDASH, Oswestry Disability Index.
+Mirels score, MESS, Kocher criteria (paediatric hip), Ottawa ankle rules, QuickDASH, Oswestry Disability Index, SINS, TLICS, SLIC, RUST, Beighton, Nottingham Hip Fracture Score, Ottawa knee rules. Each page has a verification line stating how many independent sources agree and what is unconfirmed.
 
 **Classifications** (tap a type to see it): Garden, Pauwels, Vancouver (periprosthetic femur), Gustilo-Anderson, Schatzker, Kellgren-Lawrence, Lauge-Hansen, Hawkins, Sanders, Mason, Neer (fragment definition), Lichtman, Gartland, Salter-Harris, Young-Burgess (overview).
 
@@ -29,6 +29,7 @@ Every item lists its sources in the page. See [SOURCES.md](SOURCES.md) for the f
 ```
 python3 -m http.server 8000     # then open http://localhost:8000
 node test/calc.test.js          # calculator tests
+node test/scores.test.js        # data-driven score tests
 ```
 
 Plain HTML, CSS and JavaScript. No build step.

@@ -251,6 +251,12 @@
     }
   ];
 
+  classifications.forEach(function (c) {
+    if (!c.verify) c.verify = { level: 1,
+      en: 'Read from one source only so far (plus the original paper where its citation is shown). A second independent source is still to be checked.',
+      ar: 'مأخوذ من مصدر واحد فقط حتى الآن (مع الورقة الأصلية حيث يظهر استشهادها). ما زال مصدر ثانٍ مستقل بانتظار المراجعة.' };
+  });
+
   root.OrthoData = {
     classifications: classifications,
     regions: {
