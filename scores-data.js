@@ -1346,6 +1346,36 @@
       { t: 'Blount disease: the importance of early diagnosis and early treatment (PMC6637330)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6637330/' }
     ]
   });
+  defs.push({
+    id: 'kerboul', area: 'hip',
+    name: { en: 'Kerboul combined necrotic angle calculator (ONFH)', ar: 'حاسبة زاوية كربول النخرية المجمعة (تنخر رأس الفخذ)' },
+    intro: { en: 'Enter the necrotic arc measured from the centre of the femoral head on the AP radiograph and on the lateral radiograph. The calculator sums them into the combined necrotic angle and grades the lesion extent. Larger angles mean a worse prognosis.', ar: 'أدخل قوس النخر المقاس من مركز رأس الفخذ على الصورة الأمامية الخلفية وعلى الصورة الجانبية. تجمع الحاسبة الزاويتين في الزاوية النخرية المجمعة وتدرج امتداد الآفة. الزوايا الأكبر تعني إنذارًا أسوأ.' },
+    fields: [
+      num('ap', 'Necrotic arc on the AP view (degrees)', 'قوس النخر على الصورة الأمامية الخلفية (درجات)', 0, 360),
+      num('lat', 'Necrotic arc on the lateral view (degrees)', 'قوس النخر على الصورة الجانبية (درجات)', 0, 360)
+    ],
+    calc: function (v) {
+      var s = v.ap + v.lat, g;
+      if (s <= 160) g = { en: 'small (group 1): better prognosis in the published series.', ar: 'صغير (المجموعة 1): إنذار أفضل في السلاسل المنشورة.' };
+      else if (s < 200) g = { en: 'medium (group 2): intermediate prognosis.', ar: 'متوسط (المجموعة 2): إنذار متوسط.' };
+      else g = { en: 'large (group 3): poor prognosis (in one core-decompression series, 92% failure).', ar: 'كبير (المجموعة 3): إنذار سيئ (في إحدى سلاسل تفريغ النخاع إخفاق ٩٢٪).' };
+      return { total: s, text: { en: 'Combined necrotic angle ' + s + ' degrees: ' + g.en, ar: 'الزاوية النخرية المجمعة ' + s + ' درجة: ' + g.ar } };
+    },
+    bands: [
+      { min: 0, max: 160, en: '160 degrees or less: small lesion, better prognosis.', ar: '١٦٠ درجة أو أقل: آفة صغيرة، إنذار أفضل.' },
+      { min: 161, max: 199, en: '161 to 199 degrees: medium lesion, intermediate prognosis.', ar: '١٦١ إلى ١٩٩ درجة: آفة متوسطة، إنذار متوسط.' },
+      { min: 200, max: 720, en: '200 degrees or more: large lesion, poor prognosis.', ar: '٢٠٠ درجة أو أكثر: آفة كبيرة، إنذار سيئ.' }
+    ],
+    note: { en: 'Measured on radiographs (or their equivalent on MRI): from the centre of the femoral head, the arc of the necrotic surface on the AP film plus the arc on the lateral film. The classic poor-outcome threshold is 200 degrees or more (Kerboul 1974); a stage III core-decompression study used 250 degrees as the poor-outcome cutoff, and modified schemes subdivide further (200 to 250, 250 to 300, over 300). Use it as one prognostic factor alongside stage, lesion location (JIC or Ohzono) and collapse.', ar: 'تُقاس على الأشعة (أو ما يكافؤها بالرنين): من مركز رأس الفخذ، قوس السطح المنخر على الصورة الأمامية الخلفية زائد القوس على الصورة الجانبية. عتبة الإنذار السيئ التقليدية ٢٠٠ درجة أو أكثر (كربول 1974)؛ واستخدمت دراسة تفريغ نخاع للمرحلة III عتبة 250 درجة، وتقسم مخططات معدلة أكثر (200-250 و250-300 وأكثر من 300). استخدمها عامل إنذار واحدًا مع المرحلة وموضع الآفة (JIC أو أوزونو) والانهيار.' },
+    verify: { level: 3,
+      en: 'The measurement method and the three groups (160 or less small, 161 to 199 medium, 200 or more large) agree across the Archives of Bone and Joint Surgery core-decompression study (PMC10479819, which also supplies the group failure rates in the note), the collapse-prediction review (PMC5866406, Table 1, including the original 160/200 thresholds) and the steroid-osteonecrosis review (doi 10.4236/crcm.2012.12008). The 250 degree variant is from Mont et al., CORR 1998. Original: Kerboul et al., Rev Chir Orthop 1974.',
+      ar: 'طريقة القياس والمجموعات الثلاث (١٦٠ أو أقل صغير، ١٦١-١٩٩ متوسط، ٢٠٠ أو أكثر كبير) متفقة بين دراسة تفريغ النخاع في Archives of Bone and Joint Surgery (PMC10479819، وهي مصدر معدلات الإخفاق في الملاحظة) ومراجعة تنبؤ الانهيار (PMC5866406، الجدول 1، بما فيها العتبتان الأصليتان 160/200) ومراجعة تنخر الستيرويدات. البديل 250 درجة من Mont وزملاؤه، CORR 1998. الأصل: Kerboul وزملاؤه، 1974.' },
+    sources: [
+      { t: 'Predictors of Core Decompression Success in Femoral Head AVN (PMC10479819)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10479819/' },
+      { t: 'Predicting the collapse of the femoral head due to osteonecrosis (PMC5866406)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5866406/' },
+      { t: 'Osteonecrosis: the perils of steroids (Case Rep Clin Med 2012)', u: 'https://doi.org/10.4236/crcm.2012.12008' }
+    ]
+  });
   S.pending = [
     { name: { en: 'Local anaesthetic maximum dose: ropivacaine, levobupivacaine', ar: 'الجرعة القصوى للمخدر الموضعي: روبيفاكايين، ليفوبيوبيفاكايين' },
       note: { en: 'Only one source gives a per-kg figure (WFSA 2007: ropivacaine 3 to 4 mg/kg, levobupivacaine 2.5 to 3 mg/kg) and it marks both as insufficient data. The BNF gives absolute block doses only, so a second agreeing per-kg source is still needed.', ar: 'مصدر واحد فقط يعطي قيمة لكل كغ (WFSA 2007: روبيفاكايين ٣ إلى ٤ ملغ/كغ، وليفوبيوبيفاكايين ٢٫٥ إلى ٣ ملغ/كغ) ويصف كليهما بأنها بيانات غير كافية. وBNF يعطي جرعات مطلقة للإحصار فقط، لذا ما زال يلزم مصدر ثانٍ متفق لكل كغ.' } }

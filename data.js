@@ -2618,6 +2618,42 @@
         { t: 'Fractures of the Talus: Diagnosis, Management Strategies, and Clinical Outcomes (IntechOpen)', u: 'https://www.intechopen.com/chapters/1226885' }
       ]
     },
+    {
+      id: 'jic', region: 'hip',
+      name: { en: 'JIC classification (osteonecrosis of the femoral head, lesion type)', ar: 'تصنيف لجنة التحقيق اليابانية (تنخر رأس الفخذ، نمط الآفة)' },
+      note: { en: 'Japanese Investigation Committee typing of the necrotic lesion by its extent on the weight-bearing surface, on the central coronal T1-weighted MRI slice or on radiographs (2001 revision). Used with the JIC stage (1 normal radiograph with abnormal MRI or scintigraphy, 2 demarcating sclerosis without collapse, 3A collapse under 3 mm, 3B collapse 3 mm or more, 4 secondary osteoarthritis). In a 505-hip series the two-year and five-year collapse rates in precollapse hips were 0% and 0% for type A, 7.9% and 7.9% for type B, 23.2% and 36.6% for type C1, and 57.8% and 84.8% for type C2; precollapse type C2 warrants early joint-preserving treatment.',
+              ar: 'تصنيف لجنة التحقيق اليابانية للآفة المنخرة حسب امتدادها على السطح الحامل للوزن، في القطعة الإكليلية المركزية بالرنين الموزون T1 أو على الأشعة (مراجعة 2001). يُستخدم مع مرحلة JIC (1 أشعة طبيعية مع رنين أو مسح شاذ، 2 تصلب حدودي دون انهيار، 3A انهيار أقل من 3 مم، 3B انهيار 3 مم أو أكثر، 4 خشونة ثانوية). في سلسلة 505 وركًا كانت معدلات الانهيار في الأوراك ما قبل الانهيار عند سنتين وخمس سنوات: ٠٪ و٠٪ للنوع A، و٧.٩٪ و٧.٩٪ للنوع B، و٢٣.٢٪ و٣٦.٦٪ للنوع C1، و٥٧.٨٪ و٨٤.٨٪ للنوع C2؛ والنوع C2 قبل الانهيار يستدعي علاجًا مبكرًا محافظًا على المفصل.' },
+      grades: [
+        ['A', 'Lesion in the medial one-third or less of the weight-bearing surface', 'آفة في الثلث الإنسي أو أقل من السطح الحامل للوزن'],
+        ['B', 'Lesion in the medial two-thirds or less of the weight-bearing surface', 'آفة في الثلثين الإنسيين أو أقل من السطح الحامل للوزن'],
+        ['C1', 'Lesion in more than the medial two-thirds, not extending lateral to the acetabular edge', 'آفة في أكثر من الثلثين الإنسيين دون امتداد وحشيًا لحافة الحُق'],
+        ['C2', 'Lesion in more than the medial two-thirds, extending lateral to the acetabular edge', 'آفة في أكثر من الثلثين الإنسيين تمتد وحشيًا لحافة الحُق']
+      ],
+      verify: V(3, 'The four types and the JIC staging in the note agree across the Bone and Joint Research 505-hip study (PMC6825048, which also supplies the collapse rates), the Journal of Orthopaedic Surgery and Research pre-collapse analysis (PMC5971499, Table 1) and the collapse-mechanism review (PMC9087473, Table 2). Original: 2001 revised JIC guidelines (Sugano et al.).', 'الأنواع الأربعة ومراحل JIC في الملاحظة متفقة بين دراسة Bone and Joint Research لـ 505 وركًا (PMC6825048، وهي مصدر معدلات الانهيار) وتحليل ما قبل الانهيار في Journal of Orthopaedic Surgery and Research (PMC5971499، الجدول 1) ومراجعة آالية الانهيار (PMC9087473، الجدول 2). الأصل: إرشادات JIC المعدلة 2001 (Sugano وزملاؤه).'),
+      sources: [
+        { t: 'Classification of osteonecrosis of the femoral head: who should have surgery? (Bone Joint Res, PMC6825048)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6825048/' },
+        { t: 'Analysis of damage in relation to classifications of pre-collapse ONFH (PMC5971499)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5971499/' },
+        { t: 'Structural deterioration and biomechanical changes in collapse of ONFH (PMC9087473)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9087473/' }
+      ]
+    },
+    {
+      id: 'mitchell', region: 'hip',
+      name: { en: 'Mitchell classification (MRI signal in osteonecrosis of the femoral head)', ar: 'تصنيف ميتشل (إشارة الرنين في تنخر رأس الفخذ)' },
+      note: { en: 'Classifies the MRI signal in the centre of the necrotic lesion on T1- and T2-weighted images (Mitchell et al., Radiology 1987). Class A is early, class D late; more than one class can coexist in one lesion, and the signal pattern does not always track the radiographic stage. Now mainly of historical interest: the 2019 revised ARCO classification is the recommended universal staging system.',
+              ar: 'يصنف إشارة الرنين في مركز الآفة المنخرة على الصور الموزونة T1 وT2 (ميتشل وزملاؤه، Radiology 1987). الصنف A مبكر وD متأخر؛ وقد يتعايش أكثر من صنف في آفة واحدة، ولا يتتبع نمط الإشارة دائمًا المرحلة الشعاعية. أصبح ذا أهمية تاريخية غالبًا: تصنيف ARCO المعدل 2019 هو نظام التدريج الموصى به عالميًا.' },
+      grades: [
+        ['A', 'T1 bright, T2 intermediate: fat-like signal (early)', 'A: ‏T1 ساطعة وT2 متوسطة: إشارة تشبه الدهن (مبكر)'],
+        ['B', 'T1 bright, T2 bright: subacute blood-like signal', 'B: ‏T1 وT2 ساطعتان: إشارة تشبه الدم تحت الحاد'],
+        ['C', 'T1 dark, T2 bright: fluid or edema-like signal', 'C: ‏T1 معتمة وT2 ساطعة: إشارة تشبه السائل أو الوذمة'],
+        ['D', 'T1 dark, T2 dark: fibrosis-like signal (late)', 'D: ‏T1 وT2 معتمتان: إشارة تشبه التليف (متأخر)']
+      ],
+      verify: V(3, 'The four classes agree across Radiopaedia (Mitchell classification of ONFH, including the historical-interest note), Radsource (AVN MRI web clinic, Table 1) and the Current Health Sciences Journal imaging review (PMC3945237). Radiopaedia and PMC3945237 describe class C as T1-dark while the Radsource table prints T1-intermediate; the dark T1 reading, matching the original description of low signal on short TR/TE, is shown. Original: Mitchell et al., Radiology 1987.', 'الأصناف الأربعة متفقة بين Radiopaedia (بما فيها ملاحظة الأهمية التاريخية) وRadsource (الجدول 1) ومراجعة التصوير في Current Health Sciences Journal (PMC3945237). يصف Radiopaedia وPMC3945237 الصنف C بأنه معتم في T1 بينما يطبع جدول Radsource إشارة متوسطة في T1؛ اعتُمدت قراءة T1 المعتمة المطابقة للوصف الأصلي (إشارة منخفضة مع TR/TE قصير). الأصل: Mitchell وزملاؤه، Radiology 1987.'),
+      sources: [
+        { t: 'Radiopaedia: Mitchell classification of osteonecrosis of the femoral head', u: 'https://radiopaedia.org/articles/mitchell-classification-of-osteonecrosis-of-the-femoral-head' },
+        { t: 'Radsource: AVN of the Hip (MRI web clinic)', u: 'https://radsource.us/avn-of-the-hip/' },
+        { t: 'Imaging of Avascular Necrosis of Femoral Head: Familiar Methods and Newer Trends (PMC3945237)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3945237/' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
