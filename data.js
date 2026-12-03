@@ -2450,6 +2450,80 @@
         { t: 'Delayed Union and Nonunion: Current Concepts, Prevention, and Correction (Bioengineering 2024)', u: 'https://doi.org/10.3390/bioengineering11060525' }
       ]
     },
+    {
+      id: 'ratliff', region: 'paeds',
+      name: { en: 'Ratliff classification (avascular necrosis after paediatric femoral neck fracture)', ar: 'تصنيف راتليف (النخر اللاوعائي بعد كسر عنق الفخذ عند الأطفال)' },
+      note: { en: 'Describes the pattern of avascular necrosis after a femoral neck fracture in a child (Ratliff 1962). Type I is the most common and carries the worst prognosis, type III the best. Ratliff also described outcome criteria (good, fair, poor) for these injuries. The fracture itself is classified by Delbet-Colonna.',
+              ar: 'يصف نمط النخر اللاوعائي بعد كسر عنق الفخذ عند الطفل (راتليف 1962). النوع I هو الأشيع ويحمل أسوأ إنذار، والنوع III أفضلها. وصف راتليف أيضًا معايير النتائج (جيد، مقبول، سيئ) لهذه الإصابات. أما الكسر نفسه فيُصنف حسب ديلبي-كولونا.' },
+      grades: [
+        ['I', 'Diffuse necrosis of the whole femoral head with total collapse of the epiphysis, after proximal injury to the lateral epiphyseal vessels', 'نخر منتشر لكامل رأس الفخذ مع انهيار كلي للمشاشة، بعد أذية دانية للأوعية المشاشية الوحشية'],
+        ['II', 'Partial head necrosis with minimal collapse, from injury to the lateral epiphyseal vessels just before entering the epiphysis', 'نخر جزئي للرأس مع انهيار قليل، من أذية الأوعية المشاشية الوحشية قبيل دخولها المشاشة'],
+        ['III', 'Necrosis confined to the femoral neck from the fracture line to the physis, after injury to the superior metaphyseal vessels', 'نخر محصور في عنق الفخذ من خط الكسر إلى الغضروف المشاشي، بعد أذية الأوعية المشاشية العلوية']
+      ],
+      verify: V(3, 'The three types agree across the Journal of Orthopaedic Trauma review (Figure 4 and its description of the vessel injuries), the Archives of Orthopaedic and Trauma Surgery outcome study (PMC3103964) and the Journal of Children\'s Orthopaedics nonunion study (which also confirms the outcome criteria in the note). Original: Ratliff, J Bone Joint Surg Br 1962.', 'الأنواع الثلاثة متفقة بين مراجعة Journal of Orthopaedic Trauma (الشكل 4 ووصف أذيات الأوعية) ودراسة النتائج في Archives of Orthopaedic and Trauma Surgery (PMC3103964) ودراسة عدم الالتئام في Journal of Children\'s Orthopaedics. الأصل: Ratliff، J Bone Joint Surg Br 1962.'),
+      sources: [
+        { t: 'Femoral Neck Fractures in Children: Issues, Challenges, and Solutions (J Orthop Trauma)', u: 'https://journals.lww.com/jorthotrauma/fulltext/2019/12008/femoral_neck_fractures_in_children__issues,.6.aspx' },
+        { t: 'Fractures of the head and neck of the femur in children: an outcome study (PMC3103964)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3103964/' },
+        { t: 'Nonunion of fractures of the femoral neck in children (J Child Orthop)', u: 'https://doi.org/10.1007/s11832-008-0078-0' }
+      ]
+    },
+    {
+      id: 'larsen', region: 'general',
+      name: { en: 'Larsen grading (rheumatoid arthritis radiographs)', ar: 'تدريج لارسن (صور التهاب المفاصل الرثياني الشعاعية)' },
+      note: { en: 'Global radiographic grading of joint damage in rheumatoid arthritis, 0 to 5 (Larsen 1974, applied per joint against standard reference films). Shown here is the widely used 1977 version. The 1995 modification (Larsen-Dale) drops soft tissue swelling and osteoporosis, divides the wrist into quadrants, and grades only erosions and joint space narrowing: 0 intact, 1 erosion under 1 mm or narrowing, 2 small erosions, 3 marked erosions, 4 severe erosions with partly preserved outlines, 5 mutilating destruction.',
+              ar: 'تدريج شعاعي شامل لأذية المفصل في التهاب المفاصل الرثياني، من 0 إلى 5 (لارسن 1974، يطبق على كل مفصل مقابل صور مرجعية معيارية). المعروض هنا نسخة 1977 الشائعة. أما تعديل 1995 (لارسن-دايل) فيحذف الوذمة الرخوية وهشاشة العظم حول المفصل، ويقسم الرسغ إلى أرباع، ويدرج فقط التآكلات وتضيق المفصل: 0 سليم، 1 تآكل أقل من 1 مم أو تضيق، 2 تآكلات صغيرة، 3 تآكلات واضحة، 4 تآكلات شديدة مع معالم عظمية محفوظة جزئيًا، 5 تخريب مشوه.' },
+      grades: [
+        ['0', 'Normal', 'طبيعي'],
+        ['1', 'Slight abnormality: periarticular soft tissue swelling, periarticular osteoporosis, slight joint space narrowing', 'شذوذ طفيف: وذمة رخوة حول المفصل، هشاشة عظمية حول المفصل، تضيق مفصلي طفيف'],
+        ['2', 'Definite early abnormality: one or more small erosions (typically under 1 mm)', 'شذوذ مبكر مؤكد: تآكل صغير أو أكثر (نمطيًا أقل من 1 مم)'],
+        ['3', 'Medium destructive abnormality: large erosions', 'شذوذ تخريبي متوسط: تآكلات كبيرة'],
+        ['4', 'Severe destructive abnormality', 'شذوذ تخريبي شديد'],
+        ['5', 'Mutilating abnormality: loss of articular cartilage and destruction of the original bony outline', 'شذوذ مشوه: فقدان الغضروف المفصلي وتخريب المعالم العظمية الأصلية']
+      ],
+      verify: V(3, 'The six grades of the 1977 version agree across the Romanian Journal of Rheumatology review (which also details the 1995 modification in the note), the rheumatoid elbow review (PMC4896871, Table 1) and Larsen\'s own interobserver study (Scand J Rheumatol 1973).', 'الدرجات الست لنسخة 1977 متفقة بين مراجعة المجلة الرومانية للروماتيزم (التي تفصّل أيضًا تعديل 1995 في الملاحظة) ومراجعة المرفق الرثياني (PMC4896871، الجدول 1) ودراسة لارسن بين المراقبين (Scand J Rheumatol 1973).'),
+      sources: [
+        { t: 'Radiographic assessment in rheumatoid arthritis (Ro J Rheumatol 2021)', u: 'https://rjr.com.ro/articles/2021.1/RJR_2021_1_Art-01.pdf' },
+        { t: 'Rheumatoid elbow: surgical treatment options (PMC4896871, Table 1)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4896871/' },
+        { t: 'Larsen: Radiological grading of rheumatoid arthritis (Scand J Rheumatol 1973)', u: 'https://www.tandfonline.com/doi/abs/10.3109/03009747309098833' }
+      ]
+    },
+    {
+      id: 'gehweiler', region: 'spine',
+      name: { en: 'Gehweiler classification (atlas, C1 fracture)', ar: 'تصنيف غيفايلر (كسر الفهقة، الفقرة الرقبية الأولى)' },
+      note: { en: 'Describes five fracture patterns of the atlas (Gehweiler et al., 1976; order changed in later publications). Modified by incorporating the Dickman assessment of transverse atlantal ligament (TAL) integrity on MRI: type 3a intact TAL, type 3b disrupted TAL complex (Dickman type 1 ligamentous disruption, type 2 bony avulsion with intact TAL, considered stable). The classical Jefferson fracture is a four-part burst of both arches. A Level I trauma centre study found the modified system could not categorise 44% of C1 fractures, so read it with the AO Spine upper cervical classification.',
+              ar: 'يصف خمسة أنماط لكسور الفهقة (غيفايلر وزملاؤه، 1976؛ تغير الترتيب في المنشورات اللاحقة). عُدل بدمج تقييم ديكمان لسلامة الرباط الأطلسي المستعرض بالرنين: النوع 3a رباط سليم، و3b مجمع رباطي منقطع (ديكمان 1 انقطاع رباطي، وديكمان 2 قلع عظمي مع رباط سليم ويُعد مستقرًا). كسر جيفرسون النمطي انفجاري رباعي القطع للقوسين. وجدت دراسة مركز رضوح أن النظام المعدل عجز عن تصنيف ٤٤٪ من كسور الفهقة، فاقرؤه مع تصنيف AO Spine للرقبة العلوية.' },
+      grades: [
+        ['1', 'Fracture of the anterior arch', 'كسر القوس الأمامية'],
+        ['2', 'Fracture of the posterior arch (usually bilateral)', 'كسر القوس الخلفية (ثنائي الجانب عادة)'],
+        ['3', 'Fractures of both the anterior and posterior arch (Jefferson burst); 3a intact TAL, 3b disrupted TAL', 'كسر القوسين الأمامية والخلفية معًا (جيفرسون الانفجاري)؛ 3a رباط مستعرض سليم، 3b منقطع'],
+        ['4', 'Fracture of the lateral mass', 'كسر الكتلة الوحشية'],
+        ['5', 'Isolated fracture of the transverse process (rare)', 'كسر معزول في الناتئ المستعرض (نادر)']
+      ],
+      verify: V(3, 'The five types and the Dickman TAL subdivision agree across Radiopaedia (Gehweiler classification of atlas fractures, including the rarity of type 5 and the 44% categorisation failure), radclass.mudr.org and the Journal of Craniovertebral Junction and Spine review (PMC9910133). Original: Gehweiler et al., Skeletal Radiology 1976.', 'الأنواع الخمسة وتقسيم ديكمان للرباط المستعرض متفقة بين Radiopaedia (بما فيه ندرة النوع 5 ونسبة الإخفاق ٤٤٪) وradclass.mudr.org ومراجعة مجلة الوصلة القحفية الفقرية (PMC9910133). الأصل: Gehweiler وزملاؤه، Skeletal Radiology 1976.'),
+      sources: [
+        { t: 'Radiopaedia: Gehweiler classification of atlas fractures', u: 'https://radiopaedia.org/articles/gehweiler-classification-of-atlas-fractures' },
+        { t: 'Radiologic utility of the Gehweiler and AO spine classification systems for C1 trauma (PMC9910133)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9910133/' },
+        { t: 'Fracture of atlas (C1) - Gehweiler classification (radclass.mudr.org)', u: 'http://radclass.mudr.org/content/fracture-atlas-c1-gehweiler-classification' }
+      ]
+    },
+    {
+      id: 'stewartmilford', region: 'hip',
+      name: { en: 'Stewart-Milford classification (hip fracture-dislocation)', ar: 'تصنيف ستيوارت-ميلفورد (الخلع الكسري للورك)' },
+      note: { en: 'Grades fracture-dislocations of the hip by the associated acetabular or femoral fracture (Stewart and Milford, JBJS 1954). Grade IV injuries were later subclassified by Pipkin. The same four grades are applied to central dislocations, with the addition of femoral head protrusion into the pelvis in higher grades.',
+              ar: 'يدرج الخلوع الكسرية للورك حسب الكسر الحقي أو الفخذي المرافق (ستيوارت وميلفورد، JBJS 1954). الإصابات من الدرجة IV قُسمت لاحقًا فرعيًا حسب بيبكين. الدرجات الأربع نفسها تطبق على الخلوع المركزية، مع إضافة بروز رأس الفخذ داخل الحوض في الدرجات الأعلى.' },
+      grades: [
+        ['I', 'Simple dislocation without fracture, or with an acetabular chip too small to matter', 'خلع بسيط دون كسر، أو مع قشيرة حقية صغيرة لا أهمية لها'],
+        ['II', 'Dislocation with one or more large rim fragments but enough socket remains for stability after reduction', 'خلع مع قطعة حافية كبيرة أو أكثر مع بقاء حُق كافٍ للثبات بعد التموضع'],
+        ['III', 'Explosive or blast fracture with disintegration of the acetabular rim and gross instability', 'كسر انفجاري مع تفكك حافة الحُق وعدم ثبات جسيم'],
+        ['IV', 'Dislocation with a fracture of the head or neck of the femur (subclassified by Pipkin)', 'خلع مع كسر في رأس أو عنق الفخذ (يُقسم فرعيًا حسب بيبكين)']
+      ],
+      verify: V(3, 'The four grades agree across OrthopaedicsOne (which also gives the central dislocation extension in the note), the Classifications in Brief Pipkin review (PMC5916590, confirming grade IV as the basis for Pipkin) and the UK government traumatic hip dislocation synopsis (which repeats the grade definitions verbatim). Original: Stewart and Milford, JBJS Am 1954.', 'الدرجات الأربع متفقة بين OrthopaedicsOne (الذي يعطي أيضًا امتداد الخلع المركزي في الملاحظة) ومراجعة بيبكين في Classifications in Brief (PMC5916590) وملخص الحكومة البريطانية للخلع الرضي للورك. الأصل: Stewart وMilford، JBJS Am 1954.'),
+      sources: [
+        { t: 'OrthopaedicsOne: Stewart classification of fracture dislocation of the hip', u: 'https://www.orthopaedicsone.com/orthopaedicsone-articles-stewart-classification-of-fracture-dislocation-of-the-hip/' },
+        { t: 'Classifications in Brief: The Pipkin Classification of Femoral Head Fractures (CORR)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5916590/' },
+        { t: 'Traumatic Hip Dislocation (UK government synopsis of causation)', u: 'https://assets.publishing.service.gov.uk/media/5a7d965aed915d3fb9594a3d/traumatic_hip_dislocation.pdf' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
