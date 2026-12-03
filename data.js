@@ -2315,6 +2315,66 @@
         { t: 'Classifications in Brief: SDSG classification of lumbosacral spondylolisthesis', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7145059/' }
       ]
     },
+    {
+      id: 'torg', region: 'ankle',
+      name: { en: 'Torg classification (proximal fifth metatarsal fracture)', ar: 'تصنيف تورغ (كسر المشط الخامس الداني)' },
+      note: { en: 'Healing-stage classification for fractures distal to the tuberosity (Lawrence-Botte zones 2 and 3, the Jones and proximal shaft region), based on the fracture line and medullary sclerosis. Suggested management: type I non-operative (non-weight-bearing cast), type II non-operative or operative by functional demand, type III operative.',
+              ar: 'تصنيف لمرحلة الالتئام للكسور القاصية عن الحديبة (منطقتا لورانس-بوتي 2 و3، أي كسر جونز وجذع العظم الداني)، مبني على خط الكسر والتصلب النقوي. التدبير المقترح: النوع I غير جراحي (جبيرة مع عدم تحميل)، والنوع II جراحي أو غير جراحي حسب المتطلبات الوظيفية، والنوع III جراحي.' },
+      grades: [
+        ['I', 'Acute: narrow fracture line with sharp margins, minimal cortical hypertrophy, no intramedullary sclerosis', 'حاد: خط كسر ضيق بحواف حادة، ضخامة قشرية قليلة، لا تصلب داخل النقي'],
+        ['II', 'Delayed union: widened fracture line with adjacent lucency involving both cortices, partial obliteration of the medullary canal by sclerosis', 'التئام متأخر: خط كسر متسع مع صفاوة مجاورة يشمل القشرتين، وطمس جزئي للقناة النقوية بالتصلب'],
+        ['III', 'Nonunion: wide fracture line with periosteal new bone, complete obliteration of the medullary canal by sclerosis', 'عدم التئام: خط كسر واسع مع عظم جديد تحت السمحاق، وطمس كامل للقناة النقوية بالتصلب']
+      ],
+      verify: V(3, 'The three types and their radiographic features agree across Radiopaedia (Torg classification of proximal 5th metatarsal fractures, including the management suggestions in the note), the Archives of Trauma Research review (PMC5251206, section 3.2.2) and the AAFP metatarsal fracture review (Table 4, reproduced from Strayer 1999).', 'الأنواع الثلاثة وملامحها الشعاعية متفقة بين Radiopaedia (بما فيه اقتراحات التدبير في الملاحظة) ومراجعة أرشيف أبحاث الرضوح (PMC5251206) ومراجعة AAFP لكسور المشط (الجدول 4).'),
+      sources: [
+        { t: 'Radiopaedia: Torg classification of proximal 5th metatarsal fractures', u: 'https://radiopaedia.org/articles/torg-classification-of-proximal-5th-metatarsal-fractures' },
+        { t: 'Proximal Fifth Metatarsal Fractures: Anatomy, Classification, Treatment and Complications', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5251206/' },
+        { t: 'AAFP: Diagnosis and Management of Metatarsal Fractures', u: 'https://www.aafp.org/afp/2007/0915/p817' }
+      ]
+    },
+    {
+      id: 'ffp', region: 'pelvis',
+      name: { en: 'Rommens-Hofmann classification (fragility fractures of the pelvis, FFP)', ar: 'تصنيف رومنس-هوفمان (كسور الهشاشة في الحوض)' },
+      note: { en: 'For low-energy pelvic ring fractures in older adults, from a 245-patient series (Rommens and Hofmann 2013). First criterion is instability, second is location. Types I and II are treated conservatively (percutaneous fixation if conservative treatment fails in type II), types III and IV operatively. A CT is recommended for every pubic ramus fracture because over 80% of patients in the series had a posterior lesion. Validation studies found substantial reliability, with displacement judgement the main difficulty.',
+              ar: 'لكسور حلقة الحوض منخفضة الطاقة عند كبار السن، من سلسلة 245 مريضًا (رومنس وهوفمان 2013). المعيار الأول عدم الاستقرار والثاني الموقع. النوعان I وII يعالجان تحفظيًا (تثبيت عن طريق الجلد عند إخفاق التحفظ في النوع II)، والنوعان III وIV جراحيًا. يُوصى بمقطعية لكل كسر في فرع العانة لأن أكثر من ٨٠٪ من مرضى السلسلة كانت لديهم آفة خلفية. دراسات التحقق وجدت موثوقية جوهرية، مع صعوبة الحكم على الإزاحة.' },
+      grades: [
+        ['Ia', 'Unilateral anterior ring (pubic ramus) fracture only', 'كسر أمامي وحيد الجانب في الحلقة (فرع العانة) فقط'],
+        ['Ib', 'Bilateral anterior ring fractures only', 'كسور أمامية ثنائية الجانب في الحلقة فقط'],
+        ['IIa', 'Non-displaced posterior ring fracture without an anterior lesion', 'كسر خلفي غير منزاح في الحلقة دون آفة أمامية'],
+        ['IIb', 'Sacral ala crush with an anterior ring fracture', 'سحق جناح العجز مع كسر أمامي في الحلقة'],
+        ['IIc', 'Non-displaced sacral, sacroiliac or posterior ilium fracture with an anterior lesion', 'كسر عجزي أو عجزي حرقفي أو حرقفي خلفي غير منزاح مع آفة أمامية'],
+        ['IIIa', 'Displaced unilateral posterior ilium fracture with an anterior lesion', 'كسر حرقفي خلفي وحيد الجانب منزاح مع آفة أمامية'],
+        ['IIIb', 'Displaced unilateral sacroiliac disruption with an anterior lesion', 'انفصال عجزي حرقفي وحيد الجانب منزاح مع آفة أمامية'],
+        ['IIIc', 'Displaced unilateral sacral fracture with an anterior lesion', 'كسر عجزي وحيد الجانب منزاح مع آفة أمامية'],
+        ['IVa', 'Bilateral displaced posterior ilium fractures or sacroiliac disruptions', 'كسور حرقفية خلفية ثنائية منزاحة أو انفصالات عجزية حرقفية'],
+        ['IVb', 'Bilateral sacral (U or H type) fracture with spinopelvic dissociation', 'كسر عجزي ثنائي (شكل U أو H) مع انفصال فقري حوضي'],
+        ['IVc', 'Combination of different posterior instabilities', 'توليفة من عدم استقرارات خلفية مختلفة']
+      ],
+      verify: V(3, 'All eleven subtypes and the treatment protocol agree across the authors\' own clinical pathways review (PMC4306730, with per-subtype definitions and the CT recommendation), their operative indications review (PMC6394185, Table 1) and the 2023 update review (Journal of Musculoskeletal Surgery and Research). Original: Rommens and Hofmann, Injury 2013.', 'الأنواع الفرعية الأحد عشر وبروتوكول العلاج متفقة بين مراجعة المؤلفين للمسارات السريرية (PMC4306730، بتعريفات الأنواع وتوصية المقطعية) ومراجعتهم لدواعي الجراحة (PMC6394185، الجدول 1) ومراجعة التحديث 2023. الأصل: Rommens وHofmann، Injury 2013.'),
+      sources: [
+        { t: 'Clinical pathways for fragility fractures of the pelvic ring (PMC4306730)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4306730/' },
+        { t: 'When and How to Operate Fragility Fractures of the Pelvis? (PMC6394185)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6394185/' },
+        { t: 'Fragility fractures of the pelvis: an update (J Musculoskelet Surg Res)', u: 'https://journalmsr.com/fragility-fractures-of-the-pelvis-an-update/' }
+      ]
+    },
+    {
+      id: 'watsonballet', region: 'upper',
+      name: { en: 'Watson-Ballet classification (SLAC wrist)', ar: 'تصنيف واطسون-باليه (انهيار الزورقي الهلالي المتقدم في الرسغ)' },
+      note: { en: 'Progressive arthrosis pattern of the SLAC wrist (Watson and Ballet 1984). Stages 1 to 3 are original; stage 4 (pancarpal arthritis, allowing radiolunate involvement) was added later by Peterson and Szabo and by Weiss and Rodner. The same staging describes SNAC wrist, where the proximal radioscaphoid joint is preserved. Reliability is only moderate (kappa about 0.6), so it should not alone decide treatment.',
+              ar: 'نمط تدرج التهاب المفاصل التنكسي في رسغ SLAC (واطسون وباليه 1984). المراحل 1-3 أصلية؛ وأضيفت المرحلة 4 (التهاب مفاصل شامل الرسغ يسمح بإصابة المفصل الكعبري الهلالي) لاحقًا من بيترسون وزابو ومن فايس ورودنر. التدريج نفسه يصف رسغ SNAC حيث يُحفظ المفصل الكعبري الزورقي الداني. الموثوقية متوسطة فقط (كابا نحو 0.6) فلا يقرر وحده العلاج.' },
+      grades: [
+        ['1', 'Arthrosis between the radial styloid tip and the distal scaphoid', 'التهاب مفصل تنكسي بين ذروة الناتئ الكعبري والزورقي القاصي'],
+        ['2', 'Arthrosis of the whole radioscaphoid articulation', 'التهاب المفصل الكعبري الزورقي كاملاً'],
+        ['3', 'Arthrosis of the radioscaphoid and capitolunate joints; the capitate migrates proximally', 'التهاب المفصلين الكعبري الزورقي والرأسي الهلالي؛ يهاجر الرأسي دانيًا'],
+        ['4', 'Pancarpal arthrosis, with or without the distal radioulnar joint (later addition)', 'التهاب مفاصل شامل الرسغ مع أو بدون المفصل الكعبري الزندي القاصي (إضافة لاحقة)']
+      ],
+      verify: V(3, 'The four stages agree across the Classifications in Brief review (PMC6382201, including the attribution of stage 4 to Peterson-Szabo and Weiss-Rodner and the reliability figures in the note), Radiopaedia (scapholunate advanced collapse) and StatPearls (SLAC wrist, NBK537124). Original: Watson and Ballet, J Hand Surg Am 1984.', 'المراحل الأربع متفقة بين مراجعة Classifications in Brief (PMC6382201، بما فيها نسبة المرحلة 4 وأرقام الموثوقية في الملاحظة) وRadiopaedia وStatPearls (NBK537124). الأصل: Watson وBallet، J Hand Surg Am 1984.'),
+      sources: [
+        { t: 'Classifications in Brief: Watson and Ballet Classification of SLAC Wrist Arthritis (CORR)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6382201/' },
+        { t: 'Radiopaedia: Scapholunate advanced collapse', u: 'https://radiopaedia.org/articles/scapholunate-advanced-collapse' },
+        { t: 'StatPearls: Scapholunate Advanced Collapse (NBK537124)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK537124/' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
