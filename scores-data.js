@@ -1120,6 +1120,37 @@
     ]
   }); prep(defs[defs.length - 1]);
 
+
+  defs.push({
+    id: 'mirels', area: 'general',
+    name: { en: 'Mirels score (impending pathological fracture)', ar: 'مقياس ميريلز (الكسر المرضي الوشيك)' },
+    intro: { en: 'For a metastatic lesion in a long bone (not the spine): four items scored 1 to 3, total 4 to 12. Mirels 1989.', ar: 'لآفة نقيلية في عظم طويل (وليس العمود الفقري): أربعة بنود تُدرج من ١ إلى ٣، والمجموع من ٤ إلى ١٢. ميريلز 1989.' },
+    fields: [
+      { id: 'site', label: { en: 'Site of the lesion', ar: 'موضع الآفة' }, opts: [opt(1, 'Upper limb', 'الطرف العلوي'), opt(2, 'Lower limb', 'الطرف السفلي'), opt(3, 'Peritrochanteric region', 'منطقة حول المدورين')] },
+      { id: 'pain', label: { en: 'Pain', ar: 'الألم' }, opts: [opt(1, 'Mild', 'خفيف'), opt(2, 'Moderate', 'متوسط'), opt(3, 'Functional (limits use of the limb)', 'وظيفي (يحد من استخدام الطرف)')] },
+      { id: 'lesion', label: { en: 'Nature of the lesion', ar: 'طبيعة الآفة' }, opts: [opt(1, 'Blastic (sclerotic)', 'بانية (مُتصلّبة)'), opt(2, 'Mixed blastic and lytic', 'مختلطة بانية وحالّة'), opt(3, 'Lytic', 'حالّة للعظم')] },
+      { id: 'size', label: { en: 'Size of the lesion (fraction of bone diameter)', ar: 'حجم الآفة (نسبة من قطر العظم)' }, opts: [opt(1, 'Less than 1/3', 'أقل من الثلث'), opt(2, '1/3 to 2/3', 'من الثلث إلى الثلثين'), opt(3, 'More than 2/3', 'أكثر من الثلثين')] }
+    ],
+    bands: [
+      { min: 4, max: 7, en: '7 or less: radiotherapy and observation (fracture risk about 5% or less).', ar: '٧ أو أقل: علاج إشعاعي ومراقبة (خطر الكسر نحو ٥٪ أو أقل).' },
+      { min: 8, max: 8, en: '8: clinical judgement; fracture risk about 15%.', ar: '٨: حكم سريري؛ خطر الكسر نحو ١٥٪.' },
+      { min: 9, max: 12, en: '9 or more: prophylactic fixation indicated (fracture risk a third or more).', ar: '٩ أو أكثر: التثبيت الوقائي مُشار إليه (خطر الكسر ثلث أو أكثر).' }
+    ],
+    note: { en: 'Sensitivity about 91% but specificity only 35%, so some fixations will be unnecessary; strictly applying the rule at a score of 8 would fix two thirds of those patients needlessly. Site did not independently predict fracture in the original study, and pain is the most subjective item. Validated externally by Damron et al.', ar: 'الحساسية نحو ٩١٪ لكن النوعية ٣٥٪ فقط، لذا ستكون بعض التثبيتات غير لازمة؛ والتطبيق الحرفي عند درجة ٨ سيُثبت ثلثي هؤلاء المرضى دون فائدة. الموضع لم يتنبأ مستقلًا بالكسر في الدراسة الأصلية، والألم أكثر البنود ذاتية. تحقق خارجي من Damron وآخرين.' },
+    examples: [
+      { vals: { site: 1, pain: 1, lesion: 1, size: 1 }, total: 4 },
+      { vals: { site: 3, pain: 3, lesion: 3, size: 3 }, total: 12 },
+      { vals: { site: 2, pain: 2, lesion: 2, size: 2 }, total: 8 },
+      { vals: { site: 3, pain: 2, lesion: 3, size: 2 }, total: 10 }
+    ],
+    verify: { level: 3, en: 'All twelve item options, the thresholds (7 or less, 8, 9 or more), the fracture risk percentages and the sensitivity and specificity agree across the Classifications in Brief review (PMC3049613, Tables 1 and 2), Radiopaedia (Mirels classification) and the MDM-Portal data model. Original: Mirels H, Clin Orthop Relat Res 1989;249:256-264.', ar: 'خيارات البنود الاثنا عشر والعتبات (٧ أو أقل، ٨، ٩ أو أكثر) ونسب خطر الكسر والحساسية والنوعية متفقة بين مراجعة Classifications in Brief (PMC3049613، الجدولان 1 و2) وRadiopaedia ونموذج بيانات MDM-Portal. الأصل: Mirels H، Clin Orthop Relat Res 1989;249:256-264.' },
+    sources: [
+      { t: 'In Brief: Mirels Classification: Metastatic Disease in Long Bones and Impending Pathologic Fracture (CORR)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3049613/' },
+      { t: 'Radiopaedia: Mirels classification (pathological fracture risk)', u: 'https://radiopaedia.org/articles/mirels-classification-pathological-fracture-risk-1' },
+      { t: 'MDM-Portal: Mirels Score of Pathologic Fracture Risk', u: 'https://medical-data-models.org/28163' }
+    ]
+  }); prep(defs[defs.length - 1]);
+
   S.pending = [
     { name: { en: 'Local anaesthetic maximum dose: ropivacaine, levobupivacaine', ar: 'الجرعة القصوى للمخدر الموضعي: روبيفاكايين، ليفوبيوبيفاكايين' },
       note: { en: 'Only one source gives a per-kg figure (WFSA 2007: ropivacaine 3 to 4 mg/kg, levobupivacaine 2.5 to 3 mg/kg) and it marks both as insufficient data. The BNF gives absolute block doses only, so a second agreeing per-kg source is still needed.', ar: 'مصدر واحد فقط يعطي قيمة لكل كغ (WFSA 2007: روبيفاكايين ٣ إلى ٤ ملغ/كغ، وليفوبيوبيفاكايين ٢٫٥ إلى ٣ ملغ/كغ) ويصف كليهما بأنها بيانات غير كافية. وBNF يعطي جرعات مطلقة للإحصار فقط، لذا ما زال يلزم مصدر ثانٍ متفق لكل كغ.' } }

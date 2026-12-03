@@ -2193,6 +2193,67 @@
         { t: 'Ars Neurochirurgica: Schizas classification', u: 'https://www.ars-neurochirurgica.com/en/scores-and-classifications/schizas-classification' }
       ]
     },
+    {
+      id: 'genant', region: 'spine',
+      name: { en: 'Genant semiquantitative grading (osteoporotic vertebral fracture)', ar: 'التدريج شبه الكمي لجينانت (كسر الفقرة الهشاشي)' },
+      note: { en: 'Visual semiquantitative grading of thoracic and lumbar vertebral fractures (T4 to L4) on lateral radiographs, from Genant 1993. The deformity shape is reported separately: wedge (anterior height loss), biconcave (endplate) or crush (whole body). Shape does not change the grade. A spinal fracture index (sum of grades divided by vertebrae assessed) can follow a patient over time.',
+              ar: 'تدريج بصري شبه كمي لكسور الفقرات الصدرية والقطنية (T4 إلى L4) في الصور الجانبية، من جينانت 1993. يُذكر شكل التشوه منفصلًا: إسفيني (نقص الارتفاع الأمامي) أو مقعر الوجهين (الصفيحة الطرفية) أو سحقي (الجسم كله). الشكل لا يغير الدرجة. يمكن حساب مؤشر كسور العمود (مجموع الدرجات مقسومًا على عدد الفقرات) لمتابعة المريض.' },
+      grades: [
+        ['0', 'Normal', 'طبيعي'],
+        ['1', 'Mild: about 20 to 25% loss of vertebral height (10 to 20% loss of projected area)', 'خفيف: نقص ارتفاع الفقرة نحو ٢٠ إلى ٢٥٪ (نقص المساحة المسقطة ١٠ إلى ٢٠٪)'],
+        ['2', 'Moderate: about 25 to 40% loss of height (20 to 40% loss of area)', 'متوسط: نقص الارتفاع نحو ٢٥ إلى ٤٠٪ (نقص المساحة ٢٠ إلى ٤٠٪)'],
+        ['3', 'Severe: more than 40% loss of height (and of area)', 'شديد: نقص الارتفاع أكثر من ٤٠٪ (والمساحة كذلك)']
+      ],
+      verify: V(3, 'The grades and area ranges agree across the International Osteoporosis Foundation vertebral fracture page, the imaging review of vertebral fractures (PMC4056125, which gives the area figures for every grade) and StatPearls (Vertebral Fracture); Radiopaedia agrees on grades 2 and 3 but words grade 1 as under 25% height loss, so the grade 1 lower bound (20% versus any loss under 25%) is not identical between sources and is shown as 20 to 25. High observer agreement (93 to 99% intra, 90 to 99% inter) per Radiopaedia. Original: Genant et al, J Bone Miner Res 1993.', 'الدرجات ومديات المساحة متفقة بين صفحة المؤسسة الدولية لهشاشة العظام ومراجعة تصوير كسور الفقرات (PMC4056125 التي تعطي أرقام المساحة لكل درجة) وStatPearls؛ ويوافق Radiopaedia على الدرجتين 2 و3 لكنه يصيغ الدرجة 1 كنقص أقل من ٢٥٪، فالحد الأدنى للدرجة 1 ليس مطابقًا بين المصادر ويُعرض كـ٢٠ إلى ٢٥. اتفاق فاحصين عالٍ (٩٣-٩٩٪ ضمن الفاحص و٩٠-٩٩٪ بينهم) حسب Radiopaedia. الأصل: Genant وآخرون، J Bone Miner Res 1993.'),
+      sources: [
+        { t: 'International Osteoporosis Foundation: Assessing vertebral fractures', u: 'https://www.osteoporosis.foundation/health-professionals/fragility-fractures/assessing-vertebral-fractures' },
+        { t: 'Imaging of vertebral fractures (Indian J Endocrinol Metab)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4056125/' },
+        { t: 'Radiopaedia: Genant classification of vertebral fractures', u: 'https://radiopaedia.org/articles/genant-classification-of-vertebral-fractures' }
+      ]
+    },
+    {
+      id: 'graf', region: 'paeds',
+      name: { en: 'Graf classification (infant hip ultrasound, DDH)', ar: 'تصنيف غراف (موجات فوق صوتية لورك الرضيع، خلع الورك التطوري)' },
+      note: { en: 'Coronal static ultrasound of the infant hip. The alpha angle (bony roof depth) sets the type, the beta angle (cartilaginous roof) refines the subtype. Decentred hips (types III and IV) are described, not measured, because a dislocated hip cannot be placed in the standard plane. Treatment: type IIa is observed with rescanning, IIb and IIc need treatment at any age, and III and IV need immediate treatment.',
+              ar: 'موجات فوق صوتية إكليلية ساكنة لورك الرضيع. زاوية ألفا (عمق السقف العظمي) تحدد النوع، وزاوية بيتا (السقف الغضروفي) تدقق النوع الفرعي. الوراك اللامركزية (النوعان III وIV) توصف ولا تقاس لأن الورك المخلوع لا يوضع في المستوى القياسي. التدبير: النوع IIa يراقب بإعادة التصوير، وIIb وIIc يحتاجان علاجًا في أي عمر، وIII وIV يحتاجان علاجًا فوريًا.' },
+      grades: [
+        ['Ia', 'Mature centred hip: alpha 60 degrees or more, beta under 55; normal', 'ورك مركزي ناضج: ألفا ٦٠ درجة أو أكثر، بيتا أقل من ٥٥؛ طبيعي'],
+        ['Ib', 'Mature centred hip: alpha 60 degrees or more, beta over 55; normal, no follow-up needed', 'ورك مركزي ناضج: ألفا ٦٠ أو أكثر، بيتا أكثر من ٥٥؛ طبيعي بلا متابعة'],
+        ['IIa', 'Physiologically immature, centred: alpha 50 to 59 in an infant under 3 months (IIa+ maturing adequately for age, IIa- lagging, before 12 weeks); observe and rescan', 'غير ناضج فيزيولوجيًا مركزي: ألفا ٥٠ إلى ٥٩ لرضيع دون ٣ أشهر (IIa+ نضج ملائم للعمر، IIa- متأخر، قبل ١٢ أسبوعًا)؛ يراقب ويعاد تصويره'],
+        ['IIb', 'Alpha 50 to 59 in an infant over 3 months: pathologically dysplastic, needs treatment', 'ألفا ٥٠ إلى ٥٩ لرضيع فوق ٣ أشهر: خلل تنسج مرضي، يحتاج علاجًا'],
+        ['IIc', 'Critical range, centred: alpha 43 to 49, beta under 77; severely deficient bony roof; needs treatment at any age', 'المدى الحرج مركزي: ألفا ٤٣ إلى ٤٩، بيتا أقل من ٧٧؛ سقف عظمي ناقص بشدة؛ يحتاج علاجًا في أي عمر'],
+        ['IId (D)', 'Decentering: alpha 43 to 49, beta over 77; the femoral head is displacing and the cartilaginous roof is displaced', 'لامركز: ألفا ٤٣ إلى ٤٩، بيتا أكثر من ٧٧؛ رأس الفخذ يتزحزح والسقف الغضروفي منزاح'],
+        ['IIIa', 'Decentred (dislocated) hip, alpha under 43; cartilage roof pressed upwards without structural change (no echoes in the cartilaginous roof)', 'ورك لامركزي (مخلوع)، ألفا أقل من ٤٣؛ السقف الغضروفي مضغوط للأعلى دون تغير بنيوي (لا أصداء في السقف الغضروفي)'],
+        ['IIIb', 'Decentred hip, alpha under 43; cartilage roof pressed upwards with structural alteration (echoes in the cartilaginous roof)', 'ورك لامركزي، ألفا أقل من ٤٣؛ السقف الغضروفي مضغوط للأعلى مع تغير بنيوي (أصداء في السقف الغضروفي)'],
+        ['IV', 'Decentred hip, alpha under 43; cartilage roof pressed entirely downwards, labrum interposed between the femoral head and the acetabulum', 'ورك لامركزي، ألفا أقل من ٤٣؛ السقف الغضروفي مضغوط للأسفل تمامًا، والشفا منحشر بين رأس الفخذ والحق']
+      ],
+      verify: V(3, 'The types, alpha and beta thresholds and the age rules agree across Radiopaedia (Graf method for ultrasound classification of DDH, which includes the IIIa/IIIb split by roof echogenicity), the Graf practical notes review (Med Ultrason 2023, doi 10.11152/mu-4194, Table II) and the early DDH imaging review (PMC8688607). The practical notes use week-based ages (0 to 12 weeks for IIa) matching the 3-month rule. Descentred hips are diagnosed by description, not angles, per both reviews.', 'الأنواع وعتبتا ألفا وبيتا وقواعد العمر متفقة بين Radiopaedia (الذي يشمل تقسيم IIIa/IIIb بصدى السقف) ومراجعة الملاحظات العملية لغراف (Med Ultrason 2023، الجدول II) ومراجعة التصوير المبكر لخلع الورك التطوري (PMC8688607). الملاحظات العملية تستخدم أعمارًا بالأسابيع (٠-١٢ أسبوعًا لـIIa) مطابقة لقاعدة الثلاثة أشهر. الوراك اللامركزية تشخص وصفًا لا بالزوايا حسب المراجعتين.'),
+      sources: [
+        { t: 'Radiopaedia: Graf method for ultrasound classification of DDH', u: 'https://radiopaedia.org/articles/graf-method-for-ultrasound-classification-of-developmental-dysplasia-of-the-hip' },
+        { t: 'Hip sonography according to Graf: practical notes (Med Ultrason 2023)', u: 'https://doi.org/10.11152/mu-4194' },
+        { t: 'Practice Essentials of Imaging in Early Diagnosis of DDH', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8688607/' }
+      ]
+    },
+    {
+      id: 'wagner', region: 'ankle',
+      name: { en: 'Wagner-Meggitt classification (diabetic foot ulcer)', ar: 'تصنيف فاغنر-ميغيت (قرحة القدم السكرية)' },
+      note: { en: 'The oldest diabetic foot ulcer system (Meggitt, modified by Wagner 1979), grading mainly by depth. It ignores area, neuropathy, infection and ischaemia separately, and most patients cluster at grades 2 to 3, so the 2023 IWGDF guideline recommends SINBAD (or WIfI) for communication and audit, and IDSA/IWGDF for infection, with Wagner kept because it is so widely reported.',
+              ar: 'أقدم نظام لقرحة القدم السكرية (ميغيت، عدله فاغنر 1979)، يدرج حسب العمق أساسًا. يتجاهل المساحة والاعتلال العصبي والعدوى والإقفار كل على حدة، ويتجمع معظم المرضى في الدرجتين 2-3، لذا توصي إرشادات IWGDF 2023 باستخدام SINBAD (أو WIfI) للتواصل والتدقيق وIDSA/IWGDF للعدوى، مع الإبقاء على فاغنر لكثرة استخدامه في الأدبيات.' },
+      grades: [
+        ['0', 'Pre- or post-ulcerative site; skin intact', 'موضع قبل تقرحي أو بعد تقرحي؛ الجلد سليم'],
+        ['1', 'Superficial ulcer', 'قرحة سطحية'],
+        ['2', 'Deep ulcer reaching tendon, bone or joint capsule', 'قرحة عميقة تبلغ الوتر أو العظم أو محفظة المفصل'],
+        ['3', 'Deep ulcer with abscess or osteomyelitis', 'قرحة عميقة مع خراج أو التهاب عظم ونقي'],
+        ['4', 'Gangrene of the forefoot', 'غنغرينة مقدمة القدم'],
+        ['5', 'Gangrene of the whole foot', 'غنغرينة القدم كاملة']
+      ],
+      verify: V(3, 'All six grades agree across the IWGDF 2023 classification guideline (which cites the original Meggitt-Wagner wording and supplies the limitations in the note), the diabetic foot treatment review (PMC4218993, Table 1) and the five-system comparison study (PMC7949506). The IWGDF recommendations quoted are from the 2023 guideline itself.', 'الدرجات الست متفقة بين إرشاد IWGDF 2023 للتصنيف (الذي يستشهد بصياغة ميغيت-فاغنر الأصلية ويورد القيود المذكورة في الملاحظة) ومراجعة علاج القدم السكرية (PMC4218993، الجدول 1) ودراسة مقارنة الأنظمة الخمسة (PMC7949506). توصيات IWGDF المقتبسة من إرشاد 2023 نفسه.'),
+      sources: [
+        { t: 'IWGDF 2023: Guidelines on the classification of foot ulcers in people with diabetes', u: 'https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-03-Classification-Guideline.pdf' },
+        { t: 'Treatment of the diabetic foot - to amputate or not?', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4218993/' },
+        { t: 'Comparison of five systems of classification of diabetic foot ulcers (Int Wound J)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7949506/' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
