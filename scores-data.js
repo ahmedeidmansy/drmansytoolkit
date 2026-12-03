@@ -1152,6 +1152,43 @@
   }); prep(defs[defs.length - 1]);
 
 
+  defs.push({
+    id: 'katagiri', area: 'tumour-spine',
+    name: { en: 'Revised Katagiri score (skeletal metastases prognosis)', ar: 'مقياس كاتاغيري المعدل (إنذار النقائل العظمية)' },
+    intro: { en: 'Six prognostic factors, total 0 to 10, estimating survival after detection of symptomatic skeletal metastases (2014 revision).', ar: 'ستة عوامل إنذارية، المجموع من ٠ إلى ١٠، لتقدير البقيا بعد كشف النقائل العظمية العرضية (مراجعة 2014).' },
+    fields: [
+      { id: 'prim', label: { en: 'Primary tumour growth group', ar: 'مجموعة نمو الورم البدئي' }, opts: [
+        opt(0, 'Slow: hormone-dependent breast or prostate, thyroid, myeloma, lymphoma', 'بطيء: ثدي أو بروستاتا هرموني الاعتماد، درقية، ورم نقوي، لمفوما'),
+        opt(2, 'Moderate: targeted-drug lung, hormone-independent breast or prostate, kidney, endometrium, ovary, sarcoma, others', 'متوسط: رئة بالعلاج الموجه، ثدي أو بروستاتا غير هرموني الاعتماد، كلية، بطانة رحم، مبيض، ساركوما، غيرها'),
+        opt(3, 'Rapid: other lung, colorectal, gastric, pancreatic, head and neck, esophageal, urological, melanoma, liver, gallbladder, cervix, unknown origin', 'سريع: رئة أخرى، قولوني مستقيمي، معدة، بنكرياس، رأس وعنق، مريء، بولي، ميلانوما، كبد، مرارة، عنق رحم، مجهول المنشأ')] },
+      { id: 'visc', label: { en: 'Visceral or cerebral metastases', ar: 'النقائل الحشوية أو الدماغية' }, opts: [opt(0, 'None', 'لا يوجد'), opt(1, 'Nodular', 'عقيدية'), opt(2, 'Disseminated (pleural, peritoneal or leptomeningeal)', 'منتثرة (جنبية أو صفاقية أو سحائية)')] },
+      { id: 'lab', label: { en: 'Laboratory data', ar: 'البيانات المخبرية' }, opts: [
+        opt(0, 'Normal', 'طبيعية'),
+        opt(1, 'Abnormal: CRP 0.4 mg/dL or more, LDH 250 IU/L or more, or albumin under 3.7 g/dL', 'شاذة: CRP ‏0.4‏ mg/dL فأكثر، أو LDH ‏250‏ IU/L فأكثر، أو ألبومين أقل من 3.7 g/dL'),
+        opt(2, 'Critical: platelets under 100000, calcium 10.3 mg/dL or more, or bilirubin 1.4 mg/dL or more', 'حرجة: صفيحات أقل من 100000، أو كالسيوم 10.3 mg/dL فأكثر، أو بيليروبين 1.4 mg/dL فأكثر')] },
+      { id: 'ps', label: { en: 'Performance status (ECOG)', ar: 'الحالة الوظيفية (ECOG)' }, opts: [opt(0, 'PS 0 to 2', 'PS ‏٠ إلى ٢'), opt(1, 'PS 3 or 4', 'PS ‏٣ أو ٤')] },
+      { id: 'chemo', label: { en: 'Previous chemotherapy', ar: 'علاج كيميائي سابق' }, opts: [opt(0, 'No', 'لا'), opt(1, 'Yes', 'نعم')] },
+      { id: 'mult', label: { en: 'Multiple skeletal metastases', ar: 'نقائل عظمية متعددة' }, opts: [opt(0, 'No', 'لا'), opt(1, 'Yes', 'نعم')] }
+    ],
+    bands: [
+      { min: 0, max: 3, en: '0 to 3: low risk. 1-year survival 91%, 2-year 78% in the derivation cohort.', ar: '٠ إلى ٣: خطر منخفض. البقيا سنة ٩١٪ وسنتين ٧٨٪ في مجموعة الاشتقاق.' },
+      { min: 4, max: 6, en: '4 to 6: intermediate risk. 1-year survival 49%, 2-year 28% in the derivation cohort.', ar: '٤ إلى ٦: خطر متوسط. البقيا سنة ٤٩٪ وسنتين ٢٨٪ في مجموعة الاشتقاق.' },
+      { min: 7, max: 10, en: '7 to 10: high risk. 1-year survival 6%, 2-year 2% in the derivation cohort.', ar: '٧ إلى ١٠: خطر عالٍ. البقيا سنة ٦٪ وسنتين ٢٪ في مجموعة الاشتقاق.' }
+    ],
+    note: { en: 'A prognosis estimate from a single-centre Japanese cohort (808 patients, 2005 to 2008, largely pre-targeted-therapy), not a treatment rule; modern systemic therapy improves survival beyond these figures. It applies to skeletal metastases at any site, not only the spine.', ar: 'تقدير إنذاري من مجموعة يابانية وحيدة المركز (808 مرضى، 2005-2008، قبل عصر العلاجات الموجهة غالبًا)، وليس قاعدة علاجية؛ العلاجات الجهازية الحديثة تحسن البقيا فوق هذه الأرقام. ينطبق على النقائل العظمية في أي موضع لا العمود فقط.' },
+    examples: [
+      { vals: { prim: 0, visc: 0, lab: 0, ps: 0, chemo: 0, mult: 0 }, total: 0 },
+      { vals: { prim: 2, visc: 1, lab: 1, ps: 1, chemo: 1, mult: 1 }, total: 7 },
+      { vals: { prim: 3, visc: 2, lab: 2, ps: 1, chemo: 1, mult: 1 }, total: 10 }
+    ],
+    verify: { level: 2,
+      en: 'All six factors, their points, the lab thresholds and the survival figures are taken from the original 2014 revised Katagiri paper (PMC4302686, Tables 4 to 6; the middle worked example reproduces the paper\'s own worked example). The literature review of metastatic spine scoring systems (PMC6698555) independently describes the same factor set for the revised Katagiri score.',
+      ar: 'العوامل الستة ونقاطها وعتبات المختبر وأرقام البقيا مأخوذة من ورقة كاتاغيري المعدلة الأصلية 2014 (PMC4302686، الجداول 4-6؛ والمثال المحسوب الأوسط يطابق مثال الورقة نفسها). وتصف مراجعة مقاييس أورام العمود النقيلية (PMC6698555) مجموعة العوامل نفسها بشكل مستقل.' },
+    sources: [
+      { t: 'Katagiri et al: New prognostic factors and scoring system for patients with skeletal metastasis (Cancer Med 2014)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4302686/' },
+      { t: 'Classification and scoring systems for metastatic spine tumors: a literature review (PMC6698555)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6698555/' }
+    ]
+  });
   S.pending = [
     { name: { en: 'Local anaesthetic maximum dose: ropivacaine, levobupivacaine', ar: 'الجرعة القصوى للمخدر الموضعي: روبيفاكايين، ليفوبيوبيفاكايين' },
       note: { en: 'Only one source gives a per-kg figure (WFSA 2007: ropivacaine 3 to 4 mg/kg, levobupivacaine 2.5 to 3 mg/kg) and it marks both as insufficient data. The BNF gives absolute block doses only, so a second agreeing per-kg source is still needed.', ar: 'مصدر واحد فقط يعطي قيمة لكل كغ (WFSA 2007: روبيفاكايين ٣ إلى ٤ ملغ/كغ، وليفوبيوبيفاكايين ٢٫٥ إلى ٣ ملغ/كغ) ويصف كليهما بأنها بيانات غير كافية. وBNF يعطي جرعات مطلقة للإحصار فقط، لذا ما زال يلزم مصدر ثانٍ متفق لكل كغ.' } }
