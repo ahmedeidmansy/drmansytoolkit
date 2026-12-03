@@ -1926,6 +1926,74 @@
         { t: 'Ars Neurochirurgica: Frankel classification', u: 'https://www.ars-neurochirurgica.com/en/scores-and-classifications/frankel-classification' }
       ]
     },
+    {
+      id: 'diastachdjian', region: 'paeds',
+      name: { en: 'Dias-Tachdjian classification (paediatric ankle fracture)', ar: 'تصنيف دياس-تاتشدجيان (كسر الكاحل عند الأطفال)' },
+      note: { en: 'Applies the Lauge-Hansen mechanism logic to the growing ankle: the first word is the foot position, the second the direction of the force. Each mechanism produces a characteristic Salter-Harris pattern and stage sequence, which predicts which physis is at risk. Axial compression and adolescent transitional fractures (Tillaux, triplane) sit outside the four core patterns; see the transitional-fracture entry for those.',
+              ar: 'يطبق منطق Lauge-Hansen الآلي على كاحل النمو: الكلمة الأولى هي وضع القدم والثانية اتجاه القوة. كل آلية تنتج نمط Salter-Harris مميزًا وتسلسل مراحل، فيتنبأ بأي مشاشة معرضة للخطر. كسور الانضغاط المحوري والكسور الانتقالية عند المراهقين (Tillaux والمستوى الثلاثي) خارج الأنماط الأربعة الأساسية؛ راجع مدخل الكسور الانتقالية.' },
+      grades: [
+        ['Supination-inversion', 'The most common pattern with the highest complication rate. Stage 1: avulsion of the distal fibular epiphysis (Salter-Harris I or II). Stage 2: adds a distal tibial fracture, usually Salter-Harris III or IV', 'النمط الأكثر شيوعًا والأعلى مضاعفات. المرحلة 1: قلع مشاشة الشظية القاصية (Salter-Harris I أو II). المرحلة 2: يضيف كسرًا في الظنبوب القاصي، عادة Salter-Harris III أو IV'],
+        ['Supination-plantarflexion', 'Salter-Harris II of the distal tibia with a posterior metaphyseal fragment; fibular fracture rare; easily missed on the AP view', 'Salter-Harris II للظنبوب القاصي مع قطعة مشاشية خلفية؛ وكسر الشظية نادر؛ ويسهل تفويته في الصورة الأمامية الخلفية'],
+        ['Supination-external rotation', 'Stage 1: Salter-Harris II of the distal tibia with the metaphyseal fragment displaced posteriorly. Stage 2: adds a spiral fibular fracture', 'المرحلة 1: Salter-Harris II للظنبوب القاصي مع إزاحة القطعة المشاشية خلفيًا. المرحلة 2: تضيف كسرًا لولبيًا في الشظية'],
+        ['Pronation-eversion-external rotation', 'Salter-Harris I or II of the distal tibia with a transverse fibular fracture and marked valgus deformity; the tibial fragment displaces laterally; about 15 to 20 percent of paediatric ankle fractures', 'Salter-Harris I أو II للظنبوب القاصي مع كسر شظية مستعرض وتشوه روحان واضح؛ وتنزاح القطعة الظنبوبية وحشيًا؛ ويشكل نحو ١٥-٢٠٪ من كسور كاحل الأطفال']
+      ],
+      verify: V(2, 'The four mechanisms and their stage-by-stage Salter-Harris patterns agree between orthofracs (Dias-Tachdjian classification of ankle fractures) and the Cambridge Orthopaedics paediatric ankle fractures page, including the most-common status of supination-inversion and the 15 to 20 percent share of pronation-eversion-external rotation.', 'الآليات الأربع وأنماط Salter-Harris مرحلة بمرحلة متفقة بين orthofracs وصفحة Cambridge Orthopaedics لكسور كاحل الأطفال، بما في ذلك كون الانقلاب مع الانبطاح هو الأكثر شيوعًا وحصة النطاق مع البسط والدوران الخارجي ١٥-٢٠٪.'),
+      sources: [
+        { t: 'orthofracs: Dias-Tachdjian classification of ankle fractures', u: 'https://www.orthofracs.com/fracs/orthopaedic-classifications/classifications-of-paediatric-trauma-fractures/dias-tachdijian-classification-of-ankle-fractures/' },
+        { t: 'Cambridge Orthopaedics: Paediatric ankle fractures', u: 'https://www.cambridgeorthopaedics.com/easytrauma/classification/paediatric/p%20ankle/paediatric_ankle_fractures.htm' }
+      ]
+    },
+    {
+      id: 'ogden', region: 'paeds',
+      name: { en: 'Ogden classification (physeal injury, extended)', ar: 'تصنيف أوغدن (إصابة المشاشة، الموسع)' },
+      note: { en: 'Extends Salter-Harris: types I to V mirror the five Salter-Harris patterns (each with subtypes that stratify growth-arrest risk), type VI is the Rang perichondral-ring injury, and types VII to IX cover injuries to the bone\u0027s other growth mechanisms. Salter-Harris remains the system in everyday use; Ogden adds the injuries it misses.',
+              ar: 'يوسع Salter-Harris: الأنواع I إلى V تطابق أنماط Salter-Harris الخمسة (لكل منها أنواع فرعية تدرج خطر توقف النمو)، والنوع VI هو إصابة الحلقة المحيطة بالغضروف لـ Rang، والأنواع VII إلى IX تغطي إصابات آليات النمو الأخرى في العظم. يبقى Salter-Harris النظام المستخدم يوميًا؛ ويضيف أوغدن الإصابات التي يفوتها.' },
+      grades: [
+        ['I-V', 'The five Salter-Harris patterns, with Ogden subtypes (for example IB is a fracture through the ossifying germinal layer)', 'أنماط Salter-Harris الخمسة، مع أنواع أوغدن الفرعية (مثل IB كسر عبر الطبقة الإنباتية المتعظمة)'],
+        ['VI', 'Injury to the perichondral ring of Ranvier (Rang type VI); high risk of peripheral growth arrest and angular deformity', 'إصابة الحلقة المحيطة بالغضروف (Ranvier) (النوع VI لـ Rang)؛ خطر عالٍ لتوقف النمو المحيطي والتشوه الزاوي'],
+        ['VII', 'Intraepiphyseal (osteochondral) fracture that does not involve the physis itself', 'كسر داخل المشاشة (عظمي غضروفي) لا يشمل المشاشة النامية نفسها'],
+        ['VIII', 'Metaphyseal fracture that injures the metaphyseal growth and remodelling mechanism', 'كسر مشاشي يصيب آلية النمو وإعادة التشكيل في المشاش'],
+        ['IX', 'Injury to the diaphyseal periosteal (appositional) growth mechanism, for example after burns or degloving', 'إصابة آلية النمو السمحاقي (الإضافي) للجسم العظمي، كما بعد الحروق أو سلخ الأنسجة']
+      ],
+      verify: V(2, 'The nine-type structure agrees between the physeal-fracture emergency review (PMC8780638: Ogden VII epiphyseal, VIII metaphyseal, IX periosteal, added to Salter-Harris) and Classifications in Brief (Salter-Harris classification, PMC5052189: nine types, subclassifications of the five Salter-Harris patterns plus new types covering metaphyseal, diaphyseal, periosteal, zone of Ranvier and epiphyseal perichondrium). Wording nuance: the Classifications in Brief text counts four new growth mechanisms within the three added types; the three-type presentation of PMC8780638 is shown.', 'بنية الأنواع التسعة متفقة بين مراجعة كسور المشاشة في الطوارئ (PMC8780638) وClassifications in Brief (PMC5052189). فارق صياغة: تعد الأخيرة أربع آليات نمو جديدة ضمن الأنواع الثلاثة المضافة؛ والمعروض عرض الأنواع الثلاثة من PMC8780638.'),
+      sources: [
+        { t: 'Approach to Suspected Physeal Fractures in the Emergency Department (Open Access Emerg Med 2021)', u: PMC('PMC8780638') },
+        { t: 'Salter-Harris Classification of Pediatric Physeal Fractures. ' + CIB + ' 2016', u: PMC('PMC5052189') }
+      ]
+    },
+    {
+      id: 'andersonmontesano', region: 'spine',
+      name: { en: 'Anderson-Montesano classification (occipital condyle fracture)', ar: 'تصنيف أندرسون-مونتيسانو (كسر اللقمة القفوية)' },
+      note: { en: 'Descriptive CT-based system for occipital condyle fractures, grouped by morphology and implied craniocervical stability. Because it is purely descriptive, the Tuli classification (which adds MRI ligament findings and management) is often used alongside it. Any condyle fracture mandates evaluation for craniocervical dissociation.',
+              ar: 'نظام وصفي مقطعي لكسور اللقمة القفوية، مجمع حسب الشكل والثبات القفوي الرقبي المستنتج. ولأنه وصفي بحت، يُستخدم تصنيف Tuli (الذي يضيف نتائج الأربطة بالرنين والتدبير) إلى جانبه غالبًا. أي كسر في اللقمة يستلزم تقييم انفصال المفصل القفوي الرقبي.' },
+      grades: [
+        ['I', 'Impaction: comminution of the condyle with minimal or no displacement into the foramen magnum; axial-loading mechanism; stable (tectorial membrane and contralateral alar ligament intact)', 'انضغاطي: سحق اللقمة مع إزاحة قليلة أو معدومة نحو الثقبة العظمى؛ آلية التحميل المحوري؛ مستقر (الغشاء السقفي والرباط الجناحي المقابل سليمان)'],
+        ['II', 'Basilar skull type: the condyle fracture is part of a fracture extending into the posterior skull base; direct blow mechanism; stable', 'نمط قاعدة الجمجمة: كسر اللقمة جزء من كسر ممتد إلى قاعدة الجمجمة الخلفية؛ آلية الضربة المباشرة؛ مستقر'],
+        ['III', 'Avulsion: a small inferomedial fragment pulled toward the odontoid tip by the alar ligament; rotation and/or lateral bending mechanism; potentially unstable', 'قلعي: قطعة صغيرة سفلية إنسية منجذبة نحو ذروة النتوء السني بالرباط الجناحي؛ آلية الدوران و/أو الانحناء الجانبي؛ يحتمل عدم الاستقرار']
+      ],
+      verify: V(2, 'The three types with their morphology, mechanism and stability agree between Radiopaedia (Anderson and Montesano classification of occipital condyle fractures) and the clinical relevance review of occipital condyle fractures (PMC7546049, which quotes the type definitions in its methods, including the inferomedial alar-ligament avulsion of type III).', 'الأنواع الثلاثة بشكلها وآليتها وثباتها متفقة بين Radiopaedia ومراجعة الأهمية السريرية لكسور اللقمة القفوية (PMC7546049، التي تقتبس تعريفات الأنواع في منهجيتها، بما في ذلك قلع الرباط الجناحي السفلي الإنسي في النوع III).'),
+      sources: [
+        { t: 'Radiopaedia: Anderson and Montesano classification of occipital condyle fractures', u: 'https://radiopaedia.org/articles/anderson-and-montesano-classification-of-occipital-condyle-fractures' },
+        { t: 'Clinical relevance of occipital condyle fractures (J Craniovertebr Junction Spine 2020)', u: PMC('PMC7546049') }
+      ]
+    },
+    {
+      id: 'fieldinghawkins', region: 'spine',
+      name: { en: 'Fielding-Hawkins classification (atlanto-axial rotatory fixation)', ar: 'تصنيف فيلدينغ-هوكينز (التثبيت الدوراني للمفصل الأطلسي المحوري)' },
+      note: { en: 'Four types of fixed atlanto-axial rotatory subluxation, graded by anterior displacement of the atlas on CT. An atlanto-dens interval over 3 mm in an adult or 4 to 5 mm in a child is abnormal. Type I is by far the most common; types II to IV imply progressive ligament failure and worse prognosis.',
+              ar: 'أربعة أنواع لتثبيت تحت الخلع الدوراني الأطلسي المحوري، مدرجة بإزاحة الأطلس الأمامية في المقطعية. المسافة الأطلسية السنية فوق 3 ملم عند البالغ أو 4-5 ملم عند الطفل غير طبيعية. النوع I هو الأكثر شيوعًا بفارق كبير؛ والأنواع II إلى IV توحي بفشل رباطي متدرج وإنذار أسوأ.' },
+      grades: [
+        ['I', 'Simple rotatory fixation without anterior displacement; the dens acts as the pivot; transverse ligament intact; the most common type', 'تثبيت دوراني بسيط دون إزاحة أمامية؛ يعمل النتوء السني محورًا؛ والرباط المستعرض سليم؛ وهو الأكثر شيوعًا'],
+        ['II', 'Rotatory fixation with 3 to 5 mm anterior displacement; the opposite facet acts as the pivot; transverse ligament injured', 'تثبيت دوراني مع إزاحة أمامية 3 إلى 5 ملم؛ يعمل الوجيه المقابل محورًا؛ والرباط المستعرض مصاب'],
+        ['III', 'Rotatory fixation with more than 5 mm anterior displacement; both lateral atlanto-axial joints subluxed anteriorly; transverse and alar ligaments (and facet capsules) injured', 'تثبيت دوراني مع إزاحة أمامية أكثر من 5 ملم؛ كلا المفصلين الأطلسيين المحوريين الوحشيين تحت مخلوعين أماميًا؛ والرباطان المستعرض والجناحي (وأمحفظة الوجيهين) مصابة'],
+        ['IV', 'Rotatory fixation with posterior displacement of the atlas; both joints subluxed posteriorly; rare', 'تثبيت دوراني مع إزاحة الأطلس خلفيًا؛ كلا المفصلين تحت مخلوعين خلفيًا؛ نادر']
+      ],
+      verify: V(2, 'The four types, the 3 to 5 mm and over 5 mm displacement thresholds and the ligament-injury sequence agree between Radiopaedia (atlantoaxial rotatory fixation, Fielding and Hawkins section) and the RadClass Fielding classification page (including the intact transverse ligament pivot of type I and the abnormal atlanto-dens intervals).', 'الأنواع الأربعة وعتبتا الإزاحة 3-5 ملم وأكثر من 5 ملم وتسلسل إصابة الأربطة متفقة بين Radiopaedia وصفحة RadClass لتصنيف Fielding، بما في ذلك محورية الرباط المستعرض السليم في النوع I والمسافات الأطلسية السنية غير الطبيعية.'),
+      sources: [
+        { t: 'Radiopaedia: Atlantoaxial rotatory fixation', u: 'https://radiopaedia.org/articles/atlantoaxial-rotatory-fixation-1' },
+        { t: 'RadClass: Fielding classification of atlanto-axial rotatory fixation', u: 'http://radclass.mudr.org/content/fielding-classification-atlanto-axial-rotatory-fixation' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {

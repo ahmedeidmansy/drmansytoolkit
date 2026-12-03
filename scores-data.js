@@ -1000,6 +1000,66 @@
       { t: 'StatPearls: Patellar Instability', u: 'https://www.ncbi.nlm.nih.gov/books/NBK482427/' }
     ]
   });
+  defs.push({
+    id: 'tokuhashi', area: 'tumour-spine',
+    name: { en: 'Revised Tokuhashi score (spinal metastases prognosis)', ar: 'مقياس توكوهاشي المعدل (إنذار نقائل العمود الفقري)' },
+    intro: { en: 'Six prognostic items, total 0 to 15, estimating survival in spinal metastases to inform the surgical strategy.', ar: 'ستة بنود إنذارية، المجموع من ٠ إلى ١٥، لتقدير البقيا في نقائل العمود الفقري وتوجيه الاستراتيجية الجراحية.' },
+    fields: [
+      { id: 'cond', label: { en: 'General condition (Karnofsky performance status)', ar: 'الحالة العامة (حالة كارنوفسكي الوظيفية)' }, opts: [opt(0, 'Poor (KPS 10 to 40)', 'ضعيفة (KPS ١٠ إلى ٤٠)'), opt(1, 'Moderate (KPS 50 to 70)', 'متوسطة (KPS ٥٠ إلى ٧٠)'), opt(2, 'Good (KPS 80 to 100)', 'جيدة (KPS ٨٠ إلى ١٠٠)')] },
+      { id: 'extra', label: { en: 'Number of extraspinal bone metastases', ar: 'عدد النقائل العظمية خارج العمود' }, opts: [opt(0, '3 or more', '٣ أو أكثر'), opt(1, '1 to 2', '١ إلى ٢'), opt(2, 'None', 'لا يوجد')] },
+      { id: 'vert', label: { en: 'Number of vertebral (spinal) metastases', ar: 'عدد النقائل الفقرية (الشوكية)' }, opts: [opt(0, '3 or more', '٣ أو أكثر'), opt(1, '2', '٢'), opt(2, '1', '١')] },
+      { id: 'organ', label: { en: 'Metastases to major internal organs', ar: 'نقائل الأعضاء الداخلية الرئيسية' }, opts: [opt(0, 'Unresectable', 'غير قابلة للاستئصال'), opt(1, 'Resectable', 'قابلة للاستئصال'), opt(2, 'None', 'لا يوجد')] },
+      { id: 'prim', label: { en: 'Primary site of the cancer', ar: 'الموضع البدئي للسرطان' }, opts: [opt(0, 'Lung, osteosarcoma, stomach, bladder, esophagus, pancreas', 'الرئة، الساركوما العظمية، المعدة، المثانة، المريء، البنكرياس'), opt(1, 'Liver, gallbladder, unidentified', 'الكبد، المرارة، مجهول'), opt(2, 'Other sites', 'مواضع أخرى'), opt(3, 'Kidney, uterus', 'الكلية، الرحم'), opt(4, 'Rectum', 'المستقيم'), opt(5, 'Thyroid, breast, prostate, carcinoid tumour', 'الدرقية، الثدي، البروستاتا، الورم السرطاوي')] },
+      { id: 'palsy', label: { en: 'Spinal cord palsy (Frankel grade)', ar: 'الشلل النخاعي (درجة فرانكل)' }, opts: [opt(0, 'Complete (Frankel A, B)', 'كامل (فرانكل A، B)'), opt(1, 'Incomplete (Frankel C, D)', 'غير كامل (فرانكل C، D)'), opt(2, 'None (Frankel E)', 'لا يوجد (فرانكل E)')] }
+    ],
+    bands: [
+      { min: 0, max: 8, en: '0 to 8: predicted survival under 6 months (conservative or palliative surgery in the published criteria).', ar: '٠ إلى ٨: بقيا متوقعة أقل من ٦ أشهر (تدبير محافظ أو جراحة تلطيفية في المعايير المنشورة).' },
+      { min: 9, max: 11, en: '9 to 11: predicted survival 6 months or more (palliative or marginal excision in the published criteria).', ar: '٩ إلى ١١: بقيا متوقعة ٦ أشهر أو أكثر (استئصال تلطيفي أو هامشي في المعايير المنشورة).' },
+      { min: 12, max: 15, en: '12 to 15: predicted survival 1 year or more (wide or marginal excision in the published criteria).', ar: '١٢ إلى ١٥: بقيا متوقعة سنة أو أكثر (استئصال واسع أو هامشي في المعايير المنشورة).' }
+    ],
+    note: { en: 'A prognosis estimate, not a treatment rule. External validation studies report predictive accuracy of 51 to 88 percent, and modern systemic therapies have improved survival beyond what the 2005 cohorts saw. The original 1990 version (0 to 12, primary site scored 0 to 2) is also still quoted.', ar: 'تقدير إنذاري وليس قاعدة علاجية. تذكر دراسات التحقق الخارجية دقة تنبؤية ٥١ إلى ٨٨٪، والعلاجات الجهازية الحديثة حسّنت البقيا عما شهدته مجموعات 2005. النسخة الأصلية لعام 1990 (من ٠ إلى ١٢، والموضع البدئي من ٠ إلى ٢) لا تزال مذكورة أيضًا.' },
+    examples: [
+      { vals: { cond: 2, extra: 2, vert: 2, organ: 2, prim: 5, palsy: 2 }, total: 15 },
+      { vals: { cond: 1, extra: 1, vert: 1, organ: 1, prim: 2, palsy: 1 }, total: 7 },
+      { vals: { cond: 0, extra: 0, vert: 0, organ: 0, prim: 0, palsy: 0 }, total: 0 }
+    ],
+    verify: { level: 2,
+      en: 'The six items, their points and the three prognosis bands are taken from the review authored by Tokuhashi (PMC6698555, Table 4, the revised 2005 score). The comparison study (PMC4035401, Table 2) agrees on every item it reproduces but omits the vertebral-metastases item from its table, and the narrative review (PMC6125937, Table 2) misprints two primary-site rows and a total band; the complete Tokuhashi-authored table is shown. The 51 to 88 percent accuracy range comes from PMC6125937.',
+      ar: 'البنود الستة ونقاطها ونطاقات الإنذار الثلاثة مأخوذة من المراجعة بقلم توكوهاشي (PMC6698555، جدول 4، مقياس 2005 المعدل). وتوافق دراسة المقارنة (PMC4035401، جدول 2) على كل بند تعيد إنتاجه لكنها تحذف بند النقائل الفقرية من جدولها، بينما تطبع المراجعة السردية (PMC6125937، جدول 2) صفين من الموضع البدئي ونطاقًا كليًا بشكل خاطئ؛ لذا يُعرض جدول توكوهاشي الكامل. مجال الدقة ٥١-٨٨٪ من PMC6125937.' },
+    sources: [
+      { t: 'Classification and scoring systems for metastatic spine tumors: a literature review (Tokuhashi, Spine Surg Relat Res 2017)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6698555/' },
+      { t: 'A comparison of the modified Tokuhashi and Tomita scores (Can J Surg 2014)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4035401/' }
+    ]
+  });
+  defs.push({
+    id: 'tomita', area: 'tumour-spine',
+    name: { en: 'Tomita score (spinal metastases prognosis)', ar: 'مقياس توميتا (إنذار نقائل العمود الفقري)' },
+    intro: { en: 'Three prognostic factors, total 2 to 10, estimating survival in spinal metastases to guide between intra-compartmental excision and palliative care.', ar: 'ثلاثة عوامل إنذارية، المجموع من ٢ إلى ١٠، لتقدير البقيا في نقائل العمود الفقري والاختيار بين الاستئصال والرعاية التلطيفية.' },
+    fields: [
+      { id: 'prim', label: { en: 'Primary tumour growth rate', ar: 'سرعة نمو الورم البدئي' }, opts: [opt(1, 'Slow growth (breast, thyroid, etc.)', 'بطيء النمو (الثدي، الدرقية، إلخ)'), opt(2, 'Moderate growth (kidney, uterus, etc.)', 'متوسط النمو (الكلية، الرحم، إلخ)'), opt(4, 'Rapid growth (lung, stomach, etc.)', 'سريع النمو (الرئة، المعدة، إلخ)')] },
+      { id: 'visc', label: { en: 'Visceral metastases', ar: 'النقائل الحشوية' }, opts: [opt(0, 'None', 'لا يوجد'), opt(2, 'Treatable', 'قابلة للعلاج'), opt(4, 'Untreatable', 'غير قابلة للعلاج')] },
+      { id: 'bone', label: { en: 'Bone metastases', ar: 'النقائل العظمية' }, opts: [opt(1, 'Solitary or isolated', 'وحيدة أو معزولة'), opt(2, 'Multiple', 'متعددة')] }
+    ],
+    bands: [
+      { min: 2, max: 3, en: '2 to 3: predicted survival over 2 years (wide or marginal excision in the published criteria).', ar: '٢ إلى ٣: بقيا متوقعة أكثر من سنتين (استئصال واسع أو هامشي في المعايير المنشورة).' },
+      { min: 4, max: 5, en: '4 to 5: predicted survival 1 to 2 years (marginal or intralesional excision).', ar: '٤ إلى ٥: بقيا متوقعة سنة إلى سنتين (استئصال هامشي أو داخل الآفة).' },
+      { min: 6, max: 7, en: '6 to 7: predicted survival 6 to 12 months (palliative decompression or stabilization).', ar: '٦ إلى ٧: بقيا متوقعة ٦ إلى ١٢ شهرًا (تخفيف ضغط أو تثبيت تلطيفي).' },
+      { min: 8, max: 10, en: '8 to 10: predicted survival under 3 months (supportive care).', ar: '٨ إلى ١٠: بقيا متوقعة أقل من ٣ أشهر (رعاية داعمة).' }
+    ],
+    note: { en: 'The published table prints overlapping boundaries (2-4, 4-6, 6-8, 8-10); a boundary score (4, 6 or 8) is shown in the higher band here. Tomita also described a 7-type surgical classification of the tumour compartment, which is separate from this prognostic score. The score correlates with the Tokuhashi systems and shares their validation limits.', ar: 'يطبع الجدول المنشور حدودًا متداخلة (٢-٤، ٤-٦، ٦-٨، ٨-١٠)؛ وتُعرض الدرجة الحدية (٤ أو ٦ أو ٨) هنا في النطاق الأعلى. وصف توميتا أيضًا تصنيفًا جراحيًا سباعي الأنواع لحجرة الورم، وهو منفصل عن هذا المقياس الإنذاري. يترابط المقياس مع نظامي توكوهاشي ويشاركهما حدود التحقق.' },
+    examples: [
+      { vals: { prim: 1, visc: 0, bone: 1 }, total: 2 },
+      { vals: { prim: 2, visc: 2, bone: 2 }, total: 6 },
+      { vals: { prim: 4, visc: 4, bone: 2 }, total: 10 }
+    ],
+    verify: { level: 2,
+      en: 'The three factors and their points agree between the Tokuhashi-authored review of metastatic spine scoring systems (PMC6698555, Table 5, which also gives the prognosis bands and the treatment implications) and the comparison study (PMC4035401, Table 1, which confirms the item points including the zero-point no-visceral-metastasis row).',
+      ar: 'العوامل الثلاثة ونقاطها متفقة بين مراجعة توكوهاشي لأنظمة تسجيل نقائل العمود (PMC6698555، جدول 5، الذي يذكر أيضًا نطاقات الإنذار ودلالات العلاج) ودراسة المقارنة (PMC4035401، جدول 1، التي تؤكد نقاط البنود بما فيها صف صفر لغياب النقائل الحشوية).' },
+    sources: [
+      { t: 'Classification and scoring systems for metastatic spine tumors: a literature review (Spine Surg Relat Res 2017)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6698555/' },
+      { t: 'A comparison of the modified Tokuhashi and Tomita scores (Can J Surg 2014)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4035401/' }
+    ]
+  });
   S.pending = [
     { name: { en: 'Local anaesthetic maximum dose: ropivacaine, levobupivacaine', ar: 'الجرعة القصوى للمخدر الموضعي: روبيفاكايين، ليفوبيوبيفاكايين' },
       note: { en: 'Only one source gives a per-kg figure (WFSA 2007: ropivacaine 3 to 4 mg/kg, levobupivacaine 2.5 to 3 mg/kg) and it marks both as insufficient data. The BNF gives absolute block doses only, so a second agreeing per-kg source is still needed.', ar: 'مصدر واحد فقط يعطي قيمة لكل كغ (WFSA 2007: روبيفاكايين ٣ إلى ٤ ملغ/كغ، وليفوبيوبيفاكايين ٢٫٥ إلى ٣ ملغ/كغ) ويصف كليهما بأنها بيانات غير كافية. وBNF يعطي جرعات مطلقة للإحصار فقط، لذا ما زال يلزم مصدر ثانٍ متفق لكل كغ.' } }
