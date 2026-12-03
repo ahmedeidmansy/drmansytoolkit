@@ -1276,6 +1276,51 @@
       { t: 'Physiopedia: Shoulder Pain and Disability Index', u: 'https://www.physio-pedia.com/Shoulder_Pain_and_Disability_Index_(SPADI)' }
     ]
   });
+  defs.push({
+    id: 'ikdc', area: 'knee',
+    name: { en: 'IKDC subjective knee score: score entry', ar: 'مقياس IKDC الذاتي للركبة: إدخال الدرجة' },
+    intro: { en: 'Enter the sum of the completed item scores and the maximum possible sum of those items from a completed 2000 IKDC Subjective Knee Evaluation Form (item 10a excluded). The calculator applies the official revised scoring: sum divided by maximum possible, times 100. Higher scores mean better function and fewer symptoms. Item wording is not reproduced here; complete the official AOSSM form first (link below).', ar: 'أدخل مجموع درجات البنود المكتملة والمجموع الأقصى الممكن لتلك البنود من نموذج تقييم الركبة الذاتي IKDC لعام 2000 (البند 10a مستبعد). تطبق الحاسبة التسجيل الرسمي المعدل: المجموع مقسومًا على الأقصى الممكن مضروبًا في ١٠٠. الدرجات الأعلى تعني وظيفة أفضل وأعراضًا أقل. لا تُعاد صياغة البنود هنا؛ أكمل النموذج الرسمي من AOSSM أولًا (الرابط أدناه).' },
+    fields: [
+      num('sum', 'Sum of completed item scores (0 to 87)', 'مجموع درجات البنود المكتملة (٠ إلى ٨٧)', 0, 87),
+      num('max', 'Maximum possible sum of completed items (87 if all 18 scored)', 'المجموع الأقصى الممكن للبنود المكتملة (٨٧ إذا سُجلت الـ ١٨ كلها)', 1, 87)
+    ],
+    calc: function (v) {
+      if (v.sum > v.max) return { total: null, text: { en: 'The sum of item scores cannot exceed the maximum possible sum: recheck the entries.', ar: 'لا يمكن أن يتجاوز مجموع الدرجات المجموع الأقصى الممكن: راجع المدخلات.' } };
+      var s = Math.round(v.sum / v.max * 1000) / 10;
+      return { total: s, text: { en: 'IKDC score ' + s + ' out of 100. 100 means no limitation in daily or sports activities and no symptoms. Compare with age- and sex-based US population norms where relevant.', ar: 'درجة IKDC ‏' + s + ' من ١٠٠. الدرجة ١٠٠ تعني غياب أي قيد في الأنشطة اليومية أو الرياضية وغياب الأعراض. قارنها بالقيم المرجعية للسكان الأمريكيين حسب العمر والجنس عند الحاجة.' } };
+    },
+    note: { en: 'Score-entry only: the AOSSM no-fee use of the IKDC form is for academic research investigators and allows no changes, so the item wording is not reproduced. The official form and a scoring spreadsheet (with percentile norms) are linked below. The score is valid with up to two missing items (at least 16 answered); with missing items, the maximum possible sum is that of the completed items only.', ar: 'إدخال الدرجة فقط: الاستخدام المجاني لنموذج IKDC من AOSSM مخصص للباحثين الأكاديميين ولا يسمح بأي تغيير، لذا لا تُعاد صياغة البنود. النموذج الرسمي وجدول التسجيل الإلكتروني (مع الشرائح المئينية المرجعية) مربوطان أدناه. الدرجة صالحة مع بندين ناقصين كحد أقصى (١٦ بندًا مكتملًا على الأقل)؛ وعند نقص بنود يكون المجموع الأقصى الممكن مجموع البنود المكتملة فقط.' },
+    verify: { level: 3,
+      en: 'The revised scoring formula (sum of completed items divided by their maximum possible sum, times 100; full form maximum 87; up to two missing items allowed) matches the official AOSSM scoring instructions on the form itself (sportsmed.org), which also give the worked example of 45 over 87 equals 51.7, and the Arthritis Care and Research measures review (PMC4336550).',
+      ar: 'صيغة التسجيل المعدلة (مجموع البنود المكتملة مقسومًا على مجموعها الأقصى الممكن مضروبًا في ١٠٠؛ أقصى النموذج الكامل ٨٧؛ يُسمح ببندين ناقصين) مطابقة لتعليمات التسجيل الرسمية على النموذج نفسه (sportsmed.org)، الذي يعطي أيضًا المثال المحسوب 45 على 87 يساوي 51.7، ومراجعة مقاييس Arthritis Care and Research (PMC4336550).' },
+    sources: [
+      { t: 'AOSSM: 2000 IKDC Subjective Knee Evaluation Form (official form with scoring instructions)', u: 'https://www.sportsmed.org/uploads/main/files/general/IKDC/AOSSM_IKDC_English_US.pdf' },
+      { t: 'Measures of Knee Function (Arthritis Care Res 2011, PMC4336550)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4336550/' }
+    ]
+  });
+  defs.push({
+    id: 'quickdash', area: 'upper',
+    name: { en: 'QuickDASH score-entry calculator', ar: 'حاسبة إدخال درجة QuickDASH' },
+    intro: { en: 'Enter the sum of the completed item responses (each 1 to 5) and how many items were completed (10 or 11) from a completed QuickDASH form. The calculator applies the official formula: mean minus 1, times 25, for a 0 to 100 score. Higher scores mean more disability. Item wording is not reproduced here; complete the official Institute for Work & Health form first (link below).', ar: 'أدخل مجموع إجابات البنود المكتملة (كل بند من ١ إلى ٥) وعدد البنود المكتملة (١٠ أو ١١) من نموذج QuickDASH. تطبق الحاسبة الصيغة الرسمية: المتوسط ناقص ١ مضروبًا في ٢٥ لدرجة من ٠ إلى ١٠٠. الدرجات الأعلى تعني إعاقة أكبر. لا تُعاد صياغة البنود هنا؛ أكمل النموذج الرسمي من معهد العمل والصحة أولًا (الرابط أدناه).' },
+    fields: [
+      num('sum', 'Sum of completed responses (10 to 55)', 'مجموع الإجابات المكتملة (١٠ إلى ٥٥)', 10, 55),
+      num('n', 'Number of completed items (10 or 11)', 'عدد البنود المكتملة (١٠ أو ١١)', 10, 11)
+    ],
+    calc: function (v) {
+      if (v.sum > v.n * 5 || v.sum < v.n) return { total: null, text: { en: 'The sum does not fit the number of completed items (each item scores 1 to 5): recheck the entries.', ar: 'المجموع لا يناسب عدد البنود المكتملة (كل بند من ١ إلى ٥): راجع المدخلات.' } };
+      var s = Math.round(((v.sum / v.n) - 1) * 25 * 10) / 10;
+      return { total: s, text: { en: 'QuickDASH score ' + s + ' out of 100. 0 means no disability, 100 the most severe disability. A change of about 12 to 15 points is the range patients are likely to notice; interpret against the person\'s own baseline, not as a pass/fail threshold.', ar: 'درجة QuickDASH ‏' + s + ' من ١٠٠. الصفر يعني غياب الإعاقة و١٠٠ أشد إعاقة. فرق نحو ١٢-١٥ نقطة هو المجال المرجح أن يلاحظه المرضى؛ فسّرها مقابل خط الأساس للشخص نفسه لا كعتبة نجاح ورسوب.' } };
+    },
+    note: { en: 'Score-entry only: the Institute for Work & Health permits only some not-for-profit uses of the QuickDASH without changes and requires written permission for other uses, so the item wording is not reproduced. A score can be calculated only when at least 10 of the 11 items are answered. The optional sport/music and work modules are scored separately and are not part of this score.', ar: 'إدخال الدرجة فقط: يسمح معهد العمل والصحة ببعض الاستخدامات غير الربحية لـ QuickDASH دون تغيير ويشترط إذنًا خطيًا للاستخدامات الأخرى، لذا لا تُعاد صياغة البنود. لا تُحسب الدرجة إلا بإكمال ١٠ من ١١ بندًا على الأقل. الوحدتان الاختياريتان (الرياضة/الموسيقى والعمل) تُسجلان منفصلتين وليستا جزءًا من هذه الدرجة.' },
+    verify: { level: 3,
+      en: 'The formula (mean of completed responses minus 1, times 25), the at-least-10-of-11 rule, the 0 to 100 direction and the module exclusion match the official IWH QuickDASH scoring document (dash.iwh.on.ca), the Medbridge scoring guide (which gives the worked example of a sum of 30 over 11 items scoring 43.3 and the 12 to 15 point meaningful-change range from a 2024 meta-analysis) and the UCSF EARS scoring summary.',
+      ar: 'الصيغة (متوسط الإجابات المكتملة ناقص ١ مضروبًا في ٢٥) وقاعدة إكمال ١٠ من ١١ واتجاه المجال ٠-١٠٠ واستبعاد الوحدات مطابقة لوثيقة التسجيل الرسمية لـ IWH (dash.iwh.on.ca) ودليل Medbridge (الذي يعطي المثال المحسوب مجموع 30 على 11 بندًا يساوي 43.3 ومجال الفرق المهم 12-15 نقطة من تحليل شامل 2024) وملخص UCSF EARS.' },
+    sources: [
+      { t: 'Institute for Work & Health: The QuickDASH Outcome Measure, Information for Users (official scoring)', u: 'https://dash.iwh.on.ca/sites/dash/files/downloads/QuickDASH_scoring_2010.pdf' },
+      { t: 'Medbridge: QuickDASH Assessment Guide and Scoring', u: 'https://www.medbridge.com/blog/quickdash-what-it-measures-how-to-score-it-and-why-it-matters' },
+      { t: 'UCSF EARS: QuickDASH scoring summary', u: 'https://ears.ucsf.edu/en/tools/occupational-therapy-adult-quickdash' }
+    ]
+  });
   S.pending = [
     { name: { en: 'Local anaesthetic maximum dose: ropivacaine, levobupivacaine', ar: 'الجرعة القصوى للمخدر الموضعي: روبيفاكايين، ليفوبيوبيفاكايين' },
       note: { en: 'Only one source gives a per-kg figure (WFSA 2007: ropivacaine 3 to 4 mg/kg, levobupivacaine 2.5 to 3 mg/kg) and it marks both as insufficient data. The BNF gives absolute block doses only, so a second agreeing per-kg source is still needed.', ar: 'مصدر واحد فقط يعطي قيمة لكل كغ (WFSA 2007: روبيفاكايين ٣ إلى ٤ ملغ/كغ، وليفوبيوبيفاكايين ٢٫٥ إلى ٣ ملغ/كغ) ويصف كليهما بأنها بيانات غير كافية. وBNF يعطي جرعات مطلقة للإحصار فقط، لذا ما زال يلزم مصدر ثانٍ متفق لكل كغ.' } }
