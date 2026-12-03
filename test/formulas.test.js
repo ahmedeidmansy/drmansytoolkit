@@ -39,10 +39,10 @@ has(run('catondeschamps', { a: 63, b: 45 }), /1\.40.*alta/);
 has(run('catondeschamps', { a: 22, b: 45 }), /0\.49.*baja/);
 has(run('catondeschamps', { a: 45, b: 0 }), /positive numbers/, 'zero length refused');
 // Insall-Salvati: 50/45 = 1.11 normal; 56/45 = 1.24 alta; 35/45 = 0.78 baja; bad input refused
-has(run('insallsalvati', { a: 50, b: 45 }), /1\.11.*normal/);
-has(run('insallsalvati', { a: 56, b: 45 }), /1\.24.*alta/);
-has(run('insallsalvati', { a: 35, b: 45 }), /0\.78.*baja/);
-has(run('insallsalvati', { a: 50, b: 0 }), /positive numbers/, 'zero length refused');
+has(run('isr', { tl: 50, pl: 45 }), /Ratio 1\.11.*normal/);
+has(run('isr', { tl: 56, pl: 45 }), /Ratio 1\.24.*alta/);
+has(run('isr', { tl: 35, pl: 45 }), /Ratio 0\.78.*baja/);
+has(run('isr', { tl: 50, pl: 0 }), /Out of range/, 'zero length refused');
 // Blackburne-Peel: 36/45 = 0.80 normal; 47/45 = 1.04 alta; 20/45 = 0.44 baja; bad input refused
 has(run('blackburnepeel', { a: 36, b: 45 }), /0\.80.*normal/);
 has(run('blackburnepeel', { a: 47, b: 45 }), /1\.04.*alta/);

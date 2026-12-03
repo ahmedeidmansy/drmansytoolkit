@@ -589,7 +589,7 @@
   defs.push({
     id: 'isr', area: 'knee', noPoints: true,
     name: { en: 'Insall-Salvati ratio (patella height)', ar: 'نسبة Insall-Salvati (ارتفاع الرضفة)' },
-    intro: { en: 'On a lateral knee view: patellar tendon length (lower pole of the patella to the tibial tubercle, posterior surface) divided by the greatest diagonal length of the patella.', ar: 'في الصورة الجانبية للركبة: طول وتر الرضفة (من القطب السفلي للرضفة إلى الحدبة الظنبوبية) مقسومًا على أكبر طول قطري للرضفة.' },
+    intro: { en: 'On a lateral knee view: patellar tendon length (lower pole of the patella to the tibial tubercle, posterior surface) divided by the greatest diagonal length of the patella. The modified Insall-Salvati uses the articular surface length instead of the whole patella when the lower pole is elongated. The ratio is unreliable when the tibial tuberosity is abnormal, for example after Osgood-Schlatter disease or tuberosity osteotomy; use Blackburne-Peel or Caton-Deschamps then.', ar: 'في الصورة الجانبية للركبة: طول وتر الرضفة (من القطب السفلي للرضفة إلى الحدبة الظنبوبية) مقسومًا على أكبر طول قطري للرضفة. النسبة المعدلة تستخدم طول السطح المفصلي بدل كامل الرضفة عند استطالة القطب السفلي. النسبة غير موثوقة عند شذوذ الحديبة الظنبوبية كما بعد داء أوزغود-شلاتر أو قطع عظم الحديبة؛ استخدم Blackburne-Peel أو Caton-Deschamps حينها.' },
     fields: [num('tl', 'Patellar tendon length (mm)', 'طول وتر الرضفة (ملم)', 10, 100), num('pl', 'Patellar length (mm)', 'طول الرضفة (ملم)', 10, 80)],
     calc: function (v) {
       var r = v.tl / v.pl, c;
@@ -951,31 +951,6 @@
     ]
   });
   defs.push({
-    id: 'insallsalvati', area: 'knee', noPoints: true,
-    name: { en: 'Insall-Salvati ratio (patellar height)', ar: 'نسبة Insall-Salvati (ارتفاع الرضفة)' },
-    intro: { en: 'Patellar height on a 30-degree flexed lateral knee radiograph (or sagittal MRI). A is the patellar tendon length, from the lower pole of the patella along the posterior tendon surface to its tibial insertion; B is the greatest pole-to-pole patellar length. The ratio is A divided by B. The modified Insall-Salvati uses the articular surface length instead of the whole patella when the lower pole is elongated.', ar: 'ارتفاع الرضفة على أشعة جانبية للركبة بثنية ٣٠ درجة (أو مقطعية رنينية سهمية). A هو طول وتر الرضفة من القطب السفلي على السطح الخلفي للوتر حتى منشئه الظنبوبي؛ وB هو أطول مسافة بين قطبي الرضفة. النسبة هي A مقسومًا على B. النسبة المعدلة تستخدم طول السطح المفصلي بدل كامل الرضفة عند استطالة القطب السفلي.' },
-    fields: [
-      num('a', 'A: patellar tendon length, lower pole to tibial insertion (mm)', 'A: طول وتر الرضفة من القطب السفلي إلى المنشأ الظنبوبي (ملم)', 1, 200),
-      num('b', 'B: greatest pole-to-pole patellar length (mm)', 'B: أطول مسافة بين قطبي الرضفة (ملم)', 1, 100)
-    ],
-    calc: function (v) {
-      var a = Number(v.a), b = Number(v.b);
-      if (isNaN(a) || isNaN(b) || a <= 0 || b <= 0) return { total: null, text: { en: 'Both distances must be positive numbers of millimetres. No ratio shown.', ar: 'يجب أن تكون المسافتان رقمين موجبين بالمليمتر. لا تظهر نسبة.' } };
-      var r = Math.round((a / b) * 100) / 100;
-      var band = r > 1.2 ? { en: 'over 1.2: patella alta', ar: 'أكثر من ١٫٢: رضفة عالية (alta)' }
-        : r < 0.8 ? { en: 'under 0.8: patella baja', ar: 'أقل من ٠٫٨: رضفة منخفضة (baja)' }
-        : { en: '0.8 to 1.2: normal patellar height', ar: '٠٫٨ إلى ١٫٢: ارتفاع رضفة طبيعي' };
-      return { total: r, text: { en: 'Insall-Salvati ratio ' + r.toFixed(2) + ' (' + band.en + '). These are radiograph thresholds; on MRI the accepted thresholds shift (baja under 0.74, alta over 1.5). The ratio is unreliable when the tibial tuberosity is abnormal, for example after Osgood-Schlatter disease or osteotomy; use Blackburne-Peel or Caton-Deschamps instead.', ar: 'نسبة Insall-Salvati ' + r.toFixed(2) + ' (' + band.ar + '). هذه عتبات الأشعة؛ أما في الرنين فتنزاح العتبات المقبولة (المنخفضة تحت ٠٫٧٤ والعالية فوق ١٫٥). النسبة غير موثوقة عند شذوذ الحديبة الظنبوبية كما بعد داء أوزغود-شلاتر أو قطع العظم؛ استخدم Blackburne-Peel أو Caton-Deschamps بدلًا منها.' } };
-    },
-    verify: { level: 2,
-      en: 'The landmarks (tendon length over greatest patellar length) and the radiograph thresholds (baja under 0.8, normal 0.8 to 1.2, alta over 1.2) agree between Radiopaedia (Insall-Salvati ratio, which also gives the MRI thresholds shown in the result text) and StatPearls (Patellar Instability). The tibial tuberosity caveat is stated by both Radiopaedia and the Cambridge Orthopaedics patellar height page.',
-      ar: 'المعالم (طول الوتر على أطول قياس للرضفة) وعتبات الأشعة (المنخفضة تحت ٠٫٨، الطبيعي ٠٫٨ إلى ١٫٢، العالية فوق ١٫٢) متفقة بين Radiopaedia (الذي يذكر أيضًا عتبات الرنين المعروضة في نص النتيجة) وStatPearls. وتنبيه الحديبة الظنبوبية مذكور في Radiopaedia وصفحة Cambridge Orthopaedics.' },
-    sources: [
-      { t: 'Radiopaedia: Insall-Salvati ratio', u: 'https://radiopaedia.org/articles/insall-salvati-ratio' },
-      { t: 'StatPearls: Patellar Instability', u: 'https://www.ncbi.nlm.nih.gov/books/NBK482427/' }
-    ]
-  });
-  defs.push({
     id: 'blackburnepeel', area: 'knee', noPoints: true,
     name: { en: 'Blackburne-Peel ratio (patellar height)', ar: 'نسبة Blackburne-Peel (ارتفاع الرضفة)' },
     intro: { en: 'Patellar height on a lateral knee radiograph flexed at least 30 degrees. Draw a horizontal line along the tibial plateau. A is the perpendicular distance from that line to the inferior aspect of the patellar articular surface; B is the length of the patellar articular surface. The ratio is A divided by B. It does not depend on the tibial tuberosity, so it stays usable after Osgood-Schlatter disease or tuberosity osteotomy, and it has higher interobserver reliability than Insall-Salvati.', ar: 'ارتفاع الرضفة على أشعة جانبية للركبة بثنية ٣٠ درجة على الأقل. ارسم خطًا أفقيًا على مستوى هضبة الظنبوب. A هي المسافة العمودية من ذلك الخط إلى الحد السفلي للسطح المفصلي للرضفة؛ وB هو طول السطح المفصلي للرضفة. النسبة هي A مقسومًا على B. لا تعتمد على الحديبة الظنبوبية، لذا تبقى صالحة بعد داء أوزغود-شلاتر أو قطع عظم الحديبة، وهي أعلى اتفاقًا بين الفاحصين من Insall-Salvati.' },
@@ -1060,6 +1035,91 @@
       { t: 'A comparison of the modified Tokuhashi and Tomita scores (Can J Surg 2014)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4035401/' }
     ]
   });
+
+  defs.push({
+    id: 'bohler', area: 'foot', noPoints: true,
+    name: { en: 'Bohler angle (calcaneus)', ar: 'زاوية بولر (العقب)' },
+    intro: { en: 'On a lateral foot radiograph: the angle between a line from the highest point of the anterior process to the highest point of the posterior facet, and a line from the posterior facet to the highest point of the calcaneal tuberosity. Enter the measured angle.', ar: 'في الصورة الجانبية للقدم: الزاوية بين خط من أعلى نقطة في الناتئ الأمامي إلى أعلى نقطة في الوجه الخلفي، وخط من الوجه الخلفي إلى أعلى نقطة في حدوبة العقب. أدخل الزاوية المقاسة.' },
+    fields: [num('a', 'Bohler angle (degrees)', 'زاوية بولر (درجات)', 0, 90)],
+    calc: function (v) {
+      var a = v.a, c;
+      if (a < 20) c = ['below 20: reduced, consistent with posterior facet collapse in an intra-articular calcaneal fracture', 'أقل من ٢٠: منخفضة، تتوافق مع انهيار الوجه الخلفي في كسر العقب داخل المفصل'];
+      else if (a <= 40) c = ['20 to 40: normal range', '٢٠ إلى ٤٠: المدى الطبيعي'];
+      else c = ['above 40: above the usual published range, check the landmarks and projection', 'أكثر من ٤٠: فوق المدى المنشور المعتاد، راجع النقاط التشريحية والإسقاط'];
+      return { total: null, text: { en: a + ' degrees, ' + c[0] + '. A normal angle does not exclude a non-displaced fracture, and a mildly reduced angle can be normal for that person; compare with the other side when in doubt. Radiopaedia gives the normal range as 25 to 40, the wider 20 to 40 is used by Merck Manual, BOFAS and POSNA.', ar: a + ' درجة، ' + c[1] + '. الزاوية الطبيعية لا تستبعد كسرًا غير منزاح، وقد يكون الانخفاض الطفيف طبيعيًا لدى بعض الأشخاص؛ قارن بالجانب الآخر عند الشك. يذكر Radiopaedia المدى الطبيعي ٢٥ إلى ٤٠، بينما يستخدم Merck Manual وBOFAS وPOSNA المدى الأوسع ٢٠ إلى ٤٠.' } };
+    },
+    verify: { level: 3, en: 'The measurement landmarks agree across Merck Manual Professional, POSNA, BOFAS Hyperbook and Radiopaedia. The normal range is 20 to 40 in Merck, POSNA, BOFAS and the Royal Children\'s Hospital Melbourne guideline; Radiopaedia quotes 25 to 40 citing Lau 2022 (JAAOS), so the lower bound is shown as 20 with the 25 discrepancy named. Poor interobserver reliability reported (Otero 2015).', ar: 'نقاط القياس متفقة بين Merck Manual Professional وPOSNA وBOFAS Hyperbook وRadiopaedia. المدى الطبيعي ٢٠ إلى ٤٠ في Merck وPOSNA وBOFAS وإرشاد مستشفى الأطفال الملكي في ملبورن؛ بينما يذكر Radiopaedia ٢٥ إلى ٤٠ استنادًا إلى Lau 2022، لذا يُعرض الحد الأدنى ٢٠ مع ذكر الخلاف. سُجلت موثوقية ضعيفة بين القياسين (Otero 2015).' },
+    sources: [
+      { t: 'Merck Manual Professional: Bohler angle', u: 'https://www.merckmanuals.com/professional/multimedia/image/bohler-angle' },
+      { t: 'BOFAS Hyperbook: Radiology - Alignment (Bohler and Gissane)', u: 'https://www.bofas.org.uk/hyperbook/radiology/2-alignment' },
+      { t: 'Radiopaedia: Bohler angle', u: 'https://radiopaedia.org/articles/bohler-angle-2' },
+      { t: 'POSNA Study Guide: Calcaneus fractures', u: 'https://posna.org/physician-education/study-guide/calcaneus-fractures' }
+    ]
+  }); prep(defs[defs.length - 1]);
+
+  defs.push({
+    id: 'gissane', area: 'foot', noPoints: true,
+    name: { en: 'Gissane angle (critical angle of Gissane)', ar: 'زاوية جيسان (الزاوية الحرجة)' },
+    intro: { en: 'On a lateral foot radiograph: the angle where the downward slope of the posterior facet meets the upward slope of the anterior process, at the calcaneal sulcus. Enter the measured angle.', ar: 'في الصورة الجانبية للقدم: الزاوية عند التقاء المنحدر الهابط للوجه الخلفي مع المنحدر الصاعد للناتئ الأمامي عند ثلم العقب. أدخل الزاوية المقاسة.' },
+    fields: [num('a', 'Gissane angle (degrees)', 'زاوية جيسان (درجات)', 60, 180)],
+    calc: function (v) {
+      var a = v.a, c;
+      if (a < 120) c = ['below 120: below the published normal range', 'أقل من ١٢٠: أدنى من المدى الطبيعي المنشور'];
+      else if (a <= 145) c = ['120 to 145: normal range', '١٢٠ إلى ١٤٥: المدى الطبيعي'];
+      else c = ['above 145: increased, suggests a calcaneal fracture with impaction of the facet', 'أكثر من ١٤٥: مرتفعة، توحي بكسر في العقب مع انطمار الوجه'];
+      return { total: null, text: { en: a + ' degrees, ' + c[0] + '. A normal angle does not exclude a fracture. Gissane is less reliable and less used than the Bohler angle; surgery aims to restore both to normal. Population means vary (for example a Saudi series mean 116, range 96 to 152).', ar: a + ' درجة، ' + c[1] + '. الزاوية الطبيعية لا تستبعد الكسر. زاوية جيسان أقل موثوقية وأقل استخدامًا من زاوية بولر؛ وتهدف الجراحة إلى إعادة كلتيهما إلى الطبيعي. تتفاوت متوسطات الشعوب (مثلاً سلسلة سعودية بمتوسط ١١٦ ومدى ٩٦ إلى ١٥٢).' } };
+    },
+    verify: { level: 2, en: 'Landmarks and the normal range 120 to 145 agree between Radiopaedia (citing Lau 2022, JAAOS) and BOFAS Hyperbook, and an ESSR educational poster gives the same 120 to 145 with over 145 indicating fracture. Population variation documented in a Saudi Medical Journal series (mean 116, range 96 to 152), which does not change the published range but is named here.', ar: 'النقاط والمدى الطبيعي ١٢٠ إلى ١٤٥ متفقان بين Radiopaedia (استنادًا إلى Lau 2022) وBOFAS Hyperbook، ولوحة تعليمية في ESSR تعطي المدى نفسه مع كون القيمة فوق ١٤٥ مؤشرًا للكسر. وُثق التفاوت بين الشعوب في سلسلة بالمجلة الطبية السعودية (متوسط ١١٦، مدى ٩٦ إلى ١٥٢)، وهو لا يغير المدى المنشور لكنه مذكور هنا.' },
+    sources: [
+      { t: 'Radiopaedia: Gissane angle', u: 'https://radiopaedia.org/articles/gissane-angle' },
+      { t: 'BOFAS Hyperbook: Radiology - Alignment (Bohler and Gissane)', u: 'https://www.bofas.org.uk/hyperbook/radiology/2-alignment' },
+      { t: 'ESSR 2018 poster: quantitative radiographic analysis of foot alignment', u: 'https://epos.myesr.org/poster/essr/essr2018/P-0067/imaging%20findings%20or%20procedure' }
+    ]
+  }); prep(defs[defs.length - 1]);
+
+  defs.push({
+    id: 'reimers', area: 'hip', noPoints: true,
+    name: { en: 'Reimers migration percentage (hip)', ar: 'نسبة الهجرة لريمرز (الورك)' },
+    intro: { en: 'On an AP pelvis radiograph (cerebral palsy hip surveillance): percentage of the ossified femoral head lateral to Perkin\'s line. Enter the head width lateral to Perkin\'s line (A) and the total femoral head width (B), both in mm.', ar: 'في صورة أمامية خلفية للحوض (مراقبة ورك الشلل الدماغي): نسبة رأس الفخذ المتعظم الواقعة وحشيةً لخط بيركن. أدخل عرض الرأس الوحشي للخط (أ) والعرض الكلي لرأس الفخذ (ب)، كلاهما بالملم.' },
+    fields: [num('a', 'Width lateral to Perkin line, A (mm)', 'العرض الوحشي لخط بيركن، أ (ملم)', 0, 100), num('b', 'Total femoral head width, B (mm)', 'العرض الكلي لرأس الفخذ، ب (ملم)', 1, 120)],
+    calc: function (v) {
+      var mp = v.a / v.b * 100, c;
+      if (mp < 10) c = ['under 10: within the usual range, continue surveillance as scheduled', 'أقل من ١٠: ضمن المدى المعتاد، أكمل المراقبة حسب الجدول'];
+      else if (mp <= 30) c = ['10 to 30: subluxation below the at-risk threshold, monitor on serial films', '١٠ إلى ٣٠: تحت خلع جزئي دون حد الخطر، راقب بصور متسلسلة'];
+      else if (mp <= 50) c = ['30 to 50: at-risk hip (threshold over 30 to 33 in surveillance guidance), needs referral and closer follow-up', '٣٠ إلى ٥٠: ورك معرض للخطر (الحد فوق ٣٠ إلى ٣٣ في إرشاد المراقبة)، يحتاج تحويلاً ومتابعة أقرب'];
+      else if (mp < 100) c = ['50 to 99: will not reduce spontaneously, about a third progress to dislocation', '٥٠ إلى ٩٩: لن يتراجع تلقائيًا، ونحو ثلث الحالات يتطور إلى خلع'];
+      else c = ['100: dislocation', '١٠٠: خلع'];
+      return { total: null, text: { en: 'Migration percentage ' + N(mp, 1) + '%, ' + c[0] + '. Base decisions on serial films, not a single measurement: a change of over 8 to 13% is needed to be confident of true change, and progression of 10% or more in 12 months is unstable (Australian Hip Surveillance Guidelines 2014).', ar: 'نسبة الهجرة ' + N(mp, 1) + '٪، ' + c[1] + '. اتخذ القرارات على صور متسلسلة لا قياس مفرد: يلزم تغير يتجاوز ٨ إلى ١٣٪ للجزم بتغير حقيقي، وتقدم ١٠٪ أو أكثر خلال ١٢ شهرًا يُعد غير مستقر (إرشاد المراقبة الأسترالي ٢٠١٤).' } };
+    },
+    verify: { level: 3, en: 'The measurement method (Hilgenreiner and Perkin lines, A/B x 100) and interpretation agree across three sources: the Australian Hip Surveillance Guidelines 2014, a PMC review of hip displacement in CP (PMC7851306: at-risk threshold over 30 to 33%, over 50% no spontaneous reduction, a third progress to dislocation), and the BJJ 2004 reliability study. Stability definition (10% per 12 months) and the 8% true-change figure are from the Australian guidelines; the BJJ study gives up to 13% for one measurer, so both figures are shown.', ar: 'طريقة القياس (خطا هيلجنراينر وبيركن، أ/ب × ١٠٠) والتفسير متفقان عبر ثلاثة مصادر: إرشاد المراقبة الأسترالي ٢٠١٤، ومراجعة في PMC عن هجرة الورك في الشلل الدماغي (PMC7851306)، ودراسة الموثوقية في BJJ 2004. تعريف الاستقرار (١٠٪ لكل ١٢ شهرًا) ورقم التغير الحقيقي ٨٪ من الإرشاد الأسترالي؛ ودراسة BJJ تعطي حتى ١٣٪ للقياس الواحد، فعُرض الرقمان.' },
+    sources: [
+      { t: 'Australian Hip Surveillance Guidelines for Children with Cerebral Palsy 2014', u: 'https://www.hipscreen.org/_files/ugd/1b38da_59257bbc247f4ec3a6e5f1efe76dd979.pdf' },
+      { t: 'Hip displacement in cerebral palsy: the role of surveillance (PMC7851306)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7851306/' },
+      { t: 'Inter- and intra-measurer error in Reimers hip migration percentage, J Bone Joint Surg Br 2004', u: 'https://doi.org/10.1302/0301-620x.86b3.14094' }
+    ]
+  }); prep(defs[defs.length - 1]);
+
+  defs.push({
+    id: 'southwick', area: 'hip', noPoints: true,
+    name: { en: 'Southwick slip angle (SCFE severity)', ar: 'زاوية الانزلاق لساوثويك (شدة الانزلاق)' },
+    intro: { en: 'Slipped capital femoral epiphysis, frog-leg lateral: the head-shaft angle on the affected side minus the unaffected side. Enter both measured angles. If both hips are slipped, use 12 degrees as the reference.', ar: 'انزلاق المشاشة الرأسية للفخذ، الوضعية الجانبية الضفدعية: زاوية الرأس-الجذع في الجانب المصاب ناقص الجانب السليم. أدخل الزاويتين المقاستين. عند الانزلاق الثنائي استخدم ١٢ درجة مرجعًا.' },
+    fields: [num('aff', 'Head-shaft angle, affected side (degrees)', 'زاوية الرأس-الجذع، الجانب المصاب (درجات)', 0, 90), num('unaff', 'Head-shaft angle, unaffected side (degrees). Use 12 if bilateral', 'زاوية الرأس-الجذع، الجانب السليم (درجات). استخدم ١٢ عند الانزلاق الثنائي', 0, 90)],
+    calc: function (v) {
+      var d = v.aff - v.unaff, c;
+      if (d < 0) return { total: null, text: { en: 'Difference ' + N(d, 1) + ' degrees is negative: check which side is which, or whether the unaffected reference should be 12 degrees (bilateral slip).', ar: 'الفرق ' + N(d, 1) + ' درجة سالب: راجع أي الجانبين هو المصاب، أو ما إذا كان المرجع السليم ينبغي أن يكون ١٢ درجة (انزلاق ثنائي).' } };
+      if (d < 30) c = ['under 30: mild', 'أقل من ٣٠: خفيف'];
+      else if (d <= 50) c = ['30 to 50: moderate', '٣٠ إلى ٥٠: متوسط'];
+      else c = ['over 50: severe', 'أكثر من ٥٠: شديد'];
+      return { total: null, text: { en: 'Slip angle ' + N(d, 1) + ' degrees, ' + c[0] + '. Greater severity correlates with avascular necrosis, chondrolysis and earlier degenerative change. The PM&R KnowledgeNow page gives the bilateral reference as 10 degrees on the frog lateral; AAFP and the Journal of Children\'s Orthopaedics give 12, which is used here.', ar: 'زاوية الانزلاق ' + N(d, 1) + ' درجة، ' + c[1] + '. ترتبط الشدة الأكبر بالنخر اللاوعائي وانحلال الغضروف والتنكس المبكر. تعطي صفحة PM&R KnowledgeNow مرجع الثنائي ١٠ درجات في الوضعية الضفدعية؛ بينما تعطي AAFP ومجلة Journal of Children\'s Orthopaedics القيمة ١٢ وهي المستخدمة هنا.' } };
+    },
+    verify: { level: 3, en: 'The measurement method and the bands (mild under 30, moderate 30 to 50, severe over 50) agree in three sources: AAFP (Loder 1998), PM&R KnowledgeNow, and the Journal of Children\'s Orthopaedics imaging review (PMC5421351), plus a 2026 SICOT-J review (PMC13670928). The bilateral reference differs: 12 degrees in AAFP and JCO, 10 degrees in PM&R KnowledgeNow; 12 is used and the discrepancy named. Band boundary wording differs between sources (30 to 50 vs 0 to 30/30 to 50/over 50); the convention here assigns 30 itself to moderate and 50 itself to moderate.', ar: 'طريقة القياس والنطاقات (خفيف أقل من ٣٠، متوسط ٣٠ إلى ٥٠، شديد أكثر من ٥٠) متفقة في ثلاثة مصادر: AAFP (Loder 1998) وPM&R KnowledgeNow ومراجعة التصوير في Journal of Children\'s Orthopaedics (PMC5421351)، إضافة إلى مراجعة SICOT-J 2026. يختلف مرجع الانزلاق الثنائي: ١٢ درجة في AAFP وJCO، و١٠ درجات في PM&R KnowledgeNow؛ استُخدمت ١٢ مع ذكر الخلاف. تختلف صياغة حدود النطاقات بين المصادر؛ والمتبع هنا إدراج ٣٠ نفسها و٥٠ نفسها ضمن المتوسط.' },
+    sources: [
+      { t: 'AAFP: Slipped capital femoral epiphysis (Loder, 1998)', u: 'https://www.aafp.org/afp/1998/0501/p2135' },
+      { t: 'PM&R KnowledgeNow: Slipped capital femoral epiphysis', u: 'https://now.aapmr.org/slipped-capital-femoral-epiphysis/' },
+      { t: 'Imaging modalities in SCFE, Journal of Children\'s Orthopaedics (PMC5421351)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5421351/' }
+    ]
+  }); prep(defs[defs.length - 1]);
+
   S.pending = [
     { name: { en: 'Local anaesthetic maximum dose: ropivacaine, levobupivacaine', ar: 'الجرعة القصوى للمخدر الموضعي: روبيفاكايين، ليفوبيوبيفاكايين' },
       note: { en: 'Only one source gives a per-kg figure (WFSA 2007: ropivacaine 3 to 4 mg/kg, levobupivacaine 2.5 to 3 mg/kg) and it marks both as insufficient data. The BNF gives absolute block doses only, so a second agreeing per-kg source is still needed.', ar: 'مصدر واحد فقط يعطي قيمة لكل كغ (WFSA 2007: روبيفاكايين ٣ إلى ٤ ملغ/كغ، وليفوبيوبيفاكايين ٢٫٥ إلى ٣ ملغ/كغ) ويصف كليهما بأنها بيانات غير كافية. وBNF يعطي جرعات مطلقة للإحصار فقط، لذا ما زال يلزم مصدر ثانٍ متفق لكل كغ.' } }

@@ -1994,6 +1994,84 @@
         { t: 'RadClass: Fielding classification of atlanto-axial rotatory fixation', u: 'http://radclass.mudr.org/content/fielding-classification-atlanto-axial-rotatory-fixation' }
       ]
     },
+    {
+      id: 'gedda', region: 'upper',
+      name: { en: 'Gedda classification (Bennett fracture)', ar: 'تصنيف جيدا (كسر بينيت)' },
+      note: { en: 'Three types of intra-articular fracture at the base of the thumb metacarpal, from Gedda and Moberg 1952 to 1954. The volar-ulnar fragment stays attached to the trapezium by the anterior oblique (beak) ligament while the metacarpal shaft subluxes dorsally, proximally and radially. A Rolando fracture (comminuted base, often Y or T shaped) is a different injury and is not covered by this system.',
+              ar: 'ثلاثة أنواع لكسر قاعدة مشاش الإبهام داخل المفصل، من جيدا وموبرغ 1952-1954. تبقى القطعة الراحية الزندية متصلة بشبه المنحرف بالرباط المائل الأمامي (رباط المنقار) بينما يتحرك جذع المشاشة ظهريًا ودانيًا وكعبريًا. كسر رولاندو (سحق قاعدة المشاشة، غالبًا بشكل Y أو T) إصابة مختلفة لا يشملها هذا النظام.' },
+      grades: [
+        ['1', 'Large single ulnar fragment with subluxation of the metacarpal base', 'قطعة زندية مفردة كبيرة مع تحت خلع في قاعدة المشاشة'],
+        ['2', 'Impaction fracture without subluxation of the thumb metacarpal', 'كسر انضغاطي دون تحت خلع في مشاشة الإبهام'],
+        ['3', 'Small ulnar avulsion fragment with dislocation of the metacarpal', 'قطعة قلعية زندية صغيرة مع خلع المشاشة']
+      ],
+      verify: V(3, 'The three types agree across StatPearls (Bennett Fracture, NBK500035), the Bulletin of the Hospital for Joint Diseases review of Bennett fracture management (Table 1), and Hand Clinics (Intra-articular fractures of the hand); the ISSH monthly update from Ganga Hospital gives the same three types. StatPearls misspells the eponym (Gredda); the original citation is Gedda and Moberg, Acta Orthop Scand 1952, and Gedda, Acta Chir Scand Suppl 1954.', 'الأنواع الثلاثة متفقة بين StatPearls ومراجعة نشرة مستشفى أمراض المفاصل (الجدول 1) وHand Clinics؛ وتحديث ISSH الشهري من مستشفى جانجا يعطي الأنواع نفسها. StatPearls يخطئ في تهجئة الاسم (Gredda)؛ والاستشهاد الأصلي Gedda وMoberg في Acta Orthop Scand 1952 وGedda في Acta Chir Scand Suppl 1954.'),
+      sources: [
+        { t: 'StatPearls: Bennett Fracture (NBK500035)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK500035/' },
+        { t: 'Bulletin of the Hospital for Joint Diseases: Bennett fractures, a review of management', u: 'https://www.ovid.com/jnls/bhjd/fulltext/01745195-201674030-00003~bennett-fractures-a-review-of-management' },
+        { t: 'Hand Clinics: Intra-articular fractures of the hand', u: 'https://www.hand.theclinics.com/article/S0749-0712(13)00062-0/fulltext' },
+        { t: 'ISSH monthly update: Bennett fracture (Ganga Hospital)', u: 'https://www.issh.org/assets/pdf/monthly_updates/2018-04-Bennetts-fracture.pdf' }
+      ]
+    },
+    {
+      id: 'tuli', region: 'spine',
+      name: { en: 'Tuli classification (occipital condyle fracture)', ar: 'تصنيف تولي (كسر اللقمة القفوية)' },
+      note: { en: 'Management-oriented CT and MRI system from Tuli 1997, based on displacement and O-C1-C2 stability. Proposed instability criteria include over 8 degrees axial rotation of O-C1, over 1 mm O-C1 translation, over 7 mm overhang of C1 lateral masses on C2, over 45 degrees axial rotation of C1-C2, over 4 mm C1-C2 translation, under 13 mm posterior C2 body to posterior C1 ring distance, or MRI evidence of ligament disruption. Suggested management: type 1 no immobilisation, 2A hard collar, 2B halo vest or surgical fixation. The Anderson-Montesano system describes morphology and is often used alongside it.',
+              ar: 'نظام علاجي التوجه بالمقطعية والرنين من تولي 1997، مبني على الإزاحة وثبات المفصل O-C1-C2. تشمل معايير عدم الاستقرار المقترحة: دوران محوري لـO-C1 أكثر من 8 درجات، أو إزاحة O-C1 أكثر من 1 ملم، أو بروز كتل C1 الوحشية على C2 أكثر من 7 ملم، أو دوران محوري C1-C2 أكثر من 45 درجة، أو إزاحة C1-C2 أكثر من 4 ملم، أو مسافة خلف جسم C2 إلى حلقة C1 الخلفية أقل من 13 ملم، أو دليل رنيني على تمزق رباطي. التدبير المقترح: النوع 1 بلا تثبيت، و2A طوق صلب، و2B هالة أو تثبيت جراحي. نظام أندرسون-مونتيسانو وصفي ويُستخدم غالبًا إلى جانبه.' },
+      grades: [
+        ['1', 'Undisplaced fracture; stable', 'كسر غير منزاح؛ مستقر'],
+        ['2A', 'Displaced fracture without ligamentous instability of the O-C1-C2 complex', 'كسر منزاح دون عدم استقرار رباطي في مجمع O-C1-C2'],
+        ['2B', 'Displaced fracture with ligamentous instability (radiographic, CT or MRI criteria); unstable', 'كسر منزاح مع عدم استقرار رباطي (معايير شعاعية أو مقطعية أو رنينية)؛ غير مستقر']
+      ],
+      verify: V(3, 'The three types and their stability meaning agree across the original paper abstract (Tuli et al, Neurosurgery 1997, PMID 9257304), Radiopaedia (which also lists the proposed instability criteria and management), and a conservatively-treated occipital condyle fracture series (PMC5763588) applying the system. Radiopaedia adds epidemiology (type 1 about 56 to 58%, 2A 23 to 34%, 2B 11 to 19%). A limitation named by a 76-patient imaging study: no defined displacement threshold separates type 1 from 2A.', 'الأنواع الثلاثة ومعنى الثبات متفقة بين ملخص الورقة الأصلية (Tuli وآخرون، Neurosurgery 1997، PMID 9257304) وRadiopaedia (التي تسرد أيضًا معايير عدم الاستقرار المقترحة والتدبير) وسلسلة كسور دبرت تحفظيًا (PMC5763588). تضيف Radiopaedia وبائيات (النوع 1 نحو 56-58٪، و2A نحو 23-34٪، و2B نحو 11-19٪). قيد ذكرته دراسة تصويرية لـ76 مريضًا: لا يوجد حد إزاحة معرف يفصل النوع 1 عن 2A.'),
+      sources: [
+        { t: 'Tuli S et al. Occipital condyle fractures. Neurosurgery 1997 (PMID 9257304)', u: 'https://pubmed.ncbi.nlm.nih.gov/9257304/' },
+        { t: 'Radiopaedia: Tuli classification of occipital condyle fractures', u: 'https://radiopaedia.org/articles/tuli-classification-of-occipital-condyle-fractures' },
+        { t: 'Outcome of conservatively treated occipital condylar fractures (PMC5763588)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5763588/' }
+      ]
+    },
+    {
+      id: 'brumback', region: 'hip',
+      name: { en: 'Brumback classification (femoral head fracture with dislocation)', ar: 'تصنيف برمباك (كسر رأس الفخذ مع الخلع)' },
+      note: { en: 'More complete than Pipkin: it incorporates the direction of the dislocation, the size and location of the head fragment, acetabular injury and stability. Type 3B and type 5 injuries fare the worst in the EFORT review; type 2B had the best physical outcomes in the cited series. Pipkin remains more widely used in practice.',
+              ar: 'أشمل من تصنيف بيبكن: يدمج اتجاه الخلع وحجم قطعة الرأس وموضعها وإصابة الحق والثبات. إصابات النوع 3B والنوع 5 هي الأسوأ في مراجعة EFORT؛ وكان للنوع 2B أفضل نتائج وظيفية في السلسلة المذكورة. يبقى تصنيف بيبكن الأوسع استخدامًا سريريًا.' },
+      grades: [
+        ['1A', 'Posterior dislocation with head fracture of the inferomedial (non-weight-bearing) part; minimal or no acetabular rim fracture; stable after reduction', 'خلع خلفي مع كسر في الجزء السفلي الإنسي (غير الحامل للوزن) من الرأس؛ كسر حافة الحق قليل أو معدوم؛ مستقر بعد الرد'],
+        ['1B', 'As 1A but with significant acetabular fracture and hip instability', 'كالنوع 1A لكن مع كسر حقي كبير وعدم استقرار الورك'],
+        ['2A', 'Posterior dislocation with head fracture of the superomedial (weight-bearing) part; minimal or no acetabular rim fracture; stable after reduction', 'خلع خلفي مع كسر في الجزء العلوي الإنسي (الحامل للوزن) من الرأس؛ كسر حافة الحق قليل أو معدوم؛ مستقر بعد الرد'],
+        ['2B', 'As 2A but with significant acetabular fracture and hip instability', 'كالنوع 2A لكن مع كسر حقي كبير وعدم استقرار الورك'],
+        ['3A', 'Dislocation of the hip (either direction) with an associated femoral neck fracture, without head fracture', 'خلع الورك (بأي اتجاه) مع كسر مرافق في عنق الفخذ دون كسر الرأس'],
+        ['3B', 'Dislocation with femoral neck fracture and femoral head fracture', 'خلع مع كسر عنق الفخذ وكسر رأس الفخذ'],
+        ['4A', 'Anterior dislocation with indentation-type depression of the superolateral weight-bearing surface', 'خلع أمامي مع انخساف من النمط الانطباعي في السطح العلوي الوحشي الحامل للوزن'],
+        ['4B', 'Anterior dislocation with transchondral shear fracture of the weight-bearing surface', 'خلع أمامي مع كسر قصّي عبر الغضروف في السطح الحامل للوزن'],
+        ['5', 'Central fracture-dislocation of the hip with femoral head fracture', 'خلع-كسر مركزي للورك مع كسر رأس الفخذ']
+      ],
+      verify: V(3, 'All nine categories agree across the Rockwood and Green chapter table reproduced at Musculoskeletal Key, the EFORT Open Reviews narrative review of femoral head fractures (PMC8631236, Table 1), and OrthopaedicPrinciples; a Jaypee text gives the same types. Minor wording differences only (for example whether type 3 dislocation is called unspecified or anterior or dorsal; the original is unspecified direction, shown here). Original: Brumback et al, Proceedings of the Hip Society 1986, Mosby 1987.', 'الفئات التسع كلها متفقة بين جدول فصل Rockwood and Green المعاد نشره في Musculoskeletal Key ومراجعة EFORT Open Reviews (PMC8631236، الجدول 1) وOrthopaedicPrinciples؛ ونص Jaypee يعطي الأنواع نفسها. اختلافات صياغة طفيفة فقط (مثل تسمية خلع النوع 3 غير محدد الاتجاه أو أمامي/خلفي؛ الأصل غير محدد الاتجاه كما يظهر هنا). الأصل: Brumback وآخرون، Proceedings of the Hip Society 1986.'),
+      sources: [
+        { t: 'Musculoskeletal Key: Intracapsular hip fractures (Brumback table from Rockwood and Green)', u: 'https://musculoskeletalkey.com/intracapsular-hip-fractures/' },
+        { t: 'EFORT Open Reviews: Fractures of the femoral head, a narrative review (PMC8631236)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8631236/' },
+        { t: 'OrthopaedicPrinciples: Brumback classification of femoral head fractures', u: 'https://orthopaedicprinciples.com/brumback-classification-of-femoral-head-fractures/' }
+      ]
+    },
+    {
+      id: 'peterson', region: 'paeds',
+      name: { en: 'Peterson classification (physeal injury)', ar: 'تصنيف بيترسون (إصابة المشاشة)' },
+      note: { en: 'Six types from Peterson 1994, arranged from best (type I) to worst (type VI) prognosis. Peterson removed Salter-Harris type V (crush) because he questioned its existence, and added type I (transmetaphyseal fracture reaching the physis, common in the distal radius and often misread as Salter-Harris II) and type VI (partial physeal loss, usually an open lawnmower-type injury). Salter-Harris I to IV correspond to Peterson II to V.',
+              ar: 'ستة أنواع من بيترسون 1994، مرتبة من أفضل إنذار (النوع I) إلى أسوئه (النوع VI). حذف بيترسون النوع V من سالتر-هاريس (السحقي) لشكه في وجوده، وأضاف النوع I (كسر عبر الكتف يصل إلى المشاشة، شائع في الكعبرة القاصية ويُقرأ خطأً كسالتر-هاريس II) والنوع VI (فقد جزء من المشاشة، غالبًا إصابة مفتوحة من نمط جزازة العشب). تقابل أنواع سالتر-هاريس I إلى IV الأنواع II إلى V عند بيترسون.' },
+      grades: [
+        ['I', 'Transverse metaphyseal fracture with extension to the physis (may be a torus fracture); about 15%; best prognosis', 'كسر عرضاني في الكتف يمتد إلى المشاشة (قد يكون كسر حلقة torus)؛ نحو 15٪؛ أفضل إنذار'],
+        ['II', 'Fracture from the metaphysis to the growth plate (Salter-Harris II equivalent); the most common type, about 54%', 'كسر من الكتف إلى لوحة النمو (يعادل سالتر-هاريس II)؛ النوع الأكثر شيوعًا نحو 54٪'],
+        ['III', 'Transphyseal fracture (Salter-Harris I equivalent); may look normal if undisplaced; about 13%', 'كسر عبر المشاشة (يعادل سالتر-هاريس I)؛ قد يبدو طبيعيًا إذا لم يكن منزاحًا؛ نحو 13٪'],
+        ['IV', 'Fracture from the epiphysis to the growth plate (Salter-Harris III equivalent); about 11%', 'كسر من المشاش إلى لوحة النمو (يعادل سالتر-هاريس III)؛ نحو 11٪'],
+        ['V', 'Fracture through metaphysis, physis and epiphysis (Salter-Harris IV equivalent); about 7%', 'كسر يعبر الكتف والمشاشة والمشاش (يعادل سالتر-هاريس IV)؛ نحو 7٪'],
+        ['VI', 'Partial loss of the physis, usually an open injury; under 1%; worst prognosis, nearly all develop growth disturbance', 'فقد جزئي للمشاشة، غالبًا إصابة مفتوحة؛ أقل من 1٪؛ أسوأ إنذار، تقريبًا كل الحالات تتطور إلى اضطراب نمو']
+      ],
+      verify: V(2, 'The six types, the ordering by prognosis and the percentages agree between Radiopaedia (Peterson classification of physeal injuries) and Classifications in Brief: Salter-Harris (PMC5052189), which also documents the addition of types I and VI and the disputed removal of Salter-Harris V. The physeal-fracture emergency review (PMC8780638) gives the same Peterson I and VI additions. A 2026 Injury study found Peterson and Salter-Harris comparably reliable. Original: Peterson HA, J Pediatr Orthop 1994.', 'الأنواع الستة وترتيبها حسب الإنذار والنسب متفقة بين Radiopaedia وClassifications in Brief لسالتر-هاريس (PMC5052189) الذي يوثق أيضًا إضافة النوعين I وVI وحذف سالتر-هاريس V المثير للخلاف. ومراجعة كسور المشاشة في الطوارئ (PMC8780638) تعطي الإضافتين نفسيهما. دراسة Injury 2026 وجدت موثوقية متقاربة بين بيترسون وسالتر-هاريس. الأصل: Peterson HA، J Pediatr Orthop 1994.'),
+      sources: [
+        { t: 'Radiopaedia: Peterson classification of physeal injuries', u: 'https://radiopaedia.org/articles/peterson-classification-of-physeal-injuries' },
+        { t: 'Classifications in Brief: Salter-Harris Classification of Pediatric Physeal Fractures', u: PMC('PMC5052189') },
+        { t: 'Approach to Suspected Physeal Fractures in the Emergency Department', u: PMC('PMC8780638') }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
