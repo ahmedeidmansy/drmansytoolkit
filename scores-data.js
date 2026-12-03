@@ -1255,12 +1255,36 @@
       { vals: { limp: 0, support: 0, locking: 0, instability: 0, pain: 0, swelling: 0, stairs: 0, squat: 0 }, total: 0 }
     ],
     verify: { level: 3,
-      en: 'All eight items, their exact option wordings and point weights match the OARSI cartilage study appendix (which reproduces the full original scale) and the OBERD outcomes summary; the category thresholds and the activity-level caveat match Physiotutors and the Acta Orthopaedica knee rating scales review. Original: Lysholm and Gillquist 1982; Tegner and Lysholm 1985.',
+      en: 'All eight items, their exact option wordings and point weights match the OARSI cartilage study appendix (which reproduces the full original scale) and the OBERD outcomes summary; the category thresholds and the activity-level caveat match Physiotutors and the Acta Orthopaedica knee rating scales review. Original: Lysholm and Gillquist 1982; Tegner and Lysholm 1985. Licence: free to use with no permission required, per the OBERD, Code Technology and OrthoMeasure instrument databases; no explicit developer licence was found (ePROVIDE lists no copyright information), so the Arabic item wording is an unvalidated translation pending native review.',
       ar: 'البنود الثمانية وصياغات خياراتها وأوزان نقاطها مطابقة لملحق دراسة الغضروف في OARSI (الذي يعيد إنتاج المقياس الأصلي كاملًا) وملخص OBERD؛ وعتبات الفئات وتحفظ مستوى النشاط مطابقان لـ Physiotutors ومراجعة مقاييس تقييم الركبة في Acta Orthopaedica. الأصل: Lysholm وGillquist 1982؛ Tegner وLysholm 1985.' },
     sources: [
       { t: 'Modification and validation of the Lysholm Knee Scale (Osteoarthritis Cartilage, appendix with full scale)', u: 'https://www.oarsijournal.com/article/S1063-4584(08)00157-X/fulltext' },
       { t: 'OBERD: Lysholm Knee Scoring Scale', u: 'https://www.oberd.com/outcomes/lysholm/' },
       { t: 'Knee injury rating scales (Acta Orthopaedica 2007)', u: 'https://www.tandfonline.com/doi/full/10.1080/17453670710014068' }
+    ]
+  });
+  defs.push({
+    id: 'spadi', area: 'upper',
+    name: { en: 'SPADI score-entry calculator (Shoulder Pain and Disability Index)', ar: 'حاسبة إدخال درجة SPADI (مؤشر ألم الكتف وإعاقته)' },
+    intro: { en: 'Enter the item totals from a completed SPADI form (NRS version): pain subscale 0 to 50 from 5 items, disability subscale 0 to 80 from 8 items. The calculator returns the subscale percentages and the total score. Higher scores mean more pain and disability. Item wording is not reproduced here; complete the official form first (link below).', ar: 'أدخل مجاميع البنود من نموذج SPADI المكتمل (نسخة التدريج الرقمي): مقياس الألم من ٠ إلى ٥٠ (٥ بنود) ومقياس الإعاقة من ٠ إلى ٨٠ (٨ بنود). تعيد الحاسبة نسب المقياسين والدرجة الكلية. الدرجات الأعلى تعني ألمًا وإعاقة أكبر. لا تُعاد صياغة البنود هنا؛ أكمل النموذج الرسمي أولًا (الرابط أدناه).' },
+    fields: [
+      num('pain', 'Pain subscale total (0 to 50)', 'مجموع مقياس الألم (٠ إلى ٥٠)', 0, 50),
+      num('dis', 'Disability subscale total (0 to 80)', 'مجموع مقياس الإعاقة (٠ إلى ٨٠)', 0, 80)
+    ],
+    calc: function (v) {
+      var p = v.pain / 50 * 100, d = v.dis / 80 * 100, total = (p + d) / 2, pooled = (v.pain + v.dis) / 130 * 100;
+      return { total: Math.round(total), text: {
+        en: 'Pain ' + Math.round(p) + '%, disability ' + Math.round(d) + '%, total SPADI ' + Math.round(total) + '% (mean of the two subscales). Pooled total (' + Math.round(pooled) + '%) is also used in some forms. Higher is worse. Minimal clinically important difference about 8 points; a change under 13 points can be measurement error.',
+        ar: 'الألم ' + Math.round(p) + '٪، الإعاقة ' + Math.round(d) + '٪، SPADI الكلي ' + Math.round(total) + '٪ (متوسط المقياسين). المجموع المجمّع (' + Math.round(pooled) + '٪) مستخدم أيضًا في بعض النماذج. الأعلى أسوأ. أصغر فرق مهم سريريًا نحو ٨ نقاط؛ والفرق دون ١٣ نقطة قد يكون خطأ قياس.' } };
+    },
+    note: { en: 'Score-entry only: the item wording is not reproduced because the redistribution rights for the instrument text are not established. One university physical therapy source describes the instrument as public domain and the Journal of Physiotherapy review notes it is available free of charge at several sites, but other instrument databases report the rights position as not established. An official form is hosted by the Transport Accident Commission (Victoria, Australia).', ar: 'إدخال الدرجة فقط: لا تُعاد صياغة البنود لأن حقوق إعادة نشر نص الأداة غير مثبتة. يصف مصدر جامعي للعلاج الطبيعي الأداة بأنها في الملك العام وتذكر مراجعة Journal of Physiotherapy أنها متاحة مجانًا في عدة مواقع، لكن قواعد أدوات أخرى تذكر أن وضع الحقوق غير مثبت. يستضيف النموذج الرسمي موقع Transport Accident Commission (فيكتوريا، أستراليا).' },
+    verify: { level: 3,
+      en: 'The subscale structure (5 pain items to 50, 8 disability items to 80), the percentage transformation, the not-applicable rule and the MCID of 8 points agree across the Journal of Physiotherapy SPADI summary (PubMed 21843839), Physiopedia and the official TAC form (which also gives the pooled /130 alternative and the 13-point minimum detectable change). The mean-of-subscales total follows Roach 1991 as described in the J Physiother summary.',
+      ar: 'بنية المقياسين (٥ بنود ألم إلى ٥٠، ٨ بنود إعاقة إلى ٨٠) وتحويل النسب وقاعدة البند غير المنطبق وأصغر فرق مهم ٨ نقاط متفقة بين ملخص SPADI في Journal of Physiotherapy (PubMed 21843839) وPhysiopedia والنموذج الرسمي لـ TAC (الذي يعطي أيضًا البديل المجمّع /130 وحد الكشف الأدنى 13 نقطة). المجموع كمتوسط المقياسين يتبع Roach 1991 كما في ملخص J Physiother.' },
+    sources: [
+      { t: 'Shoulder Pain and Disability Index (J Physiother 2011, PubMed 21843839)', u: 'https://pubmed.ncbi.nlm.nih.gov/21843839/' },
+      { t: 'Official SPADI form (Transport Accident Commission, Victoria)', u: 'https://www.tac.vic.gov.au/files-to-move/media/upload/spi.pdf' },
+      { t: 'Physiopedia: Shoulder Pain and Disability Index', u: 'https://www.physio-pedia.com/Shoulder_Pain_and_Disability_Index_(SPADI)' }
     ]
   });
   S.pending = [
