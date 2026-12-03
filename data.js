@@ -2150,6 +2150,49 @@
         { t: 'Radiopaedia: Classification systems of Charcot arthropathy', u: 'https://radiopaedia.org/articles/classification-systems-of-charcot-arthropathy' }
       ]
     },
+    {
+      id: 'wiltse', region: 'spine',
+      name: { en: 'Wiltse-Newman classification (spondylolisthesis)', ar: 'تصنيف ويلتسي-نيومان (الانزلاق الفقاري)' },
+      note: { en: 'Etiological system from Wiltse 1976. Isthmic (type II) is the most common in children and adolescents, degenerative (type III) the most common in adults (over 50, L4-L5, more frequent in women). A type VI (iatrogenic, after surgery such as laminectomy) was added later. The Marchetti-Bartolozzi classification splits developmental from acquired and is increasingly favoured.',
+              ar: 'نظام مسبباتي من ويلتسي 1976. النوع البرزخي (II) هو الأكثر شيوعًا عند الأطفال والمراهقين، والتنكسي (III) الأكثر عند البالغين (فوق الخمسين، L4-L5، وأكثر عند النساء). أُضيف لاحقًا النوع VI (الإطباقي، بعد جراحة كاستئصال الصفيحة). تصنيف ماركيتي-بارتولوتزي يفصل النمائي عن المكتسب ويزداد تفضيله.' },
+      grades: [
+        ['I', 'Dysplastic: congenital failure or abnormal formation of the posterior neural arch (upper sacrum or L5 arch), usually at L5-S1; high risk of progression', 'خلل التكوين: فشل خلقي أو تشوه في تكوين القوس العصبي الخلفي (العجز العلوي أو قوس L5)، عادة عند L5-S1؛ خطر تقدم عالٍ'],
+        ['IIA', 'Isthmic, lytic: stress (fatigue) fracture of the pars interarticularis; the most common type in the young; L5-S1', 'برزخي انحلالي: كسر إجهادي في البرزخ بين المفصلين؛ الأكثر شيوعًا عند الصغار؛ L5-S1'],
+        ['IIB', 'Isthmic, elongated: repeated healed microfractures elongate the pars, which remains intact', 'برزخي مُستطال: كسور مجهرية متكررة ملتئمة تُطيل البرزخ الذي يبقى متصلًا'],
+        ['IIC', 'Isthmic, acute fracture through the pars', 'برزخي حاد: كسر حاد عبر البرزخ'],
+        ['III', 'Degenerative: intact neural arch; long-standing facet and disc degeneration, usually L4-L5, over age 50, more common in women', 'تنكسي: قوس عصبي سليم؛ تنكس مزمن في الوجيهات والقرص، عادة L4-L5، فوق الخمسين، أكثر عند النساء'],
+        ['IV', 'Traumatic: high-energy fracture-dislocation through posterior elements other than the pars', 'رضّي: خلع-كسر عالي الطاقة عبر العناصر الخلفية بعيدًا عن البرزخ'],
+        ['V', 'Pathologic: local (tumour) or systemic (metabolic bone disease, for example osteoporosis or Paget disease) bone destruction', 'مرضي: تخرب عظم موضعي (ورم) أو جهازي (مرض عظمي استقلابي كهشاشة العظام أو داء باجيت)'],
+        ['VI', 'Iatrogenic: destabilisation after surgery, for example excessive resection of the posterior elements at laminectomy (later addition)', 'إطباقي: زعزعة بعد الجراحة، مثل الاستئصال المفرط للعناصر الخلفية أثناء استئصال الصفيحة (إضافة لاحقة)']
+      ],
+      verify: V(3, 'The five types, the isthmic subtypes A to C and the epidemiology agree across the Scoliosis Research Society education page (Wiltse-Newman table), the review of spondylolysis and spondylolisthesis (PMC5990218, which also documents the later type VI) and the Spinal Deformity Study Group Classifications in Brief (PMC7145059). Original: Wiltse et al, Clin Orthop 1976.', 'الأنواع الخمسة والأنواع الفرعية البرزخية A-C والوبائيات متفقة بين صفحة جمعية انحراف العمود التعليمية ومراجعة الانحلال والانزلاق الفقاري (PMC5990218 التي توثق النوع VI اللاحق) ومراجعة Classifications in Brief لمجموعة دراسة التشوه (PMC7145059). الأصل: Wiltse وآخرون، Clin Orthop 1976.'),
+      sources: [
+        { t: 'Scoliosis Research Society: Spondylolisthesis (Wiltse-Newman table)', u: 'https://educationresources.srs.org/spondylolisthesis/spondylolisthesis' },
+        { t: 'Spondylolysis and spondylolisthesis: a review of the literature', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5990218/' },
+        { t: 'Classifications in Brief: SDSG classification of lumbosacral spondylolisthesis', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7145059/' }
+      ]
+    },
+    {
+      id: 'schizas', region: 'spine',
+      name: { en: 'Schizas classification (lumbar spinal stenosis, MRI)', ar: 'تصنيف شيزاس (تضيق القناة القطنية بالرنين)' },
+      note: { en: 'Seven grades from the dural sac morphology and the CSF-to-rootlet ratio on axial T2 MRI (Schizas 2010), ignoring the absolute cross-sectional area. A is no or minor, B moderate, C severe, D extreme. Prognostic: C and D grades were much more likely to fail conservative treatment (odds ratio 29.8 with an area under 75 mm2), A and B less likely to need surgery. Interobserver reliability was moderate (kappa 0.44).',
+              ar: 'سبع درجات من شكل الكيس الثقلي ونسبة السائل الدماغي الشوكي إلى الجذيرات في المقاطع المحورية T2 (شيزاس 2010)، متجاهلةً المساحة المقطعية المطلقة. A لا تضيق أو طفيف، وB متوسط، وC شديد، وD أقصى. لها قيمة إنذارية: الدرجتان C وD أكثر إخفاقًا للعلاج التحفظي بكثير (نسبة أرجحية 29.8 مع مساحة أقل من 75 ملم2)، وA وB أقل احتياجًا للجراحة. الاتفاق بين الفاحصين متوسط (كابا 0.44).' },
+      grades: [
+        ['A1', 'Rootlets lie dorsally and occupy less than half of the dural sac area', 'الجذيرات ظهرية الوضع وتشغل أقل من نصف مساحة الكيس الثقلي'],
+        ['A2', 'Rootlets lie dorsally, in contact with the dura, in a horseshoe configuration', 'الجذيرات ظهرية ملامسة للأم الجافية بترتيب حدوة الحصان'],
+        ['A3', 'Rootlets lie dorsally and occupy more than half of the dural sac area', 'الجذيرات ظهرية وتشغل أكثر من نصف مساحة الكيس'],
+        ['A4', 'Rootlets lie centrally and occupy the majority of the dural sac area', 'الجذيرات مركزية وتشغل معظم مساحة الكيس'],
+        ['B', 'Rootlets occupy the whole dural sac but remain individualised; some CSF gives a grainy appearance; moderate stenosis', 'الجذيرات تشغل كامل الكيس لكنها تبقى مميزة؛ يبقى سائل شوكي بمظهر محبب؛ تضيق متوسط'],
+        ['C', 'No rootlets recognisable; homogeneous grey sac with no CSF signal; epidural fat still present posteriorly; severe stenosis', 'لا تُميز الجذيرات؛ كيس رمادي متجانس بلا إشارة سائل؛ الدهن فوق الجافية موجود خلفيًا؛ تضيق شديد'],
+        ['D', 'As C plus no epidural fat posteriorly; extreme stenosis', 'كالدرجة C مع غياب الدهن فوق الجافية خلفيًا؛ تضيق أقصى']
+      ],
+      verify: V(3, 'All seven grade definitions agree across the original paper (Schizas et al, Spine 2010, full text on the author\'s site), Radiopaedia (lumbar spinal stenosis grading) and the Ars Neurochirurgica classification page; the prognostic statement (C/D fail conservative treatment, OR 29.8) is from the original paper and the JBJS decision-making review by the same group.', 'تعريفات الدرجات السبع متفقة بين الورقة الأصلية (Schizas وآخرون، Spine 2010، النص الكامل على موقع المؤلف) وRadiopaedia وصفحة Ars Neurochirurgica؛ والعبارة الإنذارية (C/D تخفق مع العلاج التحفظي، نسبة أرجحية 29.8) من الورقة الأصلية ومراجعة JBJS لاتخاذ القرار من المجموعة نفسها.'),
+      sources: [
+        { t: 'Schizas C et al. Qualitative grading of severity of lumbar spinal stenosis. Spine 2010 (full text)', u: 'https://profschizas.com/resources/qualitative_grading.pdf' },
+        { t: 'Radiopaedia: Lumbar spinal stenosis (grading)', u: 'https://radiopaedia.org/articles/lumbar-spinal-stenosis-grading' },
+        { t: 'Ars Neurochirurgica: Schizas classification', u: 'https://www.ars-neurochirurgica.com/en/scores-and-classifications/schizas-classification' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
