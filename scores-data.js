@@ -1321,6 +1321,31 @@
       { t: 'UCSF EARS: QuickDASH scoring summary', u: 'https://ears.ucsf.edu/en/tools/occupational-therapy-adult-quickdash' }
     ]
   });
+  defs.push({
+    id: 'drennan', area: 'paeds-knee',
+    name: { en: 'Metaphyseal-diaphyseal angle (Levine-Drennan) interpreter', ar: 'مفسّر الزاوية المشاشية الجذعية (ليفين-درينان)' },
+    intro: { en: 'Enter the metaphyseal-diaphyseal angle (Drennan angle) measured on a standing AP radiograph of the leg: the angle between a line through the transverse plane of the proximal tibial metaphysis and a line perpendicular to the long axis of the tibial diaphysis. It helps distinguish infantile tibia vara (Blount disease) from physiological bowing before the radiographic changes of Blount appear.', ar: 'أدخل الزاوية المشاشية الجذعية (زاوية درينان) المقاسة على صورة أمامية خلفية للساق واقفًا: الزاوية بين خط المستوى العرضي للمشاشة الظنبوبية الدانية وخط عمودي على المحور الطولي لجذع الظنبوب. تساعد على التمييز بين قوس الظنبوب الرضلي (داء بلونت) والتقوس الفيزيولوجي قبل ظهور التغيرات الشعاعية لبلونت.' },
+    fields: [
+      num('mda', 'Metaphyseal-diaphyseal angle (degrees)', 'الزاوية المشاشية الجذعية (درجات)', 0, 40)
+    ],
+    calc: function (v) {
+      var a = v.mda, out;
+      if (a <= 9) out = { en: 'MDA ' + a + ' degrees: 9 or less is more likely physiological bowing than early Blount disease. Follow clinically.', ar: 'الزاوية ' + a + ' درجة: ٩ أو أقل ترجح التقوس الفيزيولوجي على بلونت المبكر. تابع سريريًا.' };
+      else if (a < 16) out = { en: 'MDA ' + a + ' degrees: above the 11 degree threshold of the original Levine-Drennan series (29 of 30 such limbs later showed tibia vara), but below 16 where a higher chance of progression is reported. Increased risk of Blount disease: arrange follow-up and consider referral.', ar: 'الزاوية ' + a + ' درجة: فوق عتبة 11 درجة في سلسلة ليفين-درينان الأصلية (29 من 30 طرفًا أظهرت لاحقًا قوس ظنبوب)، لكن دون 16 حيث يُذكر احتمال تطور أعلى. خطر مرتفع لداء بلونت: رتّب متابعة وفكّر بالإحالة.' };
+      else out = { en: 'MDA ' + a + ' degrees: 16 or more is consistent with Blount disease with a higher chance of progression. Refer for specialist assessment.', ar: 'الزاوية ' + a + ' درجة: ١٦ أو أكثر تتوافق مع داء بلونت مع احتمال تطور أعلى. أحِل للتقييم التخصصي.' };
+      return { total: a, text: out };
+    },
+    note: { en: 'The angle describes proximal tibial metaphyseal deformity, not the whole limb: in the original series about 60 percent of the deformity in tibia vara originated in the proximal metaphysis versus 20 percent in physiological bowing. Thresholds vary between sources: the original series used more than 11 degrees, while later reviews regard 9 degrees or less as likely physiological and 16 degrees or more as consistent with Blount. Langenskiold staging applies once radiographic changes appear.', ar: 'تصف الزاوية تشوه المشاشة الظنبوبية الدانية لا الطرف كله: في السلسلة الأصلية كان نحو ٦٠٪ من التشوه في قوس الظنبوب مصدره المشاشة الدانية مقابل ٢٠٪ في التقوس الفيزيولوجي. تختلف العتبات بين المصادر: استخدمت السلسلة الأصلية أكثر من 11 درجة، بينما تعد المراجعات اللاحقة ٩ درجات أو أقل فيزيولوجية مرجحة و١٦ درجة أو أكثر متوافقة مع بلونت. يُطبق تدريج لانغنسكيولد عند ظهور التغيرات الشعاعية.' },
+    verify: { level: 3,
+      en: 'The measurement method and the 11 degree threshold (29 of 30 limbs) are from the original Levine and Drennan abstract (PubMed 7130229, JBJS Am 1982), matched by Radiopaedia (metaphyseal diaphyseal angle). The graded interpretation (9 or less physiological, 16 or more consistent with Blount) and the threshold-variation caveat agree across the AAPMR KnowledgeNow Blount review and the Clinical Case Reports early-diagnosis report (PMC6637330).',
+      ar: 'طريقة القياس وعتبة 11 درجة (29 من 30 طرفًا) من ملخص ليفين ودرينان الأصلي (PubMed 7130229، JBJS Am 1982)، بمطابقة Radiopaedia. أما التفسير المتدرج (٩ أو أقل فيزيولوجي، ١٦ أو أكثر متوافق مع بلونت) وتحفظ اختلاف العتبات فمتفقان بين مراجعة AAPMR لداء بلونت وتقرير التشخيص المبكر في Clinical Case Reports (PMC6637330).' },
+    sources: [
+      { t: 'Levine AM, Drennan JC: Physiological bowing and tibia vara (JBJS Am 1982, PubMed 7130229)', u: 'https://pubmed.ncbi.nlm.nih.gov/7130229/' },
+      { t: 'Radiopaedia: Metaphyseal diaphyseal angle', u: 'https://radiopaedia.org/articles/metaphyseal-diaphyseal-angle' },
+      { t: 'PM&R KnowledgeNow: Blount Disease', u: 'https://now.aapmr.org/blounts-disease/' },
+      { t: 'Blount disease: the importance of early diagnosis and early treatment (PMC6637330)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6637330/' }
+    ]
+  });
   S.pending = [
     { name: { en: 'Local anaesthetic maximum dose: ropivacaine, levobupivacaine', ar: 'الجرعة القصوى للمخدر الموضعي: روبيفاكايين، ليفوبيوبيفاكايين' },
       note: { en: 'Only one source gives a per-kg figure (WFSA 2007: ropivacaine 3 to 4 mg/kg, levobupivacaine 2.5 to 3 mg/kg) and it marks both as insufficient data. The BNF gives absolute block doses only, so a second agreeing per-kg source is still needed.', ar: 'مصدر واحد فقط يعطي قيمة لكل كغ (WFSA 2007: روبيفاكايين ٣ إلى ٤ ملغ/كغ، وليفوبيوبيفاكايين ٢٫٥ إلى ٣ ملغ/كغ) ويصف كليهما بأنها بيانات غير كافية. وBNF يعطي جرعات مطلقة للإحصار فقط، لذا ما زال يلزم مصدر ثانٍ متفق لكل كغ.' } }
