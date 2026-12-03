@@ -2674,6 +2674,44 @@
         { t: 'Osteonecrosis: the perils of steroids (Case Rep Clin Med 2012)', u: 'https://doi.org/10.4236/crcm.2012.12008' }
       ]
     },
+    {
+      id: 'hartofilakidis', region: 'hip',
+      name: { en: 'Hartofilakidis classification (adult congenital hip disease)', ar: 'تصنيف هارتوفيلاكيديس (المرض الوركي الخلقي عند البالغين)' },
+      note: { en: 'For developmental dysplasia of the hip presenting in adults (Hartofilakidis 1988), describing the acetabular deformity found at surgery and predicting bone deficiency for total hip replacement. Later subtypes: B1 when the false acetabulum overlaps the true acetabulum by more than half, B2 when by less; C1 with a false acetabulum, C2 without one (free-floating head, higher revision risk). Validated in 158 hips: substantial to excellent interobserver agreement and 87% agreement with intraoperative findings. An alternative to Crowe (also on this site) that describes anatomy rather than only leg-length inequality.',
+              ar: 'لخلع الورك التطوري الظاهر عند البالغين (هارتوفيلاكيديس 1988)، يصف تشوه الحُق الجراحي ويتنبأ بنقص العظم لاستبدال الورك. الأنواع الفرعية اللاحقة: B1 إذا تداخل الحُق الكاذب مع الحقيقي بأكثر من النصف، وB2 بأقل؛ وC1 بوجود حُق كاذب وC2 بدونه (رأس حر، خطر مراجعة أعلى). مُحقق في 158 وركًا: اتفاق ممتاز بين المقيمين واتفاق 87% مع المشاهدات الجراحية. بديل لتصنيف كرو (موجود هنا أيضًا) يصف التشريح لا قِصَر الطرف فقط.' },
+      grades: [
+        ['A (dysplasia)', 'Femoral head contained within the original true acetabulum despite subluxation; superior wall segmental deficiency', 'رأس الفخذ ضمن الحُق الحقيقي الأصلي رغم شبه الخلع؛ نقص مقطعي في الجدار العلوي'],
+        ['B (low dislocation)', 'Femoral head articulates with a false acetabulum that partially overlaps the true acetabulum (B1 more than half, B2 less)', 'رأس الفخذ يرتكز على حُق كاذب يتداخل جزئيًا مع الحقيقي (B1 أكثر من النصف، B2 أقل)'],
+        ['C (high dislocation)', 'Femoral head completely out of the true acetabulum, migrated superoposteriorly (C1 false acetabulum present, C2 absent)', 'رأس الفخذ خارج الحُق الحقيقي تمامًا ومهاجر علويًا وخلفيًا (C1 بوجود حُق كاذب، C2 بدونه)']
+      ],
+      verify: V(3, 'The three types, their acetabular deficiencies and the later B1/B2 and C1/C2 subtypes agree across the reliability and validity study (PMC2899050, Table 1, 158 hips, supplying the agreement figures in the note), Classifications in Brief in Clinical Orthopaedics (PMC7000062) and the original Hartofilakidis 1996 JBJS Am abstract (PubMed 8642024).', 'الأنواع الثلاثة وأوجه قصور الحُق والأنواع الفرعية اللاحقة B1/B2 وC1/C2 متفقة بين دراسة الموثوقية والصدق (PMC2899050، الجدول 1، 158 وركًا، ومنها أرقام الاتفاق) ومقال Classifications in Brief (PMC7000062) وملخص الورقة الأصلية 1996 (PubMed 8642024).'),
+      sources: [
+        { t: 'Reliability and validity of the Hartofilakidis classification (PMC2899050)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2899050/' },
+        { t: 'Classifications in Brief: Hartofilakidis classification of DDH (PMC7000062)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7000062/' },
+        { t: 'Hartofilakidis et al., JBJS Am 1996 (PubMed 8642024)', u: 'https://pubmed.ncbi.nlm.nih.gov/8642024/' }
+      ]
+    },
+    {
+      id: 'tomita', region: 'spine',
+      name: { en: 'Tomita surgical classification (spinal tumour)', ar: 'التصنيف الجراحي لتوميتا (ورم العمود الفقري)' },
+      note: { en: 'Tomita 2001: classifies a spinal tumour by the compartment pattern to plan resection, particularly total en bloc spondylectomy. Types 1-3 are intracompartmental (wide or marginal margin achievable), 4-6 extracompartmental (marginal margin possible only when well encapsulated), and 7 multiple skip lesions (surgery not recommended; systemic or palliative care). TES is recommended for types 3-5, relatively indicated for 1, 2 and 6. Complements the WBB clock-face classification (also on this site).',
+              ar: 'توميتا 2001: يصنف ورم العمود الفقري حسب نمط الحيز لتخطيط الاستئصال، خاصة استئصال الفقرة الكامل القطعة الواحدة. الأنواع 1-3 داخل الحيز (هامش واسع ممكن)، و4-6 خارج الحيز (هامش ممكن فقط إذا كان الورم مغلفًا جيدًا)، و7 آفات قافزة متعددة (لا يُنصح بالجراحة؛ علاج جهازي أو تلطيفي). يُنصح باستئصال الفقرة للأنواع 3-5. مكمّل لتصنيف WBB الساعي (موجود هنا أيضًا).' },
+      grades: [
+        ['1', 'Intracompartmental: vertebral body, pedicle or lamina alone', 'داخل الحيز: جسم فقري أو عنيق أو صفيحة وحده'],
+        ['2', 'Intracompartmental: pedicle extension (body + pedicle or lamina + pedicle)', 'داخل الحيز: امتداد إلى العنيق'],
+        ['3', 'Intracompartmental: whole-vertebra involvement (body + pedicle + lamina)', 'داخل الحيز: إصابة الفقرة كاملة'],
+        ['4', 'Extracompartmental: epidural extension', 'خارج الحيز: امتداد فوق الجافية'],
+        ['5', 'Extracompartmental: paravertebral extension', 'خارج الحيز: امتداد مجاور للفقرات'],
+        ['6', 'Extracompartmental: adjacent vertebral extension', 'خارج الحيز: امتداد إلى فقرة مجاورة'],
+        ['7', 'Multiple skip lesions (two or more non-contiguous vertebrae)', 'آفات قافزة متعددة (فقرتان غير متجاورتين أو أكثر)']
+      ],
+      verify: V(3, 'The seven types and their compartment grouping agree across Tomita\'s own J Orthop Sci 2006 review (including the TES indications quoted in the note), the Tokuhashi review of metastatic spine classifications (PMC6698555, Figure 2) and OrthopaedicsOne PORTNotes (which supplies the anatomic-site numbering).', 'الأنواع السبعة وتجميعها الحيزي متفقة بين مراجعة توميتا نفسه 2006 (ومنها استطبابات الاستئصال المذكورة) ومراجعة توكوهاشي (PMC6698555، الشكل 2) وOrthopaedicsOne PORTNotes.'),
+      sources: [
+        { t: 'Tomita et al.: Total en bloc spondylectomy (J Orthop Sci 2006)', u: 'https://www.journaloforthopaedicscience.com/article/S0949-2658(15)32604-X/pdf' },
+        { t: 'Classification and scoring systems for metastatic spine tumors (PMC6698555)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6698555/' },
+        { t: 'OrthopaedicsOne PORTNotes: surgical classification of vertebral tumors', u: 'https://www.orthopaedicsone.com/port/portnotes-surgical-classification-of-vertebral-tumors/' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
