@@ -2254,6 +2254,67 @@
         { t: 'Comparison of five systems of classification of diabetic foot ulcers (Int Wound J)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7949506/' }
       ]
     },
+    {
+      id: 'wbb', region: 'spine',
+      name: { en: 'Weinstein-Boriani-Biagini staging (primary spine tumour)', ar: 'تدريج واينشتاين-بورياني-بياجيني (ورم العمود الفقري الأولي)' },
+      note: { en: 'Surgical staging for en-bloc resection of primary spinal tumours (Boriani 1997), used with the oncological Enneking staging. In the axial plane the vertebra is a clock face of 12 radiating zones (zone 1 at the left spinous process and lamina, zone 6 at the left anterior vertebral body, zone 12 at the right spinous process). Depth is five concentric layers A to E centred on the thecal sac, plus F for vertebral artery involvement. Typical procedures: vertebrectomy for zones 4 to 8 with at least one pedicle free, sagittal resection for unilateral zones 2 to 5 or 8 to 11, posterior arch resection for zones 10 to 3. Reliability moderate between observers (Spine Oncology Study Group).',
+              ar: 'تدريج جراحي للاستئصال الكتلي لأورام العمود الأولية (بورياني 1997)، يُستخدم مع تدريج إنكينغ الأورامي. في المستوى المحوري تُقسم الفقرة إلى 12 منطقة شعاعية كوجه ساعة (المنطقة 1 عند الناتئ الشوكي والصفيحة الأيسرين، والمنطقة 6 عند الجسم الفقري الأمامي الأيسر، والمنطقة 12 عند الناتئ الشوكي الأيمن). والعمق خمس طبقات متحدة المركز A إلى E حول كيس الأم الجافية، مع F لإصابة الشريان الفقري. الإجراءات المعتادة: استئصال الفقرة للمناطق 4-8 مع خلو عنيق واحد على الأقل، والاستئصال السهمي للمناطق الوحشية 2-5 أو 8-11، واستئصال القوس الخلفية للمناطق 10-3. الاتفاق بين الفاحصين متوسط (مجموعة دراسة أورام العمود).' },
+      grades: [
+        ['A', 'Extraosseous soft tissue (paraspinal) involvement', 'إصابة الأنسجة الرخوة خارج العظم (جانب الفقرة)'],
+        ['B', 'Intraosseous, superficial', 'داخل العظم، سطحي'],
+        ['C', 'Intraosseous, deep', 'داخل العظم، عميق'],
+        ['D', 'Extraosseous, extradural (epidural)', 'خارج العظم، خارج الجافية (فوق الجافية)'],
+        ['E', 'Extraosseous, intradural', 'خارج العظم، داخل الجافية'],
+        ['F', 'Vertebral artery involvement', 'إصابة الشريان الفقري']
+      ],
+      verify: V(3, 'The 12-zone clock-face layout, the five layers A to E, the F addition for the vertebral artery and the three typical resections agree across the AO Foundation surgery reference (oncological and surgical staging), the Stellenbosch overview of primary spinal tumours (SA Orthopaedic Journal, via SciELO) and the IDKD Springer chapter Masses in and Around the Spine (2024); the clock numbering (zone 1 left spinous process, zone 6 left anterior body) is from the Spine Surgery and Related Research figure legend. Original: Boriani S, Weinstein JN, Biagini R, Spine 1997.', 'تخطيط الـ12 منطقة كوجه ساعة والطبقات الخمس A-E وإضافة F للشريان الفقري والاستئصالات الثلاثة النموذجية متفقة بين مرجع مؤسسة AO الجراحي ونظرة أورام العمود الأولية من ستيلينبوش وفصل IDKD من Springer (2024)؛ وترقيم الساعة من وسيلة شرح الشكل في Spine Surgery and Related Research. الأصل: Boriani S، Weinstein JN، Biagini R، Spine 1997.'),
+      sources: [
+        { t: 'AO Foundation Surgery Reference: Oncological and surgical staging', u: 'https://surgeryreference.aofoundation.org/spine/tumors/primary-tumors/further-reading/oncological-and-surgical-staging' },
+        { t: 'Anatomical classification and surgical considerations: primary spinal tumours (SA Orthop J)', u: 'http://www.scielo.org.za/scielo.php?pid=S1681-150X2011000300003&script=sci_arttext' },
+        { t: 'IDKD: Masses in and Around the Spine (Diseases of the Brain, Head and Neck, Spine 2024-2027)', u: 'https://doi.org/10.1007/978-3-031-50675-8_20' }
+      ]
+    },
+    {
+      id: 'hamada', region: 'upper',
+      name: { en: 'Hamada classification (massive rotator cuff tear / cuff tear arthropathy)', ar: 'تصنيف هامادا (تمزق الكفة المدورة الضخم واعتلالها المفصلي)' },
+      note: { en: 'Radiographic progression of chronic massive rotator cuff tears on AP shoulder views, from Hamada 1990. Grades 4 and 5 show glenohumeral disease and are generally termed cuff tear arthropathy; they tend to lead surgeons toward reverse shoulder arthroplasty, while grades 1 and 2 may suit joint-preserving surgery. The classification ignores glenoid bone erosion, so it does not by itself plan arthroplasty.',
+              ar: 'تدرج شعاعي لتمزقات الكفة المدورة الضخمة المزمنة في الصور الأمامية للكتف، من هامادا 1990. الدرجتان 4 و5 تُظهران مرضًا مفصليًا حُقانيًا عضديًا وتُسميان عمومًا اعتلال مفصل تمزق الكفة؛ وهما تميلان لتوجيه الجراح نحو الاستبدال العكسي، بينما قد تناسب الدرجتان 1 و2 الجراحة المحافظة على المفصل. التصنيف يتجاهل تآكل عظم الحُق، فلا يخطط وحده للاستبدال.' },
+      grades: [
+        ['1', 'Acromiohumeral interval 6 mm or more; normal glenohumeral joint', 'المسافة الأخرمية العضدية ٦ ملم أو أكثر؛ مفصل حُقاني عضدي طبيعي'],
+        ['2', 'Acromiohumeral interval 5 mm or less; normal glenohumeral joint', 'المسافة الأخرمية العضدية ٥ ملم أو أقل؛ مفصل طبيعي'],
+        ['3', 'Grade 2 plus acetabulization (concave deformity) of the acromial undersurface', 'الدرجة 2 مع تحقب (تشوه مقعر) للسطح السفلي للأخرم'],
+        ['4a', 'Glenohumeral joint space narrowing without acetabulization (Walch modification)', 'تضيق المسافة المفصلية الحُقانية العضدية دون تحقب (تعديل والش)'],
+        ['4b', 'Glenohumeral narrowing with acetabulization (the original grade 4)', 'تضيق حُقاني عضدي مع تحقب (الدرجة 4 الأصلية)'],
+        ['5', 'Grade 4 features plus humeral head collapse; established cuff tear arthropathy', 'ملامح الدرجة 4 مع انهيار رأس العضد؛ اعتلال مفصل تمزق الكفة المثبت']
+      ],
+      verify: V(3, 'The five grades, the acromiohumeral interval thresholds and the Walch 4A/4B split agree across the Classifications in Brief review (PMC5638727, Table 1), Radiopaedia (Hamada classification of massive rotator cuff tears) and the CORR radiographic classification study (PMC3148384). Original: Hamada et al, Clin Orthop 1990; Walch modification 2005.', 'الدرجات الخمس وعتبتا المسافة الأخرمية العضدية وتقسيم والش 4A/4B متفقة بين مراجعة Classifications in Brief (PMC5638727، الجدول 1) وRadiopaedia ودراسة CORR للتصنيف الشعاعي (PMC3148384). الأصل: Hamada وآخرون، Clin Orthop 1990؛ تعديل Walch 2005.'),
+      sources: [
+        { t: 'Classifications in Brief: Hamada Classification of Massive Rotator Cuff Tears (CORR)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5638727/' },
+        { t: 'Radiopaedia: Hamada classification of massive rotator cuff tears', u: 'https://radiopaedia.org/articles/hamada-classification-of-massive-rotator-cuff-tears' },
+        { t: 'A Radiographic Classification of Massive Rotator Cuff Tear Arthritis (CORR)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3148384/' }
+      ]
+    },
+    {
+      id: 'marchettibartolozzi', region: 'spine',
+      name: { en: 'Marchetti-Bartolozzi classification (spondylolisthesis)', ar: 'تصنيف ماركيتي-بارتولوتزي (الانزلاق الفقاري)' },
+      note: { en: 'Etiology-based system that splits spondylolisthesis into developmental and acquired forms. Developmental slips are graded by dysplasia severity: low dysplastic (near-normal lumbosacral profile, rectangular L5, low progression risk, up to 50% slip) versus high dysplastic (trapezoidal L5, domed vertical sacrum, lumbosacral kyphosis, pelvic retroversion, risk to spondyloptosis). A fracture through dysplastic posterior elements counts as developmental, not acquired. The term isthmic is discouraged because a pars defect occurs in both categories.',
+              ar: 'نظام مسبباتي يفصل الانزلاق الفقاري إلى نمائي ومكتسب. الانزلاقات النمائية تُدرج بشدة خلل التنسج: منخفض الخلل (ملمح قطني عجزي شبه طبيعي، L5 مستطيلة، خطر تقدم منخفض حتى ٥٠٪ انزلاق) مقابل عالي الخلل (L5 شبه منحرفة، عجز مقبب عمودي، حداب قطني عجزي، ارتداد حوضي، خطر حتى السقوط الفقاري). الكسر عبر عناصر خلفية مشوهة التنسج يُعد نمائيًا لا مكتسبًا. يُنصح بتجنب مصطلح "برزخي" لأن عيب البرزخ يوجد في الفئتين.' },
+      grades: [
+        ['Developmental, low dysplastic', 'Near-normal lumbosacral profile; rectangular L5; spina bifida occulta common; translation without kyphosis; limited progression', 'خلل منخفض: ملمح قطني عجزي شبه طبيعي؛ L5 مستطيلة؛ انشقاق فقري خفي شائع؛ إزاحة بلا حداب؛ تقدم محدود'],
+        ['Developmental, high dysplastic', 'Trapezoidal L5; domed and vertical sacrum; dysplastic posterior elements; lumbosacral kyphosis with pelvic retroversion; high progression risk to spondyloptosis', 'خلل عالٍ: L5 شبه منحرفة؛ عجز مقبب عمودي؛ عناصر خلفية مشوهة؛ حداب قطني عجزي مع ارتداد حوضي؛ خطر تقدم عالٍ حتى السقوط الفقاري'],
+        ['Acquired, traumatic acute', 'High-energy fracture-dislocation through posterior elements other than the pars', 'رضّي حاد: خلع-كسر عالي الطاقة عبر عناصر خلفية غير البرزخ'],
+        ['Acquired, traumatic stress (spondylolytic)', 'Stress or fatigue fracture through a normal pars interarticularis, usually L5, in young active adults; normal lumbosacral morphology', 'إجهادي (انحلالي): كسر إجهاد عبر برزخ طبيعي التنسج، عادة L5، عند شبان نشطين؛ شكل قطني عجزي طبيعي'],
+        ['Acquired, postsurgical', 'Slip after excessive resection or insufficiency of the posterior arch at surgery', 'بعد الجراحة: انزلاق بعد استئصال مفرط أو قصور القوس الخلفية'],
+        ['Acquired, pathologic', 'Local (tumour, infection) or systemic (metabolic bone disease) bone weakening', 'مرضي: إضعاف عظمي موضعي (ورم، عدوى) أو جهازي (مرض استقلابي)'],
+        ['Acquired, degenerative', 'Facet arthrosis and segmental degeneration with an intact pars, typically L4-L5 in older adults', 'تنكسي: التهاب وجيهات تنكسي وتنكس قطعة مع برزخ سليم، عادة L4-L5 عند كبار السن']
+      ],
+      verify: V(3, 'The developmental versus acquired split, the acquired subtypes and the high versus low dysplastic features agree across the Hammerberg Spine 2005 concepts paper (Marchetti-Bartolozzi table and text), the high-dysplastic evaluation review (PMC2899600) and the SDSG Classifications in Brief (PMC7145059). A 2026 Turkish Spine Society review table renumbers the subtypes (Ia, Ib, IIa to IVb); the original wording is descriptive and is kept here, with the numbering variant noted.', 'انقسام النمائي مقابل المكتسب والأنواع الفرعية المكتسبة وملامح الخلل العالي مقابل المنخفض متفقة بين ورقة Hammerberg في Spine 2005 ومراجعة تقييم الخلل العالي (PMC2899600) ومراجعة SDSG (PMC7145059). جدول مراجعة الجمعية التركية للعمود 2026 يعيد ترقيم الأنواع الفرعية (Ia وIb وIIa إلى IVb)؛ والصياغة الأصلية وصفية وأُبقي عليها مع ذكر بديل الترقيم.'),
+      sources: [
+        { t: 'Hammerberg KW. New Concepts on the Pathogenesis and Classification of Spondylolisthesis. Spine 2005', u: 'https://journals.lww.com/spinejournal/fulltext/2005/03151/new_concepts_on_the_pathogenesis_and.4.aspx' },
+        { t: 'Novel concepts in the evaluation and treatment of high-dysplastic spondylolisthesis', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2899600/' },
+        { t: 'Classifications in Brief: SDSG classification of lumbosacral spondylolisthesis', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7145059/' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
