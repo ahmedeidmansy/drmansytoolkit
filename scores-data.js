@@ -1189,6 +1189,45 @@
       { t: 'Classification and scoring systems for metastatic spine tumors: a literature review (PMC6698555)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6698555/' }
     ]
   });
+  defs.push({
+    id: 'grafcalc', area: 'paeds-hip',
+    name: { en: 'Graf hip ultrasound type calculator (alpha and beta angles)', ar: 'حاسبة تصنيف غراف بالموجات فوق الصوتية للورك (زاويتا ألفا وبيتا)' },
+    intro: { en: 'Classifies an infant hip ultrasound by the Graf method from the alpha and beta angles, age and roof position. The alpha angle sets the type; the beta angle and age set the subtype.', ar: 'يصنف تصوير الورك بالموجات فوق الصوتية للرضع بطريقة غراف من زاويتي ألفا وبيتا والعمر ووضع السقف. زاوية ألفا تحدد النوع، وزاوية بيتا والعمر يحددان النوع الفرعي.' },
+    fields: [
+      num('alpha', 'Alpha angle (degrees)', 'زاوية ألفا (درجات)', 20, 90),
+      num('beta', 'Beta angle (degrees)', 'زاوية بيتا (درجات)', 20, 120),
+      num('age', 'Age (weeks)', 'العمر (أسابيع)', 0, 52),
+      { id: 'roof', label: { en: 'Cartilage roof position', ar: 'وضع سقف الغضروف' }, opts: [opt(0, 'Covers the femoral head (centred hip)', 'يغطي رأس الفخذ (ورك متمركز)'), opt(1, 'Pressed upwards (perichondrium slopes cranially)', 'مدفوع لأعلى (الحبل الغضروفي يميل قحفيًا)'), opt(2, 'Pressed downwards or horizontal', 'مدفوع لأسفل أو أفقي')] }
+    ],
+    calc: function (v) {
+      var a = v.alpha, b = v.beta, w = v.age, out;
+      if (v.roof === 1) out = { en: 'Graf type III: dislocated hip, cartilage roof pressed upwards (IIIa hypoechoic roof, IIIb hyperechoic roof).', ar: 'غراف النوع III: ورك مخلوع، سقف الغضروف مدفوع لأعلى (IIIa سقف ناقص الصدى، IIIb مفرط الصدى).' };
+      else if (v.roof === 2) out = { en: 'Graf type IV: dislocated hip, cartilage roof pressed downwards or horizontal.', ar: 'غراف النوع IV: ورك مخلوع، سقف الغضروف مدفوع لأسفل أو أفقي.' };
+      else if (a < 43) out = { en: 'Alpha under 43 degrees with a centred hip does not fit the Graf table: recheck the measurement and the roof position (types III and IV are decentred hips).', ar: 'زاوية ألفا أقل من 43 درجة مع ورك متمركز لا تطابق جدول غراف: أعد قياس الزاوية وتحقق من وضع السقف (النوعان III وIV أوراك لامركزية).' };
+      else if (a >= 60) out = b <= 55
+        ? { en: 'Graf type Ia: mature hip.', ar: 'غراف النوع Ia: ورك ناضج.' }
+        : { en: 'Graf type Ib: mature hip.', ar: 'غراف النوع Ib: ورك ناضج.' };
+      else if (a >= 50) {
+        if (w > 12) out = { en: 'Graf type IIb: dysplastic hip (delayed ossification, age over 3 months).', ar: 'غراف النوع IIb: ورك خلل التنسج (تأخر التعظم، عمر أكثر من 3 أشهر).' };
+        else if (w < 6) out = { en: 'Graf type IIa: physiologically immature hip. The IIa+/IIa- distinction applies from 6 weeks of age.', ar: 'غراف النوع IIa: ورك غير ناضج فيزيولوجيًا. التمييز بين IIa+ وIIa- يطبق من عمر 6 أسابيع.' };
+        else { var minA = 50 + w * 5 / 6; out = a >= minA
+          ? { en: 'Graf type IIa+: immature hip maturing appropriately for age (minimum alpha for ' + w + ' weeks is ' + Math.round(minA * 10) / 10 + ' degrees).', ar: 'غراف النوع IIa+: ورك غير ناضج ينضج بما يناسب العمر (الحد الأدنى لألفا في عمر ' + w + ' أسبوعًا هو ' + Math.round(minA * 10) / 10 + ' درجة).' }
+          : { en: 'Graf type IIa-: immature hip below the expected minimum alpha for age (' + Math.round(minA * 10) / 10 + ' degrees at ' + w + ' weeks); Graf advises treating IIa- and worse.', ar: 'غراف النوع IIa-: ورك غير ناضج دون الحد الأدنى المتوقع لألفا للعمر (' + Math.round(minA * 10) / 10 + ' درجة في ' + w + ' أسبوعًا)؛ ينصح غراف بعلاج IIa- وأسوأ.' }; }
+      } else out = b <= 77
+        ? { en: 'Graf type IIc: severely dysplastic (critical) hip, still centred.', ar: 'غراف النوع IIc: ورك شديد خلل التنسج (حرج)، لا يزال متمركزًا.' }
+        : { en: 'Graf type D: decentring hip (about to decentre).', ar: 'غراف النوع D: ورك في طور اللامركزية.' };
+      return { total: null, text: out };
+    },
+    note: { en: 'Type I hips are discharged in screening pathways. IIa+ hips are followed to confirm maturity by 3 months; Graf advises treating IIa- and worse. Nearly one in four treated IIb hips can show residual dysplasia long-term. Measurements must be taken in the Graf standard plane; a decentred hip does not need angle measurement.', ar: 'تُخرج أوراك النوع I من مسارات المسح. تُتابع أوراك IIa+ لتأكيد النضج بعمر 3 أشهر؛ وينصح غراف بعلاج IIa- وأسوأ. نحو واحد من كل أربعة أوراك IIb معالَجة قد يظهر خلل تنسج متبقٍ بعيد المدى. تُؤخذ القياسات في المستوى المعياري لغراف؛ والورك اللامركزي لا يحتاج قياس الزوايا.' },
+    verify: { level: 3,
+      en: 'The type and subtype thresholds agree across Radiopaedia (Graf method for ultrasound classification of DDH), the Journal of Children\'s Orthopaedics ultrasound review (PMC3965765, Table 1, including the IIa+/IIa- age thresholds and the treatment and follow-up points in the note) and a Cardiff and Vale NHS hip ultrasound protocol. The age-linear minimum alpha table (50 at birth, 55 at 6 weeks, 60 at 12 weeks) is from Graf as reproduced by the radiologytutor Graf assistant.',
+      ar: 'عتبات الأنواع والأنواع الفرعية متفقة بين Radiopaedia (طريقة غراف لتصنيف خلل تنسج الورك) ومراجعة الموجات فوق الصوتية في مجلة جراحة عظام الأطفال (PMC3965765، الجدول 1، بما فيها عتبات IIa+/IIa- ونقاط العلاج والمتابعة في الملاحظة) وبروتوكول صحة ويلز (كارديف) لتصوير الورك. جدول الحد الأدنى الخطي لألفا مع العمر (50 عند الولادة و55 بعمر 6 أسابيع و60 بعمر 12 أسبوعًا) من غراف كما أورده مساعد radiologytutor.' },
+    sources: [
+      { t: 'Radiopaedia: Graf method for ultrasound classification of developmental dysplasia of the hip', u: 'https://radiopaedia.org/articles/graf-method-for-ultrasound-classification-of-developmental-dysplasia-of-the-hip' },
+      { t: 'Use of ultrasonography in developmental dysplasia of the hip (J Child Orthop, PMC3965765)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3965765/' },
+      { t: 'Cardiff and Vale UHB: Hip ultrasound protocol (Graf grading)', u: 'https://bipcaf.gig.cymru/files/policies-procedures-and-guidelines/patient-safety-and-quality/u-patient-safety1/hip-ultrasound-protocol-part-2-amended-pdf/' }
+    ]
+  });
   S.pending = [
     { name: { en: 'Local anaesthetic maximum dose: ropivacaine, levobupivacaine', ar: 'الجرعة القصوى للمخدر الموضعي: روبيفاكايين، ليفوبيوبيفاكايين' },
       note: { en: 'Only one source gives a per-kg figure (WFSA 2007: ropivacaine 3 to 4 mg/kg, levobupivacaine 2.5 to 3 mg/kg) and it marks both as insufficient data. The BNF gives absolute block doses only, so a second agreeing per-kg source is still needed.', ar: 'مصدر واحد فقط يعطي قيمة لكل كغ (WFSA 2007: روبيفاكايين ٣ إلى ٤ ملغ/كغ، وليفوبيوبيفاكايين ٢٫٥ إلى ٣ ملغ/كغ) ويصف كليهما بأنها بيانات غير كافية. وBNF يعطي جرعات مطلقة للإحصار فقط، لذا ما زال يلزم مصدر ثانٍ متفق لكل كغ.' } }
