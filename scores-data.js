@@ -1228,6 +1228,41 @@
       { t: 'Cardiff and Vale UHB: Hip ultrasound protocol (Graf grading)', u: 'https://bipcaf.gig.cymru/files/policies-procedures-and-guidelines/patient-safety-and-quality/u-patient-safety1/hip-ultrasound-protocol-part-2-amended-pdf/' }
     ]
   });
+  defs.push({
+    id: 'lysholm', area: 'knee',
+    name: { en: 'Lysholm knee score', ar: 'مقياس لايسهولم للركبة' },
+    intro: { en: 'Eight-item patient questionnaire for knee symptoms and function, total 0 to 100 (higher is better), often paired with the Tegner activity scale. Free to use.', ar: 'استبيان من ثمانية بنود لأعراض الركبة ووظيفتها، المجموع من ٠ إلى ١٠٠ (الأعلى أفضل)، ويُقرن غالبًا بمقياس تيغنر للنشاط. مجاني الاستخدام.' },
+    fields: [
+      { id: 'limp', label: { en: 'Limp', ar: 'العرج' }, opts: [opt(5, 'I have no limp', 'لا أعرج'), opt(3, 'I have a slight or periodical limp', 'عرج خفيف أو متقطع'), opt(0, 'I have a severe and constant limp', 'عرج شديد وثابت')] },
+      { id: 'support', label: { en: 'Support', ar: 'المساعدة على المشي' }, opts: [opt(5, 'I am not using any kind of support', 'لا أستخدم أي مساعدة'), opt(2, 'I am using a stick or crutch', 'أستخدم عصا أو عكازًا'), opt(0, 'Weight-bearing is impossible', 'لا أستطيع التحميل على الطرف')] },
+      { id: 'locking', label: { en: 'Locking', ar: 'الانغلاق' }, opts: [opt(15, 'No locking or catching sensation', 'لا إحساس بانغلاق أو التقط'), opt(10, 'Catching sensation but no locking', 'إحساس بالتقط دون انغلاق'), opt(6, 'Occasional locking', 'انغلاق أحيانًا'), opt(2, 'Frequent locking', 'انغلاق متكرر'), opt(0, 'Locked knee now', 'ركبة منغلقة حاليًا')] },
+      { id: 'instability', label: { en: 'Instability (giving way)', ar: 'عدم الثبات (الخور)' }, opts: [opt(25, 'My knee never gives way', 'لا تخور ركبتي أبدًا'), opt(20, 'Rarely during athletics or severe exertion', 'نادرًا أثناء الرياضة أو الجهد الشديد'), opt(15, 'Frequently during athletics or severe exertion', 'كثيرًا أثناء الرياضة أو الجهد الشديد'), opt(10, 'Occasionally during daily activities', 'أحيانًا أثناء الأنشطة اليومية'), opt(5, 'Often during daily activities', 'غالبًا أثناء الأنشطة اليومية'), opt(0, 'With every step', 'مع كل خطوة')] },
+      { id: 'pain', label: { en: 'Pain', ar: 'الألم' }, opts: [opt(25, 'No pain', 'لا ألم'), opt(20, 'Intermittent pain during severe exertion', 'ألم متقطع أثناء الجهد الشديد'), opt(15, 'Marked pain during severe exertion', 'ألم واضح أثناء الجهد الشديد'), opt(10, 'Marked pain on or after walking more than 2 km', 'ألم واضح أثناء أو بعد المشي أكثر من 2 كم'), opt(5, 'Marked pain on or after walking less than 2 km', 'ألم واضح أثناء أو بعد المشي أقل من 2 كم'), opt(0, 'Constant pain', 'ألم ثابت')] },
+      { id: 'swelling', label: { en: 'Swelling', ar: 'التورم' }, opts: [opt(10, 'No swelling', 'لا تورم'), opt(6, 'Swelling on severe exertion', 'تورم عند الجهد الشديد'), opt(2, 'Swelling on ordinary exertion', 'تورم عند الجهد الاعتيادي'), opt(0, 'Constant swelling', 'تورم ثابت')] },
+      { id: 'stairs', label: { en: 'Stair climbing', ar: 'صعود السلالم' }, opts: [opt(10, 'No problems', 'لا مشاكل'), opt(6, 'Slightly impaired', 'ضعف خفيف'), opt(2, 'One foot at a time', 'قدمًا واحدة في كل مرة'), opt(0, 'Impossible', 'مستحيل')] },
+      { id: 'squat', label: { en: 'Squatting', ar: 'القرفصاء' }, opts: [opt(5, 'No problems', 'لا مشاكل'), opt(4, 'Slightly impaired', 'ضعف خفيف'), opt(2, 'Cannot squat beyond 90 degrees', 'لا أستطيع القرفصاء أكثر من 90 درجة'), opt(0, 'Impossible', 'مستحيل')] }
+    ],
+    bands: [
+      { min: 0, max: 64, en: 'Under 65: poor (commonly used categories, not validated normative data).', ar: 'أقل من ٦٥: سيئ (فئات شائعة الاستخدام، وليست بيانات مرجعية متحققًا منها).' },
+      { min: 65, max: 83, en: '65 to 83: fair.', ar: '٦٥ إلى ٨٣: مقبول.' },
+      { min: 84, max: 94, en: '84 to 94: good.', ar: '٨٤ إلى ٩٤: جيد.' },
+      { min: 95, max: 100, en: '95 to 100: excellent.', ar: '٩٥ إلى ١٠٠: ممتاز.' }
+    ],
+    note: { en: 'Interpret the score alongside the activity level (Tegner): a high score at a low activity level is not the same as a high score at the desired level. The excellent/good/fair/poor categories are widely used but not based on validated normative data. Minimal clinically important difference about 8 to 10 points.', ar: 'فسّر النتيجة مع مستوى النشاط (تيغنر): نتيجة عالية مع نشاط منخفض لا تساوي نتيجة عالية مع النشاط المطلوب. فئات ممتاز/جيد/مقبول/سيئ شائعة لكنها ليست مبنية على بيانات مرجعية متحققًا منها. أصغر فرق مهم سريريًا نحو ٨-١٠ نقاط.' },
+    examples: [
+      { vals: { limp: 5, support: 5, locking: 15, instability: 25, pain: 25, swelling: 10, stairs: 10, squat: 5 }, total: 100 },
+      { vals: { limp: 3, support: 2, locking: 6, instability: 10, pain: 10, swelling: 2, stairs: 2, squat: 2 }, total: 37 },
+      { vals: { limp: 0, support: 0, locking: 0, instability: 0, pain: 0, swelling: 0, stairs: 0, squat: 0 }, total: 0 }
+    ],
+    verify: { level: 3,
+      en: 'All eight items, their exact option wordings and point weights match the OARSI cartilage study appendix (which reproduces the full original scale) and the OBERD outcomes summary; the category thresholds and the activity-level caveat match Physiotutors and the Acta Orthopaedica knee rating scales review. Original: Lysholm and Gillquist 1982; Tegner and Lysholm 1985.',
+      ar: 'البنود الثمانية وصياغات خياراتها وأوزان نقاطها مطابقة لملحق دراسة الغضروف في OARSI (الذي يعيد إنتاج المقياس الأصلي كاملًا) وملخص OBERD؛ وعتبات الفئات وتحفظ مستوى النشاط مطابقان لـ Physiotutors ومراجعة مقاييس تقييم الركبة في Acta Orthopaedica. الأصل: Lysholm وGillquist 1982؛ Tegner وLysholm 1985.' },
+    sources: [
+      { t: 'Modification and validation of the Lysholm Knee Scale (Osteoarthritis Cartilage, appendix with full scale)', u: 'https://www.oarsijournal.com/article/S1063-4584(08)00157-X/fulltext' },
+      { t: 'OBERD: Lysholm Knee Scoring Scale', u: 'https://www.oberd.com/outcomes/lysholm/' },
+      { t: 'Knee injury rating scales (Acta Orthopaedica 2007)', u: 'https://www.tandfonline.com/doi/full/10.1080/17453670710014068' }
+    ]
+  });
   S.pending = [
     { name: { en: 'Local anaesthetic maximum dose: ropivacaine, levobupivacaine', ar: 'الجرعة القصوى للمخدر الموضعي: روبيفاكايين، ليفوبيوبيفاكايين' },
       note: { en: 'Only one source gives a per-kg figure (WFSA 2007: ropivacaine 3 to 4 mg/kg, levobupivacaine 2.5 to 3 mg/kg) and it marks both as insufficient data. The BNF gives absolute block doses only, so a second agreeing per-kg source is still needed.', ar: 'مصدر واحد فقط يعطي قيمة لكل كغ (WFSA 2007: روبيفاكايين ٣ إلى ٤ ملغ/كغ، وليفوبيوبيفاكايين ٢٫٥ إلى ٣ ملغ/كغ) ويصف كليهما بأنها بيانات غير كافية. وBNF يعطي جرعات مطلقة للإحصار فقط، لذا ما زال يلزم مصدر ثانٍ متفق لكل كغ.' } }
