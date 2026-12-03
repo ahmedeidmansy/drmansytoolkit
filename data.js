@@ -2072,6 +2072,84 @@
         { t: 'Approach to Suspected Physeal Fractures in the Emergency Department', u: PMC('PMC8780638') }
       ]
     },
+    {
+      id: 'mayfield', region: 'upper',
+      name: { en: 'Mayfield classification (progressive perilunar instability)', ar: 'تصنيف مايفيلد (عدم الاستقرار حول الهلالي المتدرج)' },
+      note: { en: 'Four stages of progressive ligament injury around the lunate, from 32 cadaveric wrists loaded in extension, ulnar deviation and intercarpal supination (Mayfield 1980). Greater-arc injuries (fractures taking the place of ligament tears, for example transscaphoid perilunate dislocation) follow the same sequence. Describing which articulations have failed is more reliable than the names perilunate versus lunate dislocation, because authors use those names at different stages.',
+              ar: 'أربع مراحل لإصابة رباطية متدرجة حول العظم الهلالي، من تحميل 32 رسغًا جثثيًا حتى الفشل بوضعية البسط والانحراف الزندي والكب البينرسغي (Mayfield 1980). إصابات القوس الكبير (كسور تحل محل تمزقات الأربطة، مثل الخلع حول الهلالي عبر الزورقي) تتبع التسلسل نفسه. وصف المفاصل المصابة أدق من اسمي الخلع حول الهلالي وخلع الهلالي، لأن المؤلفين يستخدمون الاسمين عند مراحل مختلفة.' },
+      grades: [
+        ['I', 'Scapholunate dissociation: radioscaphoid, radiocapitate and scapholunate interosseous ligament injury; scapholunate diastasis and a foreshortened scaphoid on the frontal view', 'انفصال الزورقي الهلالي: إصابة الأربطة الكعبري الزورقي والكعبري الرأسي والزورقي الهلالي البيني؛ اتساع زورقي هلالي وقصر ظاهر للزورقي في الصورة الأمامية'],
+        ['II', 'Capitolunate disruption: the space of Poirier opens (radiocapitate failure or radial styloid avulsion); the capitate dislocates dorsally from the lunate, which stays aligned with the radius', 'تفكك الرأسي الهلالي: انفتاح مسافة بوارييه (فشل الرباط الكعبري الرأسي أو قلع الناتئ الكعبري)؛ خلع العظم الرأسي ظهريًا عن الهلالي الذي يبقى مصطفًا مع الكعبرة'],
+        ['III', 'Triquetrolunate disruption (perilunate dislocation): palmar radiotriquetral and ulnotriquetral failure; triquetrolunate diastasis, malrotated triquetrum or volar triquetral avulsion, in addition to stage II', 'تفكك الهرمي الهلالي (الخلع حول الهلالي): فشل الرباطين الكعبري الهرمي والزندي الهرمي الراحيين؛ اتساع هرمي هلالي أو سوء دوران الهرمي أو قلع راحي للهرمي، إضافة إلى المرحلة الثانية'],
+        ['IV', 'Lunate dislocation: dorsal radiocarpal ligament disruption frees the lunate, which rotates volarly into the carpal tunnel; triangular lunate on the frontal view (piece of pie sign)', 'خلع الهلالي: تمزق الرباط الكعبري الرسغي الظهري يحرر الهلالي فيدور راحيًا نحو قناة الرسغ؛ هلالي مثلث الشكل في الصورة الأمامية (علامة قطعة الفطيرة)']
+      ],
+      verify: V(3, 'The four stages, their radiographic signs and the injured-ligament sequence agree across the original paper abstract (Mayfield et al, J Hand Surg Am 1980, PMID 7400560), the Classifications in Brief review (PMC3293970, Table 1) and Radiopaedia. The terminology caveat (perilunate dislocation used at stage II by some authors and stage III by others) is from Radiopaedia and is reflected in the note.', 'المراحل الأربع وعلاماتها الشعاعية وتسلسل الأربطة المصابة متفقة بين ملخص الورقة الأصلية (PMID 7400560) ومراجعة Classifications in Brief (PMC3293970، الجدول 1) وRadiopaedia. تنبيه المصطلحات (استخدام "الخلع حول الهلالي" عند المرحلة II عند بعض المؤلفين وIII عند آخرين) من Radiopaedia ومنعكس في الملاحظة.'),
+      sources: [
+        { t: 'Mayfield JK et al. Carpal dislocations: pathomechanics and progressive perilunar instability. J Hand Surg Am 1980', u: 'https://pubmed.ncbi.nlm.nih.gov/7400560/' },
+        { t: 'In Brief: Mayfield et al. Classification: Carpal Dislocations and Progressive Perilunar Instability (CORR)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3293970/' },
+        { t: 'Radiopaedia: Mayfield classification of perilunate instability', u: 'https://radiopaedia.org/articles/mayfield-classification-of-perilunate-instability' }
+      ]
+    },
+    {
+      id: 'palmer', region: 'upper',
+      name: { en: 'Palmer classification (TFCC injury)', ar: 'تصنيف بالمر (إصابة مجمع الغضروف الليفي المثلث)' },
+      note: { en: 'Class 1 is traumatic (subdivided by tear location), class 2 is degenerative (the ulnocarpal abutment spectrum, worsening from 2A to 2E). The system does not say whether the distal radioulnar joint is unstable; class 1B in particular covers both stable peripheral tears and foveal avulsions that destabilise the DRUJ, so stability needs its own assessment.',
+              ar: 'الصنف 1 رضّي (مقسم بموضع التمزق)، والصنف 2 تنكسي (طيف اصطدام الزند بالرسغ، يتفاقم من 2A إلى 2E). النظام لا يحدد استقرار المفصل الكعبري الزندي القاصي؛ فالصنف 1B خصوصًا يشمل تمزقات محيطية مستقرة وقلعًا حفريًا يزعزع الاستقرار، لذا يحتاج الاستقرار تقييمًا مستقلًا.' },
+      grades: [
+        ['1A', 'Central perforation of the articular disc (avascular zone; stable; typically debrided)', 'ثقب مركزي في القرص المفصلي (منطقة عديمة التروية؛ مستقر؛ يُنظّف عادةً)'],
+        ['1B', 'Ulnar-sided peripheral tear or avulsion, with or without ulnar styloid fracture (vascular zone; may destabilise the DRUJ; repair favoured)', 'تمزق أو قلع محيطي زندي الجانب مع أو بدون كسر الناتئ الزندي (منطقة مروّاة؛ قد يزعزع المفصل الكعبري الزندي القاصي؛ يُفضل الإصلاح)'],
+        ['1C', 'Distal disruption: avulsion of the ulnolunate and ulnotriquetral ligaments from the carpus (uncommon, high-energy)', 'تفكك قاصٍ: قلع الرباطين الزندي الهلالي والزندي الهرمي عن الرسغ (غير شائع، عالي الطاقة)'],
+        ['1D', 'Radial avulsion of the disc from the sigmoid notch, with or without a sigmoid notch fracture', 'قلع كعبري للقرص عن الثلمة السينية، مع أو بدون كسر في الثلمة'],
+        ['2A', 'Degenerative: TFCC wear and thinning without perforation', 'تنكسي: تآكل ورقّة في المجمع دون ثقب'],
+        ['2B', '2A with chondromalacia of the lunate, triquetrum or ulnar head', '2A مع تلين غضروف الهلالي أو الهرمي أو رأس الزند'],
+        ['2C', 'TFCC perforation, with or without the 2B chondromalacia', 'ثقب المجمع، مع أو بدون تلين الغضروف في 2B'],
+        ['2D', '2C with lunotriquetral ligament perforation', '2C مع ثقب الرباط الهلالي الهرمي'],
+        ['2E', '2D with ulnocarpal arthritis', '2D مع التهاب مفصل زندي رسغي']
+      ],
+      verify: V(3, 'All nine subtypes agree across StatPearls (Triangular Fibrocartilage Complex, NBK537055), Radiopaedia (Palmer classification of TFCC abnormalities) and the JOCMR review TFCC injuries: how we treat (PMC7384326, Table 1). The DRUJ instability caveat is from the arthroscopic grading review (PMC4796527) and reflected in the note. Original: Palmer AK, J Hand Surg Am 1989.', 'الأنواع الفرعية التسعة متفقة بين StatPearls وRadiopaedia ومراجعة JOCMR (PMC7384326، الجدول 1). تنبيه استقرار المفصل الكعبري الزندي القاصي من مراجعة التدريج بالمنظار (PMC4796527) ومنعكس في الملاحظة. الأصل: Palmer AK، J Hand Surg Am 1989.'),
+      sources: [
+        { t: 'StatPearls: Triangular Fibrocartilage Complex (NBK537055)', u: 'https://ncbi.nlm.nih.gov/books/NBK537055/' },
+        { t: 'Radiopaedia: Palmer classification of TFCC abnormalities', u: 'https://radiopaedia.org/articles/palmer-classification-of-tfcc-abnormalities' },
+        { t: 'TFCC injuries: how we treat (J Clin Orthop Trauma)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7384326/' }
+      ]
+    },
+    {
+      id: 'brooker', region: 'hip',
+      name: { en: 'Brooker classification (heterotopic ossification after THA)', ar: 'تصنيف بروكر (التعظم الهجين بعد استبدال الورك)' },
+      note: { en: 'Four grades on a single AP pelvis radiograph, from Brooker 1973. A class 0 (no radiographic ossification) was added by later authors. Reliability is only moderate (interobserver kappa 0.43 in the Della Valle study), and the grade correlates poorly with the Harris hip score; Della Valle grades A to C and other modifications exist, but the original remains the most used.',
+              ar: 'أربع درجات على صورة أمامية خلفية مفردة للحوض، من بروكر 1973. أضاف مؤلفون لاحقون الصنف 0 (لا تعظم شعاعي). الموثوقية متوسطة فقط (كابا بين الفاحصين 0.43 في دراسة Della Valle)، والدرجة ترتبط ضعفًا بدرجة هاريس للورك؛ وتوجد تعديلات مثل درجات Della Valle من A إلى C، لكن الأصل يبقى الأكثر استخدامًا.' },
+      grades: [
+        ['0', 'No radiographic heterotopic ossification (added by later authors, not in the original paper)', 'لا تعظم هجين شعاعي (أضيف لاحقًا، ليس في الورقة الأصلية)'],
+        ['1', 'Islands of bone within the soft tissues about the hip', 'جزر عظمية ضمن الأنسجة الرخوة حول الورك'],
+        ['2', 'Bone spurs from the pelvis or proximal femur with at least 1 cm between the opposing bone surfaces', 'نتوءات عظمية من الحوض أو الفخذ الداني مع سنتيمتر واحد على الأقل بين السطحين العظميين المتقابلين'],
+        ['3', 'Bone spurs from the pelvis or proximal femur with less than 1 cm between the opposing bone surfaces', 'نتوءات عظمية من الحوض أو الفخذ الداني مع أقل من سنتيمتر واحد بين السطحين المتقابلين'],
+        ['4', 'Apparent bony ankylosis of the hip', 'تيبّس عظمي ظاهر للورك']
+      ],
+      verify: V(3, 'The four classes and the 1 cm threshold agree across the Classifications in Brief review (PMC4419015), the basic-science review of heterotopic ossification (PMC6948799, table) and Radiopaedia. Class 0 as a later addition, the reliability figures and the poor Harris hip score correlation are from the Classifications in Brief review. Original: Brooker et al, J Bone Joint Surg Am 1973.', 'الأصناف الأربعة وعتبة السنتيمتر الواحد متفقة بين مراجعة Classifications in Brief (PMC4419015) ومراجعة العلوم الأساسية للتعظم الهجين (PMC6948799، الجدول) وRadiopaedia. الصنف 0 كإضافة لاحقة وأرقام الموثوقية وضعف الارتباط بدرجة هاريس من مراجعة Classifications in Brief. الأصل: Brooker وآخرون، JBJS Am 1973.'),
+      sources: [
+        { t: 'In Brief: Brooker Classification of Heterotopic Ossification After Total Hip Arthroplasty (CORR)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4419015/' },
+        { t: 'Heterotopic Ossification: Basic-Science Principles and Clinical Correlates', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6948799/' },
+        { t: 'Radiopaedia: Heterotopic ossification', u: 'https://radiopaedia.org/articles/heterotopic-ossification' }
+      ]
+    },
+    {
+      id: 'eichenholtz', region: 'ankle',
+      name: { en: 'Eichenholtz classification (Charcot arthropathy)', ar: 'تصنيف آيكنهولتز (اعتلال شاركو المفصلي)' },
+      note: { en: 'Temporal stages of Charcot neuroarthropathy, from Eichenholtz 1966. Stage 0 (clinical signs with normal radiographs) was added by Shibata 1990; MRI can show marrow oedema at that stage. The stages carry treatment implications: off-loading with total contact casting in stages 0 to 1 until temperature and fragmentation settle (usually 2 to 4 months). The system ignores anatomic location; Brodsky and Sanders-Frykberg classifications cover that.',
+              ar: 'مراحل زمنية لاعتلال شاركو العصبي المفصلي، من آيكنهولتز 1966. أضاف شيباتا 1990 المرحلة 0 (علامات سريرية مع أشعة طبيعية)؛ ويمكن للرنين إظهار وذمة نخاع في تلك المرحلة. تحمل المراحل دلالات علاجية: تفريغ الوزن بجبيرة التماس الكامل في المرحلتين 0 و1 حتى تستقر الحرارة والتفتت (عادة 2-4 أشهر). النظام يتجاهل الموقع التشريحي؛ ويغطيه تصنيفا برودسكي وساندرز-فرايكبرغ.' },
+      grades: [
+        ['0', 'Prodromal: swelling, warmth and erythema with normal radiographs (Shibata addition); MRI may show marrow oedema', 'تمهيدية: تورم وحرارة واحمرار مع أشعة طبيعية (إضافة شيباتا)؛ قد يُظهر الرنين وذمة نخاعية'],
+        ['I', 'Development (fragmentation): osteopenia, periarticular debris and fragmentation, subluxation or dislocation; swelling, warmth, ligamentous laxity', 'التطور (التفتت): قلة معدن العظم وحطام حول المفصل وتفتت، مع تحت خلع أو خلع؛ تورم وحرارة وارتخاء رباطي'],
+        ['II', 'Coalescence: absorption of debris, early sclerosis, fusion of larger fragments; warmth and swelling decrease', 'الالتحام: امتصاص الحطام وتصلب مبكر والتحام القطع الأكبر؛ نقصان الحرارة والتورم'],
+        ['III', 'Reconstruction: consolidation and remodelling, arthrosis, fibrous ankylosis, rounding of fragments; a stable joint, often with fixed deformity', 'إعادة البناء: تماسك وإعادة تشكل والتهاب مفصل تنكسي وتيبس ليفي وتدوير القطع؛ مفصل مستقر غالبًا مع تشوه ثابت']
+      ],
+      verify: V(3, 'The stages, their radiographic and clinical features and the Shibata stage 0 addition agree across the Classifications in Brief review (PMC4317422, Table 1), the diabetic Charcot foot etiology review (PMC3661901) and Radiopaedia (classification systems of Charcot arthropathy). The treatment implications quoted are from the Classifications in Brief table. Original: Eichenholtz SN, Charcot Joints (monograph), 1966.', 'المراحل وملامحها الشعاعية والسريرية وإضافة شيباتا للمرحلة 0 متفقة بين مراجعة Classifications in Brief (PMC4317422، الجدول 1) ومراجعة أسباب قدم شاركو السكرية (PMC3661901) وRadiopaedia. الدلالات العلاجية المقتبسة من جدول مراجعة Classifications in Brief. الأصل: Eichenholtz SN، Charcot Joints (كتاب)، 1966.'),
+      sources: [
+        { t: 'Classifications in Brief: Eichenholtz Classification of Charcot Arthropathy (CORR)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4317422/' },
+        { t: 'Etiology, pathophysiology and classifications of the diabetic Charcot foot', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3661901/' },
+        { t: 'Radiopaedia: Classification systems of Charcot arthropathy', u: 'https://radiopaedia.org/articles/classification-systems-of-charcot-arthropathy' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
