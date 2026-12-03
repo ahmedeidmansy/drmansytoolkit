@@ -2524,6 +2524,100 @@
         { t: 'Traumatic Hip Dislocation (UK government synopsis of causation)', u: 'https://assets.publishing.service.gov.uk/media/5a7d965aed915d3fb9594a3d/traumatic_hip_dislocation.pdf' }
       ]
     },
+    {
+      id: 'weishaupt', region: 'spine',
+      name: { en: 'Weishaupt grading (lumbar facet joint osteoarthritis)', ar: 'تدريج فايسهاوبت (خشونة المفاصل الوجيهية القطنية)' },
+      note: { en: 'Radiological grading of lumbar facet joint degeneration on CT or MRI, 0 to 3 (Weishaupt et al., 1999). Facet osteoarthritis is common in asymptomatic people, so grade the images, not the pain; consider severity especially before non-fusion spinal surgery. Reliability in community CT studies is fair to excellent (kappa about 0.6 to 0.9).',
+              ar: 'تدريج شعاعي لتنكس المفاصل الوجيهية القطنية بالمقطعية أو الرنين، من 0 إلى 3 (فايسهاوبت وزملاؤه، 1999). خشونة الوجيهيات شائعة عند غير المصابين بأعراض، فدرّج الصور لا الألم؛ ويُنظر إلى الشدة خاصة قبل جراحات العمود غير المدمجة. الموثوقية في دراسات المقطعية مقبولة إلى ممتازة (كابا نحو 0.6-0.9).' },
+      grades: [
+        ['0', 'Normal facet joint (width about 2 to 4 mm)', 'مفصل وجيهي طبيعي (عرض نحو 2-4 مم)'],
+        ['1', 'Mild: joint space narrowing (under 2 mm), small osteophytes, mild articular process hypertrophy', 'خفيف: تضيق مفصلي (أقل من 2 مم)، نواتئ عظمية صغيرة، ضخامة خفيفة في الناتئ المفصلي'],
+        ['2', 'Moderate: narrowing with moderate osteophytes, moderate hypertrophy, mild subarticular bone erosions', 'متوسط: تضيق مع نواتئ متوسطة وضخامة متوسطة وتآكلات عظمية تحت المفصل خفيفة'],
+        ['3', 'Severe: large osteophytes, severe hypertrophy, severe subarticular erosions, subchondral cysts', 'شديد: نواتئ كبيرة وضخامة شديدة وتآكلات تحت مفصلية شديدة وكيسات تحت الغضروف']
+      ],
+      verify: V(3, 'The four grades agree across Radiopaedia (Weishaupt grading system of lumbar facet joint degeneration, including the practical points in the note), StatPearls (spinal osteoarthritis) and the Framingham CT study (PMC3021980, including the reliability figures and the asymptomatic-prevalence caveat). Original: Weishaupt et al., Skeletal Radiol 1999.', 'الدرجات الأربع متفقة بين Radiopaedia (بما فيها النقاط العملية في الملاحظة) وStatPearls ودراسة فرامينغهام المقطعية (PMC3021980، بما فيها أرقام الموثوقية وتحفظ الانتشار اللاعرضي). الأصل: Weishaupt وزملاؤه، Skeletal Radiol 1999.'),
+      sources: [
+        { t: 'Radiopaedia: Weishaupt grading system of lumbar facet joint degeneration', u: 'https://radiopaedia.org/articles/weishaupt-grading-system-of-lumbar-facet-joint-degeneration' },
+        { t: 'StatPearls: Spinal Osteoarthritis', u: 'https://www.statpearls.com/point-of-care/38675' },
+        { t: 'Facet joint osteoarthritis and low back pain in the community (PMC3021980)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3021980/' }
+      ]
+    },
+    {
+      id: 'harrington', region: 'hip',
+      name: { en: 'Harrington classification (peri-acetabular metastatic destruction)', ar: 'تصنيف هارينغتون (التخريب النقيلي حول الحُق)' },
+      note: { en: 'Grades metastatic bone loss around the acetabulum to guide reconstruction (Harrington 1981, based on coronal radiographs; it does not capture 3D anatomy). Reconstruction by class: I conventional cemented total hip (curettage and cement, pins if needed), II adds a reinforcement ring or cage because the medial wall is deficient, III threaded pins into intact hemipelvis plus cement and cup (the classic Harrington procedure), IV resection and reconstruction as class I when the lesion is a solitary resectable metastasis.',
+              ar: 'يدرج فقدان العظم النقيلي حول الحُق لتوجيه إعادة البناء (هارينغتون 1981، مبني على صور إكليلية ولا يلتقط التشريح ثلاثي الأبعاد). إعادة البناء حسب الصنف: I استبدال ورك مسمّت تقليدي (حت وتسميت مع دعامات عند الحاجة)، II مع حلقة تقوية لنقص الجدار الإنسي، III دعامات ملولبة في نصف الحوض السليم مع إسمنت وكوب (إجراء هارينغتون التقليدي)، IV استئصال وإعادة بناء كالصنف I عندما تكون الآفة نقيلة وحيدة قابلة للاستئصال.' },
+      grades: [
+        ['I', 'Lateral cortices and the superior and medial walls intact (contained cavitary defect)', 'القشور الوحشية والجداران العلوي والإنسي سليمة (عيب تجويفي محتوى)'],
+        ['II', 'Deficient medial wall; roof and lateral rim preserved', 'نقص الجدار الإنسي؛ السقف والحافة الوحشية محفوظان'],
+        ['III', 'Deficient medial wall, superior roof and lateral rim', 'نقص الجدار الإنسي والسقف العلوي والحافة الوحشية'],
+        ['IV', 'Solitary lesion resectable en bloc in an attempted curative procedure', 'آفة وحيدة قابلة للاستئصال بكتلة واحدة في محاولة علاج شافٍ']
+      ],
+      verify: V(3, 'Classes I to III agree across all three sources. For class IV, the modified Harrington series (PMC3779553, Table 1) and the minimally invasive management review (PMC11236455) define it as a solitary resectable lesion, matching the 1981 original, while the pelvic metastases surgery review (PMC4355119) describes a completely collapsed acetabulum requiring resection; the resectable-lesion definition is followed here and the reconstruction guidance is from PMC4355119.', 'الأصناف I-III متفقة بين المصادر الثلاثة. أما الصنف IV فتعرفه سلسلة هارينغتون المعدلة (PMC3779553) ومراجعة التدبير طفيف التوغل (PMC11236455) بأنه آفة وحيدة قابلة للاستئصال بما يطابق أصل 1981، بينما تصفه مراجعة جراحة نقائل الحوض (PMC4355119) بأنه حُق منهار كاملًا يحتاج استئصالًا؛ اعتُمد تعريف الآفة القابلة للاستئصال هنا وإرشاد إعادة البناء من PMC4355119.'),
+      sources: [
+        { t: 'The modified Harrington procedure for metastatic peri-acetabular bone destruction (PMC3779553)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3779553/' },
+        { t: 'The Surgical Treatment of Pelvic Bone Metastases (PMC4355119)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4355119/' },
+        { t: 'Minimally Invasive Management of Osteolytic Periacetabular Skeletal Metastases (PMC11236455)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11236455/' }
+      ]
+    },
+    {
+      id: 'sandersfrykberg', region: 'ankle',
+      name: { en: 'Sanders-Frykberg classification (Charcot foot, anatomic patterns)', ar: 'تصنيف ساندرز-فرايكبرغ (قدم شاركو، الأنماط التشريحية)' },
+      note: { en: 'Anatomic classification of Charcot neuroarthropathy by the joints involved (Sanders and Frykberg 1991). Patterns II and III carry the greatest complication rates. Use together with the Eichenholtz staging, which describes the temporal stage of the process.',
+              ar: 'تصنيف تشريحي للاعتلال المفصلي العصبي (شاركو) حسب المفاصل المصابة (ساندرز وفرايكبرغ 1991). النمطان II وIII يحملان أعلى معدلات الاختلاطات. يُستخدم مع تدريج أيشن هولتز الذي يصف المرحلة الزمنية للعملية.' },
+      grades: [
+        ['I', 'Forefoot: metatarsophalangeal and interphalangeal joints', 'مقدم القدم: المفاصل المشطية السلامية وبين السلاميات'],
+        ['II', 'Tarsometatarsal (Lisfranc) joints', 'المفاصل المشطية السلمانية (ليسفرانك)'],
+        ['III', 'Midtarsal (Chopart) and naviculocuneiform joints', 'المفاصل السلمانية الوسطى (شوبار) والزورقية الوتدية'],
+        ['IV', 'Ankle and subtalar joints', 'مفصلا الكاحل وتحت الكاحل'],
+        ['V', 'Calcaneus', 'عظم العقب']
+      ],
+      verify: V(3, 'The five patterns agree across the Charcot controversies review (PMC10123890, Table 2, which also maps them to Brodsky types), the Orthopaedic Surgery review (PMC6583154, including the complication-rate note) and the Journal of Clinical Medicine hot topics review (PMC12986205, Table 2). Original: Sanders and Frykberg, The High Risk Foot in Diabetes Mellitus, 1991.', 'الأنماط الخمسة متفقة بين مراجعة جدالات شاركو (PMC10123890، الجدول 2، الذي يقابلها أيضًا بأنواع برودسكي) ومراجعة الجراحة العظمية (PMC6583154، بما فيها ملاحظة معدل الاختلاطات) ومراجعة المواضيع الساخنة في J Clin Med (PMC12986205، الجدول 2). الأصل: Sanders وFrykberg، 1991.'),
+      sources: [
+        { t: 'Controversies in the management of active Charcot neuroarthropathy (PMC10123890)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10123890/' },
+        { t: 'Charcot Neuroarthropathy of the Foot and Ankle (PMC6583154)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6583154/' },
+        { t: 'Burning Issues/Hot Topics: The Charcot Foot (J Clin Med 2026)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12986205/' }
+      ]
+    },
+    {
+      id: 'brodskytrepman', region: 'ankle',
+      name: { en: 'Brodsky-Trepman classification (Charcot foot, anatomic types)', ar: 'تصنيف برودسكي-تريبمان (قدم شاركو، الأنواع التشريحية)' },
+      note: { en: 'Anatomic classification of Charcot neuroarthropathy by region (Brodsky 1999; types 4 and 5 added by Trepman). Type 1 (midfoot) is the commonest. Use together with the Eichenholtz staging; reliability of both anatomic systems has been questioned in a 2021 study.',
+              ar: 'تصنيف تشريحي للاعتلال المفصلي العصبي (شاركو) حسب المنطقة (برودسكي 1999؛ أضاف تريبمان النوعين 4 و5). النوع 1 (وسط القدم) هو الأشيع. يُستخدم مع تدريج أيشن هولتز؛ وشككت دراسة 2021 في موثوقية النظامين التشريحيين معًا.' },
+      grades: [
+        ['1', 'Midfoot: tarsometatarsal and naviculocuneiform joints', 'وسط القدم: المفاصل المشطية السلمانية والزورقية الوتدية'],
+        ['2', 'Hindfoot: subtalar, talonavicular and calcaneocuboid joints', 'مؤخر القدم: المفاصل تحت الكاحلية والكاحلية الزورقية والعقبية المكعبة'],
+        ['3A', 'Ankle (tibiotalar) joint', 'مفصل الكاحل (الظنبوبي الكاحلي)'],
+        ['3B', 'Posterior calcaneus (tuberosity)', 'مؤخر العقب (الحديبة)'],
+        ['4', 'Multiple regions (combined)', 'مناطق متعددة (مشتركة)'],
+        ['5', 'Forefoot (metatarsophalangeal joints)', 'مقدم القدم (المفاصل المشطية السلامية)']
+      ],
+      verify: V(3, 'The six types agree across Radiopaedia (classification systems of Charcot arthropathy, including the Trepman addition of types 4 and 5), the Orthopaedic Surgery review (PMC6583154, including type 1 being the commonest) and the Charcot controversies review (PMC10123890, Table 2). The 2021 reliability study is Wukich et al., J Foot Ankle Surg.', 'الأنواع الستة متفقة بين Radiopaedia (بما فيها إضافة تريبمان للنوعين 4 و5) ومراجعة الجراحة العظمية (PMC6583154، بما فيها أن النوع 1 الأشيع) ومراجعة جدالات شاركو (PMC10123890، الجدول 2). دراسة الموثوقية 2021 هي Wukich وزملاؤه، J Foot Ankle Surg.'),
+      sources: [
+        { t: 'Radiopaedia: Classification systems of Charcot arthropathy', u: 'https://radiopaedia.org/articles/classification-systems-of-charcot-arthropathy' },
+        { t: 'Charcot Neuroarthropathy of the Foot and Ankle (PMC6583154)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6583154/' },
+        { t: 'Controversies in the management of active Charcot neuroarthropathy (PMC10123890)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10123890/' }
+      ]
+    },
+    {
+      id: 'sneppen', region: 'ankle',
+      name: { en: 'Sneppen classification (talar body fracture)', ar: 'تصنيف سنيبن (كسر جسم عظم الكاحل)' },
+      note: { en: 'Classifies fractures of the talar body (Sneppen et al., Acta Orthop Scand 1977). A talar body fracture is one whose fracture line on the inferior surface extends into the subtalar joint (Inokuchi); it differs from talar neck fractures in management and prognosis. These classifications guide recognition of the injury pattern rather than directly choosing treatment. Preoperative CT is recommended to define the fracture planes and comminution.',
+              ar: 'يصنف كسور جسم عظم الكاحل (سنيبن وزملاؤه، Acta Orthop Scand 1977). كسر جسم الكاحل هو ما يمتد خط كسره على السطح السفلي إلى المفصل تحت الكاحلي (إينوكوتشي)؛ ويختلف عن كسور العنق في التدبير والإنذار. هذه التصنيفات توجه التعرف على نمط الإصابة أكثر من اختيار العلاج مباشرة. يُوصى بمقطعية قبل الجراحة لتحديد مستويات الكسر والسحق.' },
+      grades: [
+        ['I', 'Osteochondral or transchondral fracture of the talar dome', 'كسر غضروفي عظمي أو عبر الغضروف في قبة الكاحل'],
+        ['II', 'Shear fracture (coronal, sagittal or horizontal)', 'كسر قصّي (إكليلي أو سهمي أو أفقي)'],
+        ['III', 'Posterior tubercle fracture', 'كسر الحديبة الخلفية'],
+        ['IV', 'Lateral process fracture', 'كسر الناتئ الوحشي'],
+        ['V', 'Crush fracture of the whole talar body', 'كسر سحقي لكامل جسم الكاحل']
+      ],
+      verify: V(3, 'The five types agree across the Indian Journal of Orthopaedics talar body review (PMC5961263, including the Inokuchi distinction in the note), the BMJ Case Reports variant report (PMC4543932) and the IntechOpen talus fractures chapter. Original: Sneppen et al., Acta Orthop Scand 1977.', 'الأنواع الخمسة متفقة بين مراجعة كسور جسم الكاحل في المجلة الهندية للجراحة العظمية (PMC5961263، بما فيها تمييز إينوكوتشي في الملاحظة) وتقرير الحالة في BMJ (PMC4543932) وفصل IntechOpen لكسور الكاحل. الأصل: Sneppen وزملاؤه، Acta Orthop Scand 1977.'),
+      sources: [
+        { t: 'Management of Talar Body Fractures (PMC5961263)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5961263/' },
+        { t: 'Posterior talar fracture with dislocation: a variant type II of Sneppen (BMJ Case Rep)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4543932/' },
+        { t: 'Fractures of the Talus: Diagnosis, Management Strategies, and Clinical Outcomes (IntechOpen)', u: 'https://www.intechopen.com/chapters/1226885' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
