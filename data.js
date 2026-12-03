@@ -2375,6 +2375,81 @@
         { t: 'StatPearls: Scapholunate Advanced Collapse (NBK537124)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK537124/' }
       ]
     },
+    {
+      id: 'hertel', region: 'upper',
+      name: { en: 'Hertel binary (LEGO) classification (proximal humerus fracture)', ar: 'تصنيف هيرتل الثنائي (ليغو) (كسر العضد الداني)' },
+      note: { en: 'Built from five fracture planes, asked as five yes-or-no questions: is there a fracture (1) between the greater tuberosity and the head, (2) between the greater tuberosity and the shaft, (3) between the lesser tuberosity and the head, (4) between the lesser tuberosity and the shaft, (5) between the two tuberosities. The answers give 12 basic patterns: six two-fragment, five three-fragment and one four-fragment. Predictors of humeral head ischaemia (Hertel criteria): calcar (medial metaphyseal) extension under 8 mm, medial hinge disruption over 2 mm, anatomic neck or head-split pattern, head angulation over 45 degrees, three- or four-part fracture, tuberosity displacement over 1 cm, glenohumeral dislocation; an anatomic neck fracture with a disrupted medial hinge and a calcar under 8 mm carried a 97% risk of avascular necrosis.',
+              ar: 'مبني على خمسة مستويات كسر، تُسأل كخمسة أسئلة بنعم أو لا: هل يوجد كسر (1) بين الحديبة الكبرى والرأس، (2) بين الحديبة الكبرى والجذع، (3) بين الحديبة الصغرى والرأس، (4) بين الحديبة الصغرى والجذع، (5) بين الحديبتين. تعطي الإجابات 12 نمطًا أساسيًا: ستة بقطعتين وخمسة بثلاث قطع وواحد بأربع قطع. عوامل تنبؤ إقفار رأس العضد (معايير هيرتل): امتداد الكالكار (الأنسجة المجاورة الإنسية) أقل من 8 مم، انقطاع المفصلة الإنسية أكثر من 2 مم، نمط العنق التشريحي أو انشقاق الرأس، تعظم الرأس بزاوية أكثر من 45 درجة، كسر بثلاث أو أربع قطع، إزاحة الحديبة أكثر من 1 سم، خلع مفصلي حقاني عضدي؛ وكان كسر العنق التشريحي مع مفصلة إنسية منقطعة وكالكار أقل من 8 مم يحمل خطر نخر لاوعائي ٩٧٪.' },
+      grades: [
+        ['2-fragment', 'Six basic patterns (including anatomic neck, surgical neck, isolated greater or lesser tuberosity)', 'ستة أنماط أساسية (منها العنق التشريحي والعنق الجراحي والحديبة الكبرى أو الصغرى المعزولة)'],
+        ['3-fragment', 'Five basic patterns (head or shaft separated with one or both tuberosities)', 'خمسة أنماط أساسية (انفصال الرأس أو الجذع مع إحدى الحديبتين أو كلتيهما)'],
+        ['4-fragment', 'One pattern: head, both tuberosities and shaft all separated', 'نمط واحد: انفصال الرأس والحديبتين والجذع جميعًا']
+      ],
+      verify: V(3, 'The five-question binary structure and the 6+5+1 pattern counts agree across the Musculoskeletal Key chapter, the Acta Biomedica AVN study (which also gives the Hertel ischaemia criteria and the 97% figure) and the Hertel-Sandow HGLS description (woc.com.au, which also lists the matching fracture patterns). Original: Hertel et al., J Shoulder Elbow Surg 2004.', 'بنية الأسئلة الخمسة وأعداد الأنماط (6+5+1) متفقة بين فصل Musculoskeletal Key ودراسة النخر في Acta Biomedica (التي تعطي أيضًا معايير الإقفار ورقم ٩٧٪) ووصف Hertel-Sandow HGLS. الأصل: Hertel وزملاؤه، J Shoulder Elbow Surg 2004.'),
+      sources: [
+        { t: 'Impacted valgus fractures of the proximal humerus (PMC4811991)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4811991/' },
+        { t: 'HGLS classification for proximal humeral fracture (Hertel and Sandow)', u: 'https://www.woc.com.au/pdf/hgls.pdf' },
+        { t: 'AVN of humeral head after proximal humerus fracture: comparison of classification systems (Acta Biomed 2023)', u: 'https://arts.units.it/retrieve/d61f991c-3b45-4e5b-a7ba-4ccd97d06d3c/abm-13871.pdf' }
+      ]
+    },
+    {
+      id: 'sangeorzan', region: 'ankle',
+      name: { en: 'Sangeorzan classification (navicular body fracture)', ar: 'تصنيف سانغيورزان (كسر جسم العظم الزورقي)' },
+      note: { en: 'Based on the direction of the fracture line, the disruption of the surrounding joints and the direction of forefoot displacement (Sangeorzan et al., JBJS 1989, 21 fractures treated with ORIF). Type 3 carries the worst prognosis. Displaced navicular body fractures (1 mm or more) generally need open reduction and internal fixation; both the fracture type and the accuracy of reduction correlate with outcome.',
+              ar: 'مبني على اتجاه خط الكسر واضطراب المفاصل المجاورة واتجاه إزاحة مقدم القدم (سانغيورزان وزملاؤه، JBJS 1989، 21 كسرًا عولجت بالتثبيت الجراحي). النوع 3 يحمل أسوأ إنذار. كسور جسم الزورقي المنزاحة (1 مم أو أكثر) تحتاج عمومًا إلى إعادة تموضع مكشوفة وتثبيت داخلي؛ ويرتبط كل من نوع الكسر ودقة التموضع بالنتيجة.' },
+      grades: [
+        ['1', 'Coronal fracture line with no forefoot angulation or dislocation', 'خط كسر إكليلي دون تعظم أو خلع في مقدم القدم'],
+        ['2', 'Dorsolateral to plantar-medial fracture line with medial displacement of the major fragment and the forefoot', 'خط كسر من ظهري وحشي إلى أخمصي إنسي مع إزاحة إنسية للقطعة الرئيسة ومقدم القدم'],
+        ['3', 'Comminuted sagittal fracture with lateral displacement of the forefoot; worst prognosis', 'كسر سهمي مسحوق مع إزاحة وحشية لمقدم القدم؛ أسوأ إنذارًا']
+      ],
+      verify: V(3, 'All three types agree across the original JBJS 1989 abstract, Medscape (navicular fracture overview, including the 1 mm displacement threshold) and the NSW Agency for Clinical Innovation foot injury guidance. Reduction rates from the original series: 100% type 1, 67% type 2, 50% type 3.', 'الأنواع الثلاثة متفقة بين ملخص JBJS 1989 الأصلي وMedscape (بما فيه حد الإزاحة 1 مم) وإرشادات وكالة الابتكار السريري في نيو ساوث ويلز. معدلات التموضع من السلسلة الأصلية: ١٠٠٪ للنوع 1 و٦٧٪ للنوع 2 و٥٠٪ للنوع 3.'),
+      sources: [
+        { t: 'Displaced intra-articular fractures of the tarsal navicular (JBJS 1989)', u: 'https://journals.lww.com/jbjsjournal/abstract/1989/71100/displaced_intra_articular_fractures_of_the_tarsal.8.aspx' },
+        { t: 'Medscape: Navicular Fracture', u: 'https://emedicine.medscape.com/article/85973-overview' },
+        { t: 'NSW Agency for Clinical Innovation: Foot and ankle injuries', u: 'https://aci.health.nsw.gov.au/networks/eci/clinical/tools/orthopaedic-and-musculoskeletal/foot-and-ankle-injuries' }
+      ]
+    },
+    {
+      id: 'sdsg', region: 'spine',
+      name: { en: 'SDSG classification (lumbosacral spondylolisthesis)', ar: 'تصنيف مجموعة دراسة التشوه الفقري (الانزلاق الفقري القطني العجزي)' },
+      note: { en: 'Spinal Deformity Study Group classification for developmental lumbosacral spondylolisthesis (not for degenerative or L4-L5 slips). Step 1: slip grade by Meyerding, low-grade under 50% or high-grade 50% or more. Step 2: sacropelvic balance from pelvic incidence, pelvic tilt and sacral slope. Step 3: for an unbalanced (retroverted) pelvis, global balance from the C7 plumb line against the femoral heads. Interobserver reliability is good overall but only moderate between the low-grade types 1 to 3 (kappa about 0.6).',
+              ar: 'تصنيف مجموعة دراسة التشوه الفقري للانزلاق القطني العجزي النمائي (وليس للتنكسي أو انزلاق L4-L5). الخطوة 1: درجة الانزلاق حسب مايردينغ، منخفضة أقل من ٥٠٪ أو عالية ٥٠٪ فأكثر. الخطوة 2: التوازن العجزي الحوضي من وقوع الحوض وإمالته وميل العجز. الخطوة 3: عند حوض غير متوازن (متراجع)، التوازن العام بخط الشاقول C7 قياسًا برؤوس عظم الفخذ. الموثوقية بين المراقبين جيدة عمومًا لكنها متوسطة فقط بين الأنواع منخفضة الدرجة 1-3 (كابا نحو 0.6).' },
+      grades: [
+        ['1', 'Low-grade slip, low pelvic incidence (under 45 degrees)', 'انزلاق منخفض الدرجة، وقوع حوضي منخفض (أقل من 45 درجة)'],
+        ['2', 'Low-grade slip, normal pelvic incidence (45 to 60 degrees)', 'انزلاق منخفض الدرجة، وقوع حوضي طبيعي (45-60 درجة)'],
+        ['3', 'Low-grade slip, high pelvic incidence (over 60 degrees)', 'انزلاق منخفض الدرجة، وقوع حوضي مرتفع (أكثر من 60 درجة)'],
+        ['4', 'High-grade slip, balanced sacropelvis (low pelvic tilt, high sacral slope)', 'انزلاق عالي الدرجة، حوض عجزي متوازن (إمالة منخفضة وميل عجزي مرتفع)'],
+        ['5', 'High-grade slip, unbalanced retroverted sacropelvis (high pelvic tilt, low sacral slope) with a balanced spine (C7 plumb line at or behind the femoral heads)', 'انزلاق عالي الدرجة، حوض عجزي غير متوازن متراجع مع عمود فقري متوازن (شاقول C7 عند أو خلف رؤوس الفخذ)'],
+        ['6', 'High-grade slip, unbalanced retroverted sacropelvis with an unbalanced spine (C7 plumb line anterior to the femoral heads)', 'انزلاق عالي الدرجة، حوض عجزي غير متوازن متراجع مع عمود فقري غير متوازن (شاقول C7 أمام رؤوس الفخذ)']
+      ],
+      verify: V(3, 'All six types and their thresholds agree across the Classifications in Brief review (PMC7145059, including the reliability figures in the note), the SDSG review and classification paper (PMC3175928) and the AO Foundation surgery reference. Original: Mac-Thiong et al., 2009.', 'الأنواع الستة وعتباتها متفقة بين مراجعة Classifications in Brief (PMC7145059، بما فيها أرقام الموثوقية) وورقة المراجعة والتصنيف لمجموعة SDSG (PMC3175928) ومرجع مؤسسة AO الجراحي. الأصل: Mac-Thiong وزملاؤه، 2009.'),
+      sources: [
+        { t: 'Classifications in Brief: SDSG Classification of Lumbosacral Spondylolisthesis (CORR)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7145059/' },
+        { t: 'Spino-pelvic sagittal balance of spondylolisthesis: a review and classification', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3175928/' },
+        { t: 'AO Foundation surgery reference: Spondylolisthesis classification', u: 'https://surgeryreference.aofoundation.org/spine/deformities/spondylolisthesis/further-reading/classification' }
+      ]
+    },
+    {
+      id: 'webercech', region: 'general',
+      name: { en: 'Weber-Cech classification (fracture nonunion)', ar: 'تصنيف فيبر-تشيخ (عدم التئام الكسور)' },
+      note: { en: 'Radiographic classification of nonunions (Weber and Cech 1976). Hypertrophic types are hypervascular with preserved healing potential and a mechanical problem (instability); atrophic types were traditionally considered avascular with a biological problem. Treatment principle: a mechanical problem gets a mechanical solution, a biological problem a biological one. Note: recent histological and transcriptomic studies question the link between radiographic type and actual vascularity, so use it as a morphological description rather than a proven biological one.',
+              ar: 'تصنيف شعاعي لحالات عدم الالتئام (فيبر وتشيخ 1976). الأنواع الضخامية مفرطة التوعية مع قدرة التئام محفوظة ومشكلة ميكانيكية (عدم ثبات)؛ والأنواع الضمورية عُدت تقليديًا لاوعائية بمشكلة حيوية. مبدأ العلاج: المشكلة الميكانيكية تحل ميكانيكيًا والحيوية تحل حيويًا. ملاحظة: دراسات نسيجية حديثة تشكك في الربط بين النمط الشعاعي والتوعية الفعلية، فاستخدمه وصفًا مورفولوجيًا لا إثباتًا حيويًا.' },
+      grades: [
+        ['Hypertrophic: elephant foot', 'Abundant callus, stiff, insufficient stability', 'ضخامي (قدم الفيل): ندبات عظمية وفيرة، قاسٍ، ثبات غير كافٍ'],
+        ['Hypertrophic: horse hoof', 'Moderate callus, somewhat unstable', 'ضخامي (حافر الحصان): ندبات متوسطة، عدم ثبات نسبي'],
+        ['Oligotrophic', 'No callus, rounded bone ends from inadequate reduction; viable fragments', 'قليل التغذية: لا ندبات، نهايات عظمية مستديرة من تموضع غير كافٍ؛ قطع حيوية'],
+        ['Atrophic: torsion wedge', 'Intermediate fragment with poor blood supply', 'ضموري (إسفين التوائي): قطعة وسطى ضعيفة التوعية'],
+        ['Atrophic: comminuted', 'Sequestered intermediate fragments', 'ضموري (مسحوق): قطع وسطى متنخرة'],
+        ['Atrophic: defect', 'Loss of a fragment of the diaphysis', 'ضموري (عيب): فقدان قطعة من الجذع'],
+        ['Atrophic', 'No callus, atrophied avascular bone ends', 'ضموري: لا ندبات، نهايات عظمية ضامرة لاوعائية']
+      ],
+      verify: V(3, 'The type names and descriptions agree across the Bone Joint Research comparison table (PMC5108351, Table VI), the EFORT Open Reviews Danish consensus (PMC7017598, including the mechanical/biological treatment principle) and the 2024 Bioengineering review (which also raises the vascularity caveat in the note). Original: Weber and Cech, Pseudarthrosis, 1976.', 'أسماء الأنواع وأوصافها متفقة بين جدول المقارنة في Bone Joint Research (PMC5108351، الجدول VI) وتوافق الجمعية الدنماركية في EFORT Open Reviews (PMC7017598، بما فيه مبدأ العلاج الميكانيكي/الحيوي) ومراجعة Bioengineering 2024 (التي تثير تحفظ التوعية في الملاحظة). الأصل: Weber وCech، 1976.'),
+      sources: [
+        { t: 'Bone Joint Research: viable nonunion definitions compared (Table VI)', u: 'https://ncbi.nlm.nih.gov/pmc/articles/PMC5108351/table/table6-2046-3758.510.BJR-2016-0138/' },
+        { t: 'Nonunion: consensus from the Danish Orthopaedic Trauma Society (EFORT Open Rev)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7017598/' },
+        { t: 'Delayed Union and Nonunion: Current Concepts, Prevention, and Correction (Bioengineering 2024)', u: 'https://doi.org/10.3390/bioengineering11060525' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
