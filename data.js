@@ -2654,6 +2654,26 @@
         { t: 'Imaging of Avascular Necrosis of Femoral Head: Familiar Methods and Newer Trends (PMC3945237)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3945237/' }
       ]
     },
+    {
+      id: 'ohzono', region: 'hip',
+      name: { en: 'Ohzono classification (osteonecrosis of the femoral head)', ar: 'تصنيف أوزونو (تنخر رأس الفخذ)' },
+      note: { en: 'Radiologic typing of non-traumatic ONFH by the size and location of the necrotic area against the weight-bearing surface on standing AP films (Ohzono et al., 1992, 115 hips). In that series the collapse incidences were: type 1A 0%, 1B 19%, 1C 94%, 2 100%, 3A 12%, 3B 100%. The 2001 JIC revision simplified the location types to A, B, C1 and C2 (listed separately on this site).',
+              ar: 'تصنيف شعاعي للتنخر غير الرضي لرأس الفخذ حسب حجم المنطقة المنخرة وموضعها قياسًا بالسطح الحامل للوزن على صورة أمامية خلفية واقفة (أوزونو وزملاؤه، 1992، 115 وركًا). في تلك السلسلة كانت معدلات الانهيار: النوع 1A ‏٠٪، و1B ‏١٩٪، و1C ‏٩٤٪، و2 ‏١٠٠٪، و3A ‏١٢٪، و3B ‏١٠٠٪. بسّطت مراجعة JIC لعام 2001 أنواع الموضع إلى A وB وC1 وC2 (مدرجة منفصلة في هذا الموقع).' },
+      grades: [
+        ['1A', 'Small lesion: medial one-third or less of the weight-bearing surface', 'آفة صغيرة: الثلث الإنسي أو أقل من السطح الحامل للوزن'],
+        ['1B', 'Medium lesion: medial two-thirds or less of the weight-bearing surface', 'آفة متوسطة: الثلثان الإنسيان أو أقل من السطح الحامل للوزن'],
+        ['1C', 'Large lesion: more than the medial two-thirds of the weight-bearing surface', 'آفة كبيرة: أكثر من الثلثين الإنسيين من السطح الحامل للوزن'],
+        ['2', 'Sclerotic band pattern without collapse', 'نمط الشريط المتصلب دون انهيار'],
+        ['3A', 'Collapse under 3 mm', 'انهيار أقل من 3 مم'],
+        ['3B', 'Collapse 3 mm or more', 'انهيار 3 مم أو أكثر']
+      ],
+      verify: V(2, 'The six types and their collapse incidences are from the original 1992 paper (PubMed 1555359, 115 hips followed 2 to 18 years). The same location grouping is described in the steroid-osteonecrosis review (doi 10.4236/crcm.2012.12008) and the types are used as prognostic strata in Mont et al. (CORR 1998). The relationship to the 2001 JIC types in the note follows the 2001 revised criteria (J Orthop Sci 2002, DOI 10.1007/s007760200108).', 'الأنواع الستة ومعدلات انهيارها من الورقة الأصلية 1992 (PubMed 1555359، 115 وركًا توبعت 2-18 سنة). يصف مراجعة تنخر الستيرويدات تجميع المواضع نفسه، وتُستخدم الأنواع طبقات إنذارية في Mont وزملاؤه (CORR 1998). العلاقة بأنواع JIC 2001 في الملاحظة من المعايير المعدلة 2001 (J Orthop Sci 2002).'),
+      sources: [
+        { t: 'Ohzono et al: The fate of nontraumatic avascular necrosis of the femoral head (1992, PubMed 1555359)', u: 'https://pubmed.ncbi.nlm.nih.gov/1555359' },
+        { t: 'The 2001 revised criteria for diagnosis, classification, and staging of idiopathic ONFH (J Orthop Sci)', u: 'https://cir.nii.ac.jp/crid/1363951794400638720' },
+        { t: 'Osteonecrosis: the perils of steroids (Case Rep Clin Med 2012)', u: 'https://doi.org/10.4236/crcm.2012.12008' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
