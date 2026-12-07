@@ -10,7 +10,7 @@
       total: 'Total', result: 'Result', notAnswered: 'Not answered', pick: 'Tap a type to see it', selected: 'Selected',
       author: 'Author: @ahmedeidmansy. MIT licence. Open source on GitHub.',
       offline: 'Works offline after the first load.', noResults: 'No matches.', notCalc: 'Cannot calculate yet.',
-      yes: 'Present', score: 'Score', verification: 'Verification', pending: 'Not yet verified (not live)', pendingNote: 'These items are not available as calculators or classifications yet because I could not confirm them against two independent sources. They are listed so nothing is hidden.', levelOne: 'Single source', levelTwo: 'Two independent sources', levelThree: 'Three independent sources', unit: 'Value', dev: 'Developer tools'
+      yes: 'Present', score: 'Score', verification: 'Verification', pending: 'Not yet verified (not live)', pendingNote: 'These items are not available as calculators or classifications yet because I could not confirm them against two independent sources. They are listed so nothing is hidden.', levelOne: 'Single source', levelTwo: 'Two independent sources', levelThree: 'Three independent sources', unit: 'Value'
     },
     ar: {
       title: 'أدوات العظام', tagline: 'مقاييس ومعايير وتصنيفات العظام، مجانًا. تفتح على أي موبايل بدون تحميل.',
@@ -19,7 +19,7 @@
       total: 'المجموع', result: 'النتيجة', notAnswered: 'لم يُجب', pick: 'اضغط على نوع لعرضه', selected: 'المختار',
       author: 'المؤلف: @ahmedeidmansy. رخصة MIT. مفتوح المصدر على GitHub.',
       offline: 'يعمل بدون إنترنت بعد أول تحميل.', noResults: 'لا توجد نتائج.', notCalc: 'لا يمكن الحساب بعد.',
-      yes: 'موجود', score: 'الدرجة', verification: 'التحقق', pending: 'غير موثّق بعد (غير مفعّل)', pendingNote: 'هذه العناصر غير متاحة كحاسبات أو تصنيفات بعد لأنني لم أتمكن من تأكيدها من مصدرين مستقلين. تُذكر هنا حتى لا يُخفى شيء.', levelOne: 'مصدر واحد', levelTwo: 'مصدران مستقلان', levelThree: 'ثلاثة مصادر مستقلة', unit: 'القيمة', dev: 'أدوات المطوّر'
+      yes: 'موجود', score: 'الدرجة', verification: 'التحقق', pending: 'غير موثّق بعد (غير مفعّل)', pendingNote: 'هذه العناصر غير متاحة كحاسبات أو تصنيفات بعد لأنني لم أتمكن من تأكيدها من مصدرين مستقلين. تُذكر هنا حتى لا يُخفى شيء.', levelOne: 'مصدر واحد', levelTwo: 'مصدران مستقلان', levelThree: 'ثلاثة مصادر مستقلة', unit: 'القيمة'
     }
   };
 
@@ -294,7 +294,6 @@
     wrap.appendChild(el('input', { type: 'search', placeholder: t('search'), 'aria-label': t('search'), oninput: function (e) { q = e.target.value; draw(); } }));
     wrap.appendChild(list); draw();
     if (window.OrthoScores.pending.length) wrap.appendChild(el('a', { class: 'card pend', href: '#/pending', text: t('pending') + ' (' + window.OrthoScores.pending.length + ')' }));
-    wrap.appendChild(el('a', { class: 'card', href: '#/dev', text: t('dev') }));
     return wrap;
   }
 
@@ -361,7 +360,6 @@
         el('ul', {}, window.OrthoScores.pending.map(function (p) { return el('li', {}, [el('strong', { text: pick(p.name) }), el('span', { text: ' - ' + pick(p.note) })]); }))]);
       back = true;
     }
-    if (!body && h === '#/dev' && window.OrthoDev) { body = window.OrthoDev.page(lang()); back = true; }
     if (!body) body = home();
     app.innerHTML = '';
     var keep = forceEn; forceEn = false;

@@ -36,9 +36,3 @@ footer a{color:var(--pri)}.disc{font-weight:600;color:var(--fg)}
 
 .langsel{border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:8px 10px;font-size:15px;border-radius:8px;max-width:60vw}
 .mtbanner{margin:8px 0;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);font-size:14px}
-textarea.dt,input.dt{width:100%;min-height:100px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg)}
-input.dt{min-height:0}
-.dtout{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:10px 0 18px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all;min-height:44px}
-.dtout.err{border-color:#c0392b;color:#c0392b}
-.dtrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.dtrow button{padding:8px 14px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:8px;font-size:15px;cursor:pointer}
