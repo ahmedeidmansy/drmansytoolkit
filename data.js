@@ -2712,6 +2712,44 @@
         { t: 'OrthopaedicsOne PORTNotes: surgical classification of vertebral tumors', u: 'https://www.orthopaedicsone.com/port/portnotes-surgical-classification-of-vertebral-tumors/' }
       ]
     },
+    {
+      id: 'jensenevans', region: 'hip',
+      name: { en: 'Jensen modification of Evans (intertrochanteric fracture)', ar: 'تعديل جنسن لتصنيف إيفانز (الكسر بين المدورين)' },
+      note: { en: 'Jensen and Michaelsen 1975 modified Evans 1949 into five types based on the number of fragments and loss of medial or posterolateral support; types 1-2 are stable, 3-5 unstable. In Jensen\'s 1980 series of 234 sliding screw-plate fixations, anatomical reduction in both planes was achieved in 94% of types 1-2, 33% of type 3, 21% of type 4 and 8% of type 5, and secondary dislocation followed in 9% of types 1-2, 58% of type 3 and 61% of type 4. Reproducibility is limited: a 1992 study found all four observers agreed on the five-type class in only 23 of 52 fractures, improving when only stable versus unstable was judged. Complements the original Evans entry on this site.',
+              ar: 'عدّل جنسن وميكايلسن 1975 تصنيف إيفانز 1949 إلى خمسة أنواع حسب عدد القطع وفقدان الدعم الإنسي أو الخلفي الوحشي؛ النوعان 1-2 مستقران و3-5 غير مستقرة. في سلسلة جنسن 1980 (234 تثبيتًا ببرغي منزلق)، تحقق الرد التشريحي في المستويين في 94% للنوعين 1-2 و33% للنوع 3 و21% للنوع 4 و8% للنوع 5، وحدث انخلاع ثانوي في 9% و58% و61% على التوالي. القابلية للتكرار محدودة: اتفق المقيمون الأربعة كلهم على النوع في 23 من 52 كسرًا فقط، وتحسن الاتفاق عند الحكم على الاستقرار فقط. مكمّل لمدخل إيفانز الأصلي هنا.' },
+      grades: [
+        ['1', 'Two-fragment fracture, undisplaced (stable)', 'كسر من قطعتين غير منزاح (مستقر)'],
+        ['2', 'Two-fragment fracture, displaced (stable)', 'كسر من قطعتين منزاح (مستقر)'],
+        ['3', 'Three-fragment fracture without posterolateral support (displaced greater trochanter)', 'كسر من ثلاث قطع دون دعم خلفي وحشي (مدور أكبر منزاح)'],
+        ['4', 'Three-fragment fracture without medial support (displaced lesser trochanter or femoral arch fragment)', 'كسر من ثلاث قطع دون دعم إنسي (مدور أصغر أو قوس فخذي منزاح)'],
+        ['5', 'Four-fragment fracture without medial and posterolateral support', 'كسر من أربع قطع دون دعم إنسي ولا خلفي وحشي']
+      ],
+      verify: V(3, 'The five types and the reduction and secondary-dislocation figures agree across Jensen\'s own 1980 Acta Orthop Scand analysis (doi 10.3109/17453678008990877), the IJOS review of intertrochanteric fracture classifications and the reproducibility study (actaorthop.org article 21702, which supplies the observer-agreement caveat).', 'الأنواع الخمسة وأرقام الرد والانخلاع الثانوي متفقة بين تحليل جنسن نفسه 1980 ومراجعة IJOS لتصنيفات الكسر بين المدورين ودراسة قابلية التكرار (وهي مصدر تحفظ الاتفاق بين المقيمين).'),
+      sources: [
+        { t: 'Jensen: Classification of trochanteric fractures (Acta Orthop Scand 1980)', u: 'https://doi.org/10.3109/17453678008990877' },
+        { t: 'Intertrochanteric fracture: relevant anatomy and classifications (IJOS)', u: 'https://www.ovid.com/jnls/iots/fulltext/10.4103/ijors.ijors_19_22~intertrochanteric-fracture-relevant-anatomy-and' },
+        { t: 'Poor reproducibility of Evans classification (Acta Orthop Scand)', u: 'https://actaorthop.org/actao/article/download/21702/25631/70131' }
+      ]
+    },
+    {
+      id: 'hohlmoore', region: 'knee',
+      name: { en: 'Hohl-Moore classification (tibial plateau fracture-dislocation)', ar: 'تصنيف هول-مور (كسر-خلع هضبة الظنبوب)' },
+      note: { en: 'For true tibial plateau fracture-dislocations (Moore 1981, from 132 fractures among over 1,000 proximal tibia fractures): high-energy injuries where the plateau fracture is part of a knee dislocation, with high rates of ligament, vascular and nerve injury. Use it for the roughly 10% of plateau fractures that do not fit Schatzker (also on this site) and for fractures with knee instability. Vascular injury rose from about 2% in type I to about 50% in type V in the original series; check pulses and ankle-brachial index (CT angiography if under 0.9) and examine the peroneal nerve.',
+              ar: 'لكسور-خلع هضبة الظنبوب الحقيقية (مور 1981، من 132 كسرًا بين أكثر من 1000 كسر ظنبوبي داني): إصابات عالية الطاقة يكون فيها كسر الهضبة جزءًا من خلع ركبة، مع معدلات عالية لإصابة الأربطة والأوعية والأعصاب. يُستخدم لنحو 10% من كسور الهضبة التي لا يسعها تصنيف شاتزكر (موجود هنا) وللكسور المصحوبة بعدم ثبات الركبة. ارتفعت الإصابة الوعائية من نحو 2% في النوع I إلى نحو 50% في النوع V في السلسلة الأصلية؛ افحص النبضات ومؤشر الكاحل-الذراع (تصوير مقطعي وعائي إذا كان دون 0.9) وافحص العصب الشظوي.' },
+      grades: [
+        ['I', 'Coronal split fracture of the medial plateau (posteromedial fragment)', 'كسر انشقاقي إكليلي للهضبة الإنسية (قطعة خلفية إنسية)'],
+        ['II', 'Entire condyle fracture, the line crossing the eminence into the opposite compartment', 'كسر اللقمة كاملة، يعبر الخط الناتئ إلى المقصورة المقابلة'],
+        ['III', 'Rim avulsion fracture (usually lateral plateau, by capsule and ligaments)', 'كسر قلع الحافة (للهضبة الوحشية عادة، بشد المحفظة والأربطة)'],
+        ['IV', 'Rim compression fracture (impaction by the femoral condyle)', 'كسر انضغاط الحافة (انطباع بلقمة الفخذ)'],
+        ['V', 'Four-part fracture (both condyles split from the shaft with a separate eminence fragment)', 'كسر من أربع قطع (اللقمتان منفصلتان عن الجذع مع قطعة ناتئ مستقلة)']
+      ],
+      verify: V(3, 'The five types agree across Moore\'s original 1981 Clin Orthop Relat Res paper (PubMed 7226641), StatPearls tibial plateau fractures (NBK470593, also the 10%-unclassifiable figure) and Orthobullets; the type-I-to-V vascular injury gradient and the neurovascular work-up in the note are from Orthopedic Homunculus\'s annotated summary of the original series.', 'الأنواع الخمسة متفقة بين ورقة مور الأصلية 1981 (PubMed 7226641) وStatPearls (ومنها نسبة الـ 10%) وOrthobullets؛ وتدرج الإصابة الوعائية وفحص الأعصاب والأوعية في الملاحظة من ملخص Orthopedic Homunculus الموثق للسلسلة الأصلية.'),
+      sources: [
+        { t: 'Moore: Fracture-dislocation of the knee (Clin Orthop 1981, PubMed 7226641)', u: 'https://pubmed.ncbi.nlm.nih.gov/7226641/' },
+        { t: 'StatPearls: Tibial plateau fractures (NBK470593)', u: 'https://www.ncbi.nlm.nih.gov/books/NBK470593/' },
+        { t: 'Orthobullets: Tibial plateau fractures', u: 'https://www.orthobullets.com/trauma/1044/tibial-plateau-fractures' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
