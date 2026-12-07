@@ -2750,6 +2750,44 @@
         { t: 'Orthobullets: Tibial plateau fractures', u: 'https://www.orthobullets.com/trauma/1044/tibial-plateau-fractures' }
       ]
     },
+    {
+      id: 'mcafee', region: 'spine',
+      name: { en: 'McAfee classification (thoracolumbar fracture)', ar: 'تصنيف ماكافي (كسر العمود الصدري القطني)' },
+      note: { en: 'McAfee 1983 (100 consecutive CT-assessed injuries): classifies thoracolumbar fractures by the mode of failure of the middle osteoligamentous column (axial compression, axial distraction, translation) into six injury types; CT is required. The mode of middle-column failure predicted the neural deficit, instability and the instrumentation needed; translational injuries were the most unstable with the most severe neural deficits (six of eleven acute patients had a complete cord lesion) and Harrington distraction instrumentation was contraindicated in them. Complements Denis and TLICS on this site.',
+              ar: 'ماكافي 1983 (100 إصابة متتابعة مقيمة بالمقطعية): يصنف كسور العمود الصدري القطني حسب نمط فشل العمود الأوسط (انضغاط محوري، شد محوري، انتقال) إلى ستة أنواع؛ يلزم تصوير مقطعي. نمط فشل العمود الأوسط تنبأ بالعجز العصبي وعدم الاستقرار والتثبيت المطلوب؛ الإصابات الانتقالية كانت الأشد عدم استقرارًا والأشد عجزًا عصبيًا (ستة من أحد عشر مريضًا حادًا أصيبوا بآفة نخاعية كاملة) ومُنع فيها تثبيت هارينغتون بالتبعيد. مكمّل لدينيس وTLICS هنا.' },
+      grades: [
+        ['Wedge compression', 'Isolated anterior column failure; middle column intact', 'فشل العمود الأمامي وحده؛ العمود الأوسط سليم'],
+        ['Stable burst', 'Anterior and middle column compression failure; posterior column intact', 'فشل انضغاطي للعمودين الأمامي والأوسط؛ العمود الخلفي سليم'],
+        ['Unstable burst', 'Anterior and middle column compression with posterior column disruption', 'انضغاط الأمامي والأوسط مع تمزق العمود الخلفي'],
+        ['Chance', 'Horizontal bony avulsion through the whole vertebra; flexion axis anterior to the anterior longitudinal ligament', 'قلع عظمي أفقي عبر الفقرة كاملة؛ محور الثني أمام الرباط الطولي الأمامي'],
+        ['Flexion-distraction', 'Anterior column compression with tensile failure of middle and posterior columns; flexion axis posterior to the anterior longitudinal ligament', 'انضغاط العمود الأمامي مع فشل شدّي للعمودين الأوسط والخلفي؛ محور الثني خلف الرباط الطولي الأمامي'],
+        ['Translational', 'Shear failure of all three columns with canal malalignment in the transverse plane', 'فشل قصّي للأعمدة الثلاثة مع اختلال محاذاة القناة في المستوي العرضي']
+      ],
+      verify: V(3, 'The six types and their column-failure definitions agree across the original McAfee 1983 JBJS Am paper (PubMed 6833320, also the source of the translational-injury figures and the Harrington caveat in the note), Radiopaedia (McAfee classification of thoracolumbar spinal fractures) and the Indian Spine Journal review of thoracolumbar classifications (2018).', 'الأنواع الستة وتعريفاتها العمودية متفقة بين ورقة ماكافي الأصلية 1983 (PubMed 6833320، وهي مصدر أرقام الإصابات الانتقالية وتحفظ هارينغتون) وRadiopaedia ومراجعة Indian Spine Journal 2018.'),
+      sources: [
+        { t: 'McAfee et al.: CT in thoracolumbar fractures, a new classification (JBJS Am 1983, PubMed 6833320)', u: 'https://pubmed.ncbi.nlm.nih.gov/6833320/' },
+        { t: 'Radiopaedia: McAfee classification of thoracolumbar spinal fractures', u: 'https://radiopaedia.org/articles/mcafee-classification-of-thoracolumbar-spinal-fractures' },
+        { t: 'A review of thoracolumbar spine fracture classification systems (Indian Spine J 2018)', u: 'https://journals.lww.com/isoj/fulltext/2018/01020/a_review_of_thoracolumbar_spine_fracture.2.aspx' }
+      ]
+    },
+    {
+      id: 'riseboroughradin', region: 'elbow',
+      name: { en: 'Riseborough-Radin classification (intercondylar humerus fracture)', ar: 'تصنيف رايزبورو-رادين (كسر العضد بين اللقمتين)' },
+      note: { en: 'For intercondylar T/Y fractures of the distal humerus in adults (Riseborough and Radin 1969), graded by displacement, rotation and comminution. In the original 29-case series, severely comminuted (type IV) fractures were best treated non-operatively with skeletal traction, while minimally displaced fractures did well in a cast; the authors felt open reduction was rarely indicated at the time, though modern practice fixes most displaced fractures. Interobserver agreement is only moderate (Wainwright 2000). The AO/OTA distal humerus classification (also on this site) is now the more common system.',
+              ar: 'لكسور العضد البعيدة بين اللقمتين على شكل T/Y عند البالغين (رايزبورو ورادين 1969)، مدرجة حسب الإزاحة والدوران والسحق. في السلسلة الأصلية (29 حالة) عولجت الكسور المسحوقة بشدة (النوع IV) تحفظيًا بالشد الهيكلي، ونجح الجبس في الكسور قليلة الإزاحة؛ ورأى المؤلفان حينها أن الرد المفتوح نادر الاستطباب، وإن كانت الممارسة الحديثة تثبت معظم الكسور المنزاحة جراحيًا. الاتفاق بين المقيمين متوسط فقط (Wainwright 2000). تصنيف AO/OTA للعضد البعيد (موجود هنا) هو الأشيع الآن.' },
+      grades: [
+        ['I', 'No fragment displacement', 'لا إزاحة للقطع'],
+        ['II', 'Trochlea and capitellum separated but not appreciably rotated in the frontal plane', 'البكرة والكعبرة منفصلتان دون دوران يُذكر في المستوي الجبهي'],
+        ['III', 'Separation with significant rotatory deformity', 'انفصال مع تشوه دوراني مهم'],
+        ['IV', 'Severe comminution of the articular surface with wide separation of the condyles', 'سحق شديد للسطح المفصلي مع تباعد واسع للقمتين']
+      ],
+      verify: V(3, 'The four types agree across the original Riseborough and Radin 1969 JBJS Am paper (also the source of the treatment observations in the note), Radiopaedia (including the moderate interobserver agreement from Wainwright 2000 and the AO/OTA comparison) and OrthopaedicsOne. Cambridge Orthopaedics concurs.', 'الأنواع الأربعة متفقة بين ورقة رايزبورو ورادين الأصلية 1969 (ومنها مشاهدات العلاج) وRadiopaedia (ومنه الاتفاق المتوسط ومقارنة AO/OTA) وOrthopaedicsOne. وتوافق Cambridge Orthopaedics.'),
+      sources: [
+        { t: 'Riseborough & Radin: Intercondylar T fractures of the humerus (JBJS Am 1969)', u: 'https://journals.lww.com/jbjsjournal/abstract/1969/51010/intercondylar_t_fractures_of_the_humerus_in_the.11.aspx' },
+        { t: 'Radiopaedia: Riseborough and Radin classification', u: 'https://radiopaedia.org/articles/riseborough-and-radin-classification-of-intercondylar-fractures-of-the-humerus-1' },
+        { t: 'OrthopaedicsOne: Intercondylar fractures of the humerus', u: 'https://www.orthopaedicsone.com/orthopaedicsone-articles-intercondylar-fractures-of-the-humerus-t-or-y-fractures-riseborough-and-radin-classification/' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
