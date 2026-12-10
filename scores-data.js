@@ -1376,6 +1376,47 @@
       { t: 'Osteonecrosis: the perils of steroids (Case Rep Clin Med 2012)', u: 'https://doi.org/10.4236/crcm.2012.12008' }
     ]
   });
+  // ===== Batch 26 (10 Dec 2026): Load-Sharing Classification =====
+  defs.push({
+    id: 'lsc', area: 'spine',
+    name: { en: 'Load-Sharing Classification (McCormack; thoracolumbar burst fracture)', ar: 'تصنيف مشاركة الحمل (ماكورماك؛ الكسر الانفجاري الصدري القطني)' },
+    intro: { en: 'Three factors, 1 to 3 points each, total 3 to 9. Assesses how well the anterior column can share load after a burst fracture when short-segment posterior fixation is planned.', ar: 'ثلاثة عوامل، من ١ إلى ٣ نقاط لكل منها، المجموع ٣ إلى ٩. يقيّم قدرة العمود الأمامي على مشاركة الحمل بعد كسر انفجاري عند التخطيط لتثبيت خلفي قصير القطعة.' },
+    fields: [
+      { id: 'comm', label: { en: 'Comminution / involvement of the most injured vertebra (sagittal CT)', ar: 'تفتت/إصابة أكثر فقرة تضررًا (المقطع السهمي بالطبقي المحوري)' }, opts: [
+        opt(1, 'Less than 30 percent comminution (little)', 'تفتت أقل من ٣٠٪ (بسيط)'),
+        opt(2, '30 to 60 percent comminution (more)', 'تفتت ٣٠ إلى ٦٠٪ (أكثر)'),
+        opt(3, 'More than 60 percent comminution (gross)', 'تفتت أكثر من ٦٠٪ (شديد)')] },
+      { id: 'app', label: { en: 'Apposition of fragments (axial CT)', ar: 'تلاصق القطع (المقطع المحوري بالطبقي)' }, opts: [
+        opt(1, 'Minimal displacement', 'إزاحة ضئيلة'),
+        opt(2, 'Displacement of at least 2 mm involving under 50 percent of the body cross-section (spread)', 'إزاحة ٢ مم على الأقل تشمل أقل من ٥٠٪ من مقطع الجسم (متباعدة)'),
+        opt(3, 'Displacement of at least 2 mm involving over 50 percent of the cross-section (wide)', 'إزاحة ٢ مم على الأقل تشمل أكثر من ٥٠٪ من المقطع (واسعة)')] },
+      { id: 'corr', label: { en: 'Kyphosis correction on lateral films (pre- versus post-reduction)', ar: 'تصحيح الحدب في الأشعة الجانبية (قبل الرد وبعده)' }, opts: [
+        opt(1, '3 degrees or less', '٣ درجات أو أقل'),
+        opt(2, '4 to 9 degrees', '٤ إلى ٩ درجات'),
+        opt(3, '10 degrees or more', '١٠ درجات أو أكثر')] }
+    ],
+    bands: [
+      { min: 3, max: 6, en: '6 or less: little comminution; the anterior column shares load and short-segment posterior fixation alone was considered sufficient in the original series.', ar: '٦ أو أقل: تفتت بسيط؛ العمود الأمامي يشارك في الحمل وكان التثبيت الخلفي قصير القطعة وحده يُعدّ كافيًا في السلسلة الأصلية.' },
+      { min: 7, max: 9, en: '7 to 9: high comminution. All ten screw breakages in the original series occurred at 7 or more, and the authors recommended adding anterior column reconstruction to short-segment posterior fixation.', ar: '٧ إلى ٩: تفتت شديد. حالات انكسار البراغي العشر كلها في السلسلة الأصلية حدثت عند ٧ أو أكثر، وأوصى المؤلفون بإضافة إعادة بناء العمود الأمامي إلى التثبيت الخلفي قصير القطعة.' }
+    ],
+    note: { en: 'Designed in 1994 for 4-screw short-segment constructs with the implants of that era. Later evidence is mixed: in a 2020 systematic review, 12 of 21 studies found no effect of the score on instrumentation failure, and modern 6-screw constructs may tolerate higher scores. It complements rather than replaces TLICS and AO Spine (both on this site).', ar: 'صُمم عام ١٩٩٤ لمنشآت التثبيت قصير القطعة بأربعة براغي وبغرسات ذلك العصر. الأدلة اللاحقة متفاوتة: في مراجعة منهجية عام ٢٠٢٠ لم تجد ١٢ من ٢١ دراسة تأثيرًا للدرجة على فشل المنشأة، وقد تتحمل المنشآت الحديثة بستة براغي درجات أعلى. يُكمّل ولا يستبدل مقياسي TLICS وAO Spine (كلاهما في هذا الموقع).' },
+    examples: [
+      { vals: { comm: 1, app: 1, corr: 1 }, total: 3, source: 'McCormack 1994 Table 2, patient 9' },
+      { vals: { comm: 1, app: 1, corr: 2 }, total: 4, source: 'McCormack 1994 Table 2, patient 1' },
+      { vals: { comm: 2, app: 2, corr: 2 }, total: 6, source: 'McCormack 1994 Table 2, patient 16' },
+      { vals: { comm: 2, app: 2, corr: 3 }, total: 7, source: 'McCormack 1994 Table 2, patient 17' },
+      { vals: { comm: 3, app: 3, corr: 3 }, total: 9, source: 'McCormack 1994 Table 2, patient 8' }
+    ],
+    verify: { level: 3,
+      en: 'Three independent sources agree on the point definitions: the original McCormack 1994 Spine paper (PubMed 7973969; Figure 1 gives the three factors and Table 2 the patient rows used as the unit-test examples), the quantitative imaging review (PMC5219967) and the 2020 systematic review (PMC7222683). The 7-point threshold, the screw-breakage finding and the mixed modern evidence follow the same sources.',
+      ar: 'ثلاثة مصادر مستقلة تتفق على تعريفات النقاط: ورقة ماكورماك الأصلية عام ١٩٩٤ في Spine (PubMed 7973969؛ الشكل 1 يعطي العوامل الثلاثة والجدول 2 صفوف المرضى المستخدمة أمثلة في اختبارات الوحدة)، ومراجعة التصوير الكمي (PMC5219967) والمراجعة المنهجية عام ٢٠٢٠ (PMC7222683). عتبة النقاط السبع ومشاهدة انكسار البراغي والأدلة الحديثة المتفاوتة من المصادر نفسها.' },
+    sources: [
+      { t: 'McCormack T, Karaikovic E, Gaines RW. The load sharing classification of spine fractures. Spine 1994;19:1741-4', u: 'https://pubmed.ncbi.nlm.nih.gov/7973969/' },
+      { t: 'Classifying thoracolumbar fractures: role of quantitative imaging (PMC5219967)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5219967/' },
+      { t: 'The predictive value of the Load Sharing Classification: a systematic literature review (PMC7222683, 2020)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7222683/' }
+    ]
+  });
+
   S.pending = [
     { name: { en: 'Local anaesthetic maximum dose: ropivacaine, levobupivacaine', ar: 'الجرعة القصوى للمخدر الموضعي: روبيفاكايين، ليفوبيوبيفاكايين' },
       note: { en: 'Only one source gives a per-kg figure (WFSA 2007: ropivacaine 3 to 4 mg/kg, levobupivacaine 2.5 to 3 mg/kg) and it marks both as insufficient data. The BNF gives absolute block doses only, so a second agreeing per-kg source is still needed.', ar: 'مصدر واحد فقط يعطي قيمة لكل كغ (WFSA 2007: روبيفاكايين ٣ إلى ٤ ملغ/كغ، وليفوبيوبيفاكايين ٢٫٥ إلى ٣ ملغ/كغ) ويصف كليهما بأنها بيانات غير كافية. وBNF يعطي جرعات مطلقة للإحصار فقط، لذا ما زال يلزم مصدر ثانٍ متفق لكل كغ.' } }

@@ -68,3 +68,13 @@ NEXUS low-risk criteria (Hoffman NEJM 2000, Radiopaedia, WakeMed card).
 
 Classifications batch 11: Robinson, Mayo, Bado, Winquist-Hansen, Anderson-D'Alonzo, Levine-Edwards, Denis, Frykman, Herbert, Ruedi-Allgower, Weber. Sources are listed on each item; single-source items carry a badge.
 
+
+## Batch 26 (10 Dec 2026)
+
+Delbet classification (paediatric femoral neck): Radiopaedia (Delbet-Colonna) and Indian J Orthop review PMC6142798 agree on the four types, IA/IB subtypes and frequencies; AVN risk ratios from Moon and Mehlman as quoted in PMC6142798.
+
+Judet classification (paediatric radial neck): World J Orthop 2024 review (wjgnet.com/2218-5836/full/v13/i3/238.htm, Table 1) and PMC11577328 (Table 1) agree on the five angulation bands and the 30 degree / 50 percent nonoperative threshold; translation thresholds attributed to Metaizeau's modification.
+
+Load-Sharing Classification (McCormack 1994, PubMed 7973969): point definitions from Figure 1 of the original paper; unit-test examples are patient rows from Table 2 of the same paper. Agrees with PMC5219967 (quantitative imaging review) and PMC7222683 (2020 systematic review, also the source of the mixed-evidence note).
+
+Also fixed: Riseborough-Radin used region 'elbow', which is not a key in the regions list, so its card never rendered on the home page; moved to region 'upper'.

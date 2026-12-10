@@ -2771,7 +2771,7 @@
       ]
     },
     {
-      id: 'riseboroughradin', region: 'elbow',
+      id: 'riseboroughradin', region: 'upper',
       name: { en: 'Riseborough-Radin classification (intercondylar humerus fracture)', ar: 'تصنيف رايزبورو-رادين (كسر العضد بين اللقمتين)' },
       note: { en: 'For intercondylar T/Y fractures of the distal humerus in adults (Riseborough and Radin 1969), graded by displacement, rotation and comminution. In the original 29-case series, severely comminuted (type IV) fractures were best treated non-operatively with skeletal traction, while minimally displaced fractures did well in a cast; the authors felt open reduction was rarely indicated at the time, though modern practice fixes most displaced fractures. Interobserver agreement is only moderate (Wainwright 2000). The AO/OTA distal humerus classification (also on this site) is now the more common system.',
               ar: 'لكسور العضد البعيدة بين اللقمتين على شكل T/Y عند البالغين (رايزبورو ورادين 1969)، مدرجة حسب الإزاحة والدوران والسحق. في السلسلة الأصلية (29 حالة) عولجت الكسور المسحوقة بشدة (النوع IV) تحفظيًا بالشد الهيكلي، ونجح الجبس في الكسور قليلة الإزاحة؛ ورأى المؤلفان حينها أن الرد المفتوح نادر الاستطباب، وإن كانت الممارسة الحديثة تثبت معظم الكسور المنزاحة جراحيًا. الاتفاق بين المقيمين متوسط فقط (Wainwright 2000). تصنيف AO/OTA للعضد البعيد (موجود هنا) هو الأشيع الآن.' },
@@ -2786,6 +2786,41 @@
         { t: 'Riseborough & Radin: Intercondylar T fractures of the humerus (JBJS Am 1969)', u: 'https://journals.lww.com/jbjsjournal/abstract/1969/51010/intercondylar_t_fractures_of_the_humerus_in_the.11.aspx' },
         { t: 'Radiopaedia: Riseborough and Radin classification', u: 'https://radiopaedia.org/articles/riseborough-and-radin-classification-of-intercondylar-fractures-of-the-humerus-1' },
         { t: 'OrthopaedicsOne: Intercondylar fractures of the humerus', u: 'https://www.orthopaedicsone.com/orthopaedicsone-articles-intercondylar-fractures-of-the-humerus-t-or-y-fractures-riseborough-and-radin-classification/' }
+      ]
+    },
+    {
+      id: 'delbet', region: 'paeds',
+      name: { en: 'Delbet classification (paediatric femoral neck fracture)', ar: 'تصنيف دلبيه (كسر عنق عظمة الفخذ عند الأطفال)' },
+      note: { en: 'The standard classification of femoral neck fractures in children, attributed to Delbet and popularized by Colonna. It guides treatment and predicts the risk of avascular necrosis (AVN) of the femoral head: in the Moon and Mehlman series the transphyseal, transcervical and cervicotrochanteric types were 15, 6 and 4 times as likely to develop AVN as the intertrochanteric type. Displacement at presentation and associated dislocation (type IB) worsen the prognosis beyond the type alone.',
+              ar: 'التصنيف القياسي لكسور عنق الفخذ عند الأطفال، منسوب إلى دلبيه وشاع على يد كولونا. يوجّه العلاج ويتنبأ بخطر التنخر اللاوعائي لرأس الفخذ: في سلسلة Moon وMehlman كانت الأنواع عبر المشاشة وعبر العنق والعنقية المدورية أكثر عرضة للتنخر اللاوعائي بـ ١٥ و٦ و٤ أضعاف مقارنة بالنوع بين المدورين. الإزاحة عند العرض والخلع المصاحب (النوع IB) يسوّئان الإنذار بما يتجاوز النوع وحده.' },
+      grades: [
+        ['I', 'Trans-epiphyseal separation through the proximal femoral physis (a Salter-Harris I injury of the proximal femur); under 10%. Subtypes: IA without hip dislocation, IB with dislocation', 'انفصال عبر مشاشة الفخذ القريبة (إصابة سالتر-هاريس I في الفخذ القريبة)؛ أقل من ١٠٪. النوعان الفرعيان: IA دون خلع الورك وIB مع خلعه'],
+        ['II', 'Transcervical fracture through the midportion of the femoral neck; the commonest type (40 to 50 percent)', 'كسر عبر العنق في منتصف عنق الفخذ؛ النوع الأشيع (٤٠ إلى ٥٠٪)'],
+        ['III', 'Cervicotrochanteric (basicervical) fracture through the base of the femoral neck (25 to 35 percent)', 'كسر عنقي مدوري (قاعدة العنق) عبر قاعدة عنق الفخذ (٢٥ إلى ٣٥٪)'],
+        ['IV', 'Intertrochanteric fracture between the greater and lesser trochanters (6 to 15 percent); the best outcome', 'كسر بين المدورين الكبير والصغير (٦ إلى ١٥٪)؛ الأفضل إنذارًا']
+      ],
+      verify: V(2, 'The four types, the IA/IB subtypes and the frequencies agree between Radiopaedia (Delbet-Colonna classification, which names type III basicervical) and the Indian Journal of Orthopaedics review (PMC6142798), which is also the source of the Moon and Mehlman AVN risk ratios. The historical attribution (Delbet, popularized by Colonna) follows Radiopaedia.', 'الأنواع الأربعة والنوعان الفرعيان IA/IB والنسب متفقة بين Radiopaedia (الذي يسمي النوع III قاعدة العنق) ومراجعة Indian Journal of Orthopaedics (PMC6142798)، وهي أيضًا مصدر نسب خطر التنخر لـMoon وMehlman. النسبة التاريخية (دلبيه وشاع بكولونا) من Radiopaedia.'),
+      sources: [
+        { t: 'Radiopaedia: Delbet-Colonna classification (paediatric femoral neck fractures)', u: 'https://radiopaedia.org/articles/delbet-colonna-classification' },
+        { t: 'Femoral Neck Fractures in Children: A Review (Indian J Orthop, PMC6142798)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6142798/' }
+      ]
+    },
+    {
+      id: 'judet', region: 'paeds',
+      name: { en: 'Judet classification (paediatric radial neck fracture)', ar: 'تصنيف جوديه (كسر عنق الكعبرة عند الأطفال)' },
+      note: { en: 'Grades radial neck fractures in children by angulation, measured between a line perpendicular to the radial head articular surface and a line through the radial shaft axis, on the radiograph showing the greatest abnormality. The widely used Metaizeau modification adds translation thresholds (type I under 3 mm, type II under 50 percent, type III over 50 percent, type IV over 100 percent). Angulation under 30 degrees with translation under 50 percent is generally accepted for nonoperative treatment; beyond that, reduction is usually needed.',
+              ar: 'يُدرج كسور عنق الكعبرة عند الأطفال حسب زاوية الانحراف، وتُقاس بين خط عمودي على السطح المفصلي لرأس الكعبرة وخط مار بمحور جذع الكعبرة، في الصورة الأشد شذوذًا. يضيف تعديل ميتيزو الشائع حدودًا للإزاحة الجانبية (النوع I أقل من ٣ مم، والنوع II أقل من ٥٠٪، والنوع III أكثر من ٥٠٪، والنوع IV أكثر من ١٠٠٪). انحراف أقل من ٣٠ درجة مع إزاحة أقل من ٥٠٪ مقبول عمومًا للعلاج التحفظي؛ وفوق ذلك يلزم الرد غالبًا.' },
+      grades: [
+        ['I', 'Nondisplaced, or horizontal shift only without angulation', 'غير مزاح، أو انزياح أفقي فقط دون انحراف زاوي'],
+        ['II', 'Angulation under 30 degrees', 'انحراف أقل من ٣٠ درجة'],
+        ['III', 'Angulation 30 to 60 degrees', 'انحراف ٣٠ إلى ٦٠ درجة'],
+        ['IVa', 'Angulation 60 to 80 degrees', 'انحراف ٦٠ إلى ٨٠ درجة'],
+        ['IVb', 'Angulation over 80 degrees', 'انحراف أكثر من ٨٠ درجة']
+      ],
+      verify: V(2, 'Two independent sources agree on the five angulation bands: the World Journal of Orthopaedics review of paediatric radial head and neck fractures (2024, Table 1, which also gives the measurement method) and the long-term Metaizeau-technique study (PMC11577328, Table 1). The translation thresholds are attributed to Metaizeau\u2019s modification by the first source and listed under Judet by the second; both agree on the 30 degree / 50 percent nonoperative threshold. The O\u2019Brien classification (types I to III by angulation) is a separate system listed in the same review.', 'مصدران مستقلان يتفقان على مجالات الانحراف الخمسة: مراجعة World Journal of Orthopaedics لكسور رأس وعنق الكعبرة عند الأطفال (٢٠٢٤، الجدول 1، وهي أيضًا مصدر طريقة القياس) ودراسة المتابعة الطويلة لتقنية ميتيزو (PMC11577328، الجدول 1). حدود الإزاحة تُنسب لتعديل ميتيزو في المصدر الأول وتُدرج ضمن جوديه في الثاني؛ ويتفقان على حد ٣٠ درجة / ٥٠٪ للعلاج التحفظي. تصنيف O\u2019Brien (الأنواع I إلى III حسب الانحراف) نظام منفصل مذكور في المراجعة نفسها.'),
+      sources: [
+        { t: 'Diagnosis, treatment and complications of radial head and neck fractures in the pediatric patient (World J Orthop 2024, Table 1)', u: 'https://www.wjgnet.com/2218-5836/full/v13/i3/238.htm' },
+        { t: 'Long-term results of treating radial neck fractures in children with the Metaizeau technique (PMC11577328, Table 1)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11577328/' }
       ]
     },
   ];
