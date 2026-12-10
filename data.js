@@ -2823,6 +2823,45 @@
         { t: 'Long-term results of treating radial neck fractures in children with the Metaizeau technique (PMC11577328, Table 1)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11577328/' }
       ]
     },
+    {
+      id: 'nurick', region: 'spine',
+      name: { en: 'Nurick classification (cervical spondylotic myelopathy)', ar: 'تصنيف نيوريك (الاعتلال النخاعي الرقبي التنكسي)' },
+      note: { en: 'Six clinical grades of cervical myelopathy severity based mainly on gait and the ability to work (Nurick 1972). Widely used to follow progression and surgical outcome, but it reflects lower-limb function only: hand function, sensation and bladder symptoms are not graded, and it is not linear (the step between grades is not equal). Newer scores such as the JOA and mJOA cover more domains.',
+              ar: 'ست درجات سريرية لشدة الاعتلال النخاعي الرقبي تعتمد أساسًا على المشي والقدرة على العمل (نيوريك 1972). شائعة لمتابعة التطور ونتائج الجراحة، لكنها تعكس وظيفة الطرفين السفليين فقط: وظيفة اليد والإحساس وأعراض المثانة غير مدرجة، والفارق بين الدرجات ليس متساويًا. مقاييس أحدث كـJOA وmJOA تغطي مجالات أوسع.' },
+      grades: [
+        ['0', 'Signs or symptoms of root involvement but no evidence of spinal cord disease', 'علامات أو أعراض إصابة جذر عصبي دون دليل على مرض نخاعي'],
+        ['1', 'Signs of spinal cord disease but no difficulty walking', 'علامات مرض نخاعي دون صعوبة في المشي'],
+        ['2', 'Slight difficulty walking that does not prevent full-time employment', 'صعوبة مشي بسيطة لا تمنع العمل بدوام كامل'],
+        ['3', 'Difficulty walking that prevents full-time employment or doing all housework, but does not need someone else\u2019s help to walk', 'صعوبة مشي تمنع العمل بدوام كامل أو أداء كل الأعمال المنزلية، لكنها لا تحتاج مساعدة شخص آخر للمشي'],
+        ['4', 'Able to walk only with someone else\u2019s help or with a frame', 'قادر على المشي فقط بمساعدة شخص آخر أو بإطار مشي'],
+        ['5', 'Chair-bound or bedridden', 'مقعد على كرسي متحرك أو طريح الفراش']
+      ],
+      verify: V(2, 'All six grades agree between a PubMed Central study reproducing the score table (PMC2140133) and Ars Neurochirurgica\u2019s classification entry, which is adapted from the original publication. Original: Nurick S, Brain 1972;95:87-100 (PubMed 5023093).', 'الدرجات الست متفقة بين دراسة في PubMed Central تنقل جدول المقياس (PMC2140133) وبين صفحة Ars Neurochirurgica المأخوذة عن المنشور الأصلي. الأصل: Nurick، Brain 1972 (PubMed 5023093).'),
+      sources: [
+        { t: 'Nurick S. The pathogenesis of the spinal cord disorder associated with cervical spondylosis. Brain 1972;95:87-100', u: 'https://pubmed.ncbi.nlm.nih.gov/5023093/' },
+        { t: 'Analysis of five specific scores for cervical spondylogenic myelopathy (PMC2140133; reproduces the Nurick table)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2140133/' },
+        { t: 'Ars Neurochirurgica: Nurick classification', u: 'https://www.ars-neurochirurgica.com/en/scores-and-classifications/nurick-classification' }
+      ]
+    },
+    {
+      id: 'roycamille', region: 'pelvis',
+      name: { en: 'Roy-Camille classification (transverse upper sacrum fracture)', ar: 'تصنيف روا-كميل (الكسر العرضي للجزء العلوي من العجز)' },
+      note: { en: 'Describes transverse fractures of the upper sacrum (a Denis zone III injury), classically from a jump or fall from height (the "suicidal jumper\u2019s fracture" of Roy-Camille 1985). Grades the sagittal-plane deformity from angulation alone to complete translation; type 4 (segmental comminution of S1 from axial loading) was added by Strange-Vognsen and Lebech in 1991. Higher translation and residual kyphosis track with more neurological injury and worse recovery. Sources describe the displacement direction differently, so grade by the amount of translation rather than its direction.',
+              ar: 'يصف الكسور العرضية في الجزء العلوي من العجز (إصابة منطقة دينيس III)، وتحدث تقليديًا بالقفز أو السقوط من ارتفاع («كسر المنتحر القافز» في وصف روا-كميل 1985). يُدرج التشوه في المستوي السهمي من الانحراف الزاوي وحده إلى الإزاحة الكاملة؛ وأضاف Strange-Vognsen وLebech النوع 4 (تفتت قطعي في S1 من الحمل المحوري) عام 1991. كلما زادت الإزاحة والحدب المتبقي زادت الإصابة العصبية وساء التعافي. تصف المصادر اتجاه الإزاحة بشكل مختلف، لذا صنّف بحسب مقدار الإزاحة لا اتجاهها.' },
+      grades: [
+        ['1', 'Kyphotic angulation without translation', 'انحراف زاوي حدبي دون إزاحة'],
+        ['2', 'Kyphotic angulation with partial (incomplete) translation', 'انحراف زاوي حدبي مع إزاحة جزئية (غير كاملة)'],
+        ['3', 'Complete translation of the cephalad fragment', 'إزاحة كاملة للقطعة العلوية'],
+        ['4', 'Segmental comminution of the S1 vertebral body from axial loading (Strange-Vognsen and Lebech 1991)', 'تفتت قطعي في جسم الفقرة S1 من الحمل المحوري (Strange-Vognsen وLebech 1991)']
+      ],
+      verify: V(3, 'Three sources agree on the progression: type 1 angulation only, type 2 angulation with incomplete translation, type 3 complete translation, and the 1991 Strange-Vognsen type 4 comminution: the HSS Journal sacral fractures review (PMC10090841), Cambridge Orthopaedics (which also cites the two original papers), and the Chinese Journal of Traumatology review (PMC10024997). The 2021 Umana case series (PMC8214236) adds a proposed 3A/3B/3C subdivision by amount of anterior dislocation (not standard, not included).', 'ثلاثة مصادر تتفق على التدرج: النوع 1 انحراف فقط، والنوع 2 انحراف مع إزاحة غير كاملة، والنوع 3 إزاحة كاملة، والنوع 4 التفتت المضاف عام 1991: مراجعة HSS Journal لكسور العجز (PMC10090841) وCambridge Orthopaedics (التي تستشهد بالورقتين الأصليتين) ومراجعة Chinese Journal of Traumatology (PMC10024997). تضيف سلسلة Umana 2021 (PMC8214236) تقسيمًا فرعيًا مقترحًا 3A/3B/3C حسب مقدار الإزاحة الأمامية (غير قياسي، غير مضمن).'),
+      sources: [
+        { t: 'Roy-Camille R et al. Transverse fracture of the upper sacrum. Suicidal jumper\u2019s fracture. Spine 1985;10:838-845', u: 'https://pubmed.ncbi.nlm.nih.gov/4089659/' },
+        { t: 'Sacral Fractures: A Review (HSS Journal, PMC10090841)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10090841/' },
+        { t: 'Recent Progress in the Classification and Operation of Sacral Fractures (PMC10024997)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10024997/' },
+        { t: 'Cambridge Orthopaedics: Sacral fractures', u: 'https://www.cambridgeorthopaedics.com/easytrauma/classification/pelvis/sacrum.htm' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {

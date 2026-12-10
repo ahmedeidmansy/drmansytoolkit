@@ -78,3 +78,9 @@ Judet classification (paediatric radial neck): World J Orthop 2024 review (wjgne
 Load-Sharing Classification (McCormack 1994, PubMed 7973969): point definitions from Figure 1 of the original paper; unit-test examples are patient rows from Table 2 of the same paper. Agrees with PMC5219967 (quantitative imaging review) and PMC7222683 (2020 systematic review, also the source of the mixed-evidence note).
 
 Also fixed: Riseborough-Radin used region 'elbow', which is not a key in the regions list, so its card never rendered on the home page; moved to region 'upper'.
+
+## Batch 27 (10 Dec 2026)
+
+Nurick classification (cervical spondylotic myelopathy): all six grades agree between PMC2140133 (reproduces the table) and Ars Neurochirurgica (adapted from the original); original Nurick S, Brain 1972;95:87-100 (PubMed 5023093).
+
+Roy-Camille classification (transverse upper sacrum fractures): the angulation to translation to comminution progression agrees across the HSS Journal review (PMC10090841), Cambridge Orthopaedics and the Chinese Journal of Traumatology review (PMC10024997); type 4 from Strange-Vognsen and Lebech 1991 (J Orthop Trauma 5:200-3). Original Roy-Camille 1985, PubMed 4089659. Umana 2021 (PMC8214236) proposed 3A/3B/3C subdivision noted but not included.
