@@ -2862,6 +2862,42 @@
         { t: 'Cambridge Orthopaedics: Sacral fractures', u: 'https://www.cambridgeorthopaedics.com/easytrauma/classification/pelvis/sacrum.htm' }
       ]
     },
+    {
+      id: 'denissacral', region: 'pelvis',
+      name: { en: 'Denis zone classification (vertical sacral fractures)', ar: 'تصنيف مناطق دينيس (الكسور الطولية للعجز)' },
+      note: { en: 'Divides the sacrum into three zones by the relation of the fracture line to the sacral foramina, for vertical sacral fractures (Denis, Davis and Comfort 1988, 236 cases). The zone predicts the risk of neurological injury, rising from alar to foraminal to central. Transverse upper-sacrum fractures are zone III injuries and are graded separately on this site by the Roy-Camille classification.',
+              ar: 'يقسم العجز إلى ثلاث مناطق بحسب علاقة خط الكسر بالثقوب العجزية، وذلك في الكسور الطولية للعجز (Denis وDavis وComfort عام 1988، 236 حالة). تتنبأ المنطقة باحتمال الإصابة العصبية، فيرتفع الخطر من الجناحية إلى الثقبية إلى المركزية. الكسور العرضية في الجزء العلوي من العجز إصابات منطقة III وتُصنف على هذا الموقع بشكل منفصل بتصنيف روا-كميل.' },
+      grades: [
+        ['I', 'Zone I (alar): fracture lateral to the sacral foramina; neurological injury in about 6% in the original series', 'المنطقة I (الجناحية): كسر وحشي الثقوب العجزية؛ إصابة عصبية في نحو 6% في السلسلة الأصلية'],
+        ['II', 'Zone II (foraminal): fracture through the foramina but not the spinal canal; neurological injury in about 28%', 'المنطقة II (الثقبية): كسر عبر الثقوب دون امتداد إلى القناة الشوكية؛ إصابة عصبية في نحو 28%'],
+        ['III', 'Zone III (central): fracture extending into the spinal canal; neurological injury in about 57%', 'المنطقة III (المركزية): كسر ممتد إلى القناة الشوكية؛ إصابة عصبية في نحو 57%']
+      ],
+      verify: V(2, 'Two independent sources agree on the zone definitions and the rising neurological risk (5.9%, 28.4% and 56.7% in the original 236-case series): the AO Surgery Reference (sacrum: Denis classification of vertical fractures) and Classifications in Brief (PMC7000068, CORR 2019). Original: Denis F, Davis S, Comfort T, Clin Orthop Relat Res 1988;227:67-81 (PubMed 3338224).', 'مصدران مستقلان يتفقان على تعريفات المناطق وتصاعد الخطر العصبي (5.9% و28.4% و56.7% في السلسلة الأصلية ذات 236 حالة): AO Surgery Reference (العجز: تصنيف دينيس للكسور الطولية) وClassifications in Brief (PMC7000068). الأصل: Denis وDavis وComfort، Clin Orthop Relat Res 1988 (PubMed 3338224).'),
+      sources: [
+        { t: 'Denis F, Davis S, Comfort T. Sacral fractures: an important problem. Retrospective analysis of 236 cases. Clin Orthop Relat Res 1988;227:67-81', u: 'https://pubmed.ncbi.nlm.nih.gov/3338224/' },
+        { t: 'AO Surgery Reference: Sacrum (Denis classification of vertical fractures)', u: 'https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/pelvic-ring/sacrum/definition' },
+        { t: 'Classifications in Brief: The Denis Classification of Sacral Fractures (PMC7000068)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7000068/' }
+      ]
+    },
+    {
+      id: 'luo', region: 'knee',
+      name: { en: 'Luo three-column classification (tibial plateau fractures)', ar: 'تصنيف لو ثلاثي الأعمدة (كسور هضبة الظنبوب)' },
+      note: { en: 'CT-based classification (Luo et al. 2010, Shanghai). On the axial slice at the level of the fibular head, lines from the midpoint between the tibial spines to the tibial tuberosity, the posteromedial ridge and the most anterior point of the fibular head divide the plateau into lateral, medial and posterior columns; a column is fractured when its cortex is breached or its articular surface depressed. It captures the posterior column that the radiograph-based Schatzker classification misses, showed higher inter-observer agreement than Schatzker (kappa 0.766 vs 0.567) and guides the surgical approach. A 2016 \u201cupdated three-column concept\u201d adds articular-surface modifiers (not included here).',
+              ar: 'تصنيف قائم على المقطعية المحوسبة (لو وآخرون 2010، شنغهاي). في القطعة المحورية عند مستوى رأس الشظية، تقسم الخطوط الممتدة من منتصف الناتئين الظنبوبيين إلى الحدبة الظنبوبية والحرف الخلفي الإنسي وأكثر نقطة أمامية في رأس الشظية الهضبة إلى أعمدة وحشية وإنسية وخلفية؛ يُعد العمود مكسورًا عند اختراق قشره أو انخساف سطحه المفصلي. يلتقط العمود الخلفي الذي يفوته تصنيف Schatzker القائم على الأشعة البسيطة، وأظهر توافقًا أعلى بين المراقبين (كابا 0.766 مقابل 0.567) ويوجه المدخل الجراحي. يضيف «مفهوم الأعمدة الثلاثة المحدّث» لعام 2016 معدّلات للسطح المفصلي (غير مضمنة هنا).' },
+      grades: [
+        ['0', 'Zero-column: pure articular depression without a cortical break (Schatzker type III)', 'صفر أعمدة: انخساف مفصلي خالص دون اختراق قشري (Schatzker النوع III)'],
+        ['1', 'One column: lateral (most Schatzker I and II), medial, or posterior (an isolated posterior-wall fracture falls outside Schatzker)', 'عمود واحد: وحشي (معظم Schatzker I وII) أو إنسي أو خلفي (كسر الجدار الخلفي المعزول خارج تصنيف Schatzker)'],
+        ['2', 'Two columns: lateral + posterior or medial + posterior (anteromedial fracture with a separate posteromedial fragment is Schatzker IV)', 'عمودان: وحشي + خلفي أو إنسي + خلفي (الكسر الأمامي الإنسي مع قطعة خلفية إنسية منفصلة هو Schatzker IV)'],
+        ['3', 'Three columns: an independent articular fragment in each column, typically a bicondylar fracture (Schatzker V) with a posterolateral fragment', 'ثلاثة أعمدة: قطعة مفصلية مستقلة في كل عمود، وعادة كسر ثنائي اللقمتين (Schatzker V) مع قطعة خلفية وحشية']
+      ],
+      verify: V(2, 'Two independent sources agree on the column definitions (the OA, OB and OC lines on the axial CT slice) and the zero to three column grading: the inter-observer reliability study PMC3848575 and RadioGraphics 2021 (rg.2021200106). Original concept: Luo CF et al., J Orthop Trauma 2010;24:683-92 (PubMed 20881634); reproducibility study: Zhu Y et al., J Trauma Acute Care Surg 2012;73:731-7 (PubMed 22929503).', 'مصدران مستقلان يتفقان على تعريفات الأعمدة (الخطوط OA وOB وOC في القطعة المحورية) وعلى تدريج صفر إلى ثلاثة أعمدة: دراسة التوافق بين المراقبين PMC3848575 وRadioGraphics 2021. المفهوم الأصلي: Luo وآخرون، J Orthop Trauma 2010 (PubMed 20881634)؛ دراسة التكرارية: Zhu وآخرون 2012 (PubMed 22929503).'),
+      sources: [
+        { t: 'Luo CF, Sun H, Zhang B, Zeng BF. Three-column fixation for complex tibial plateau fractures. J Orthop Trauma 2010;24:683-692', u: 'https://pubmed.ncbi.nlm.nih.gov/20881634/' },
+        { t: 'Zhu Y et al. CT-based Three-Column Classification in tibial plateau fractures. J Trauma Acute Care Surg 2012;73:731-737', u: 'https://pubmed.ncbi.nlm.nih.gov/22929503/' },
+        { t: 'Inter-observer reliability of Schatzker, AO/OTA and three-column classification (PMC3848575)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3848575/' },
+        { t: 'RadioGraphics 2021: Three-Column Classification System for Tibial Plateau Fractures', u: 'https://pubs.rsna.org/doi/10.1148/rg.2021200106' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {

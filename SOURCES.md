@@ -84,3 +84,9 @@ Also fixed: Riseborough-Radin used region 'elbow', which is not a key in the reg
 Nurick classification (cervical spondylotic myelopathy): all six grades agree between PMC2140133 (reproduces the table) and Ars Neurochirurgica (adapted from the original); original Nurick S, Brain 1972;95:87-100 (PubMed 5023093).
 
 Roy-Camille classification (transverse upper sacrum fractures): the angulation to translation to comminution progression agrees across the HSS Journal review (PMC10090841), Cambridge Orthopaedics and the Chinese Journal of Traumatology review (PMC10024997); type 4 from Strange-Vognsen and Lebech 1991 (J Orthop Trauma 5:200-3). Original Roy-Camille 1985, PubMed 4089659. Umana 2021 (PMC8214236) proposed 3A/3B/3C subdivision noted but not included.
+
+## Batch 28 (15 Dec 2026)
+
+Denis zone classification (vertical sacral fractures): zone definitions and rising neurological risk (5.9%, 28.4%, 56.7%) agree between the AO Surgery Reference (sacrum definition page) and Classifications in Brief (PMC7000068); original Denis F, Davis S, Comfort T, Clin Orthop Relat Res 1988;227:67-81 (PubMed 3338224). Added as a separate item from the existing Denis thoracolumbar three-column classification (region: spine), which is a different system by the same author.
+
+Luo three-column classification (tibial plateau fractures): column geometry (OA/OB/OC lines on the axial CT slice) and zero to three column grading agree between PMC3848575 and RadioGraphics 2021 (rg.2021200106). Original concept Luo CF et al., J Orthop Trauma 2010;24:683-92 (PubMed 20881634); reproducibility Zhu Y et al., J Trauma Acute Care Surg 2012;73:731-7 (PubMed 22929503). The 2016 updated three-column concept (articular-surface modifiers) noted but not included.
