@@ -90,3 +90,9 @@ Roy-Camille classification (transverse upper sacrum fractures): the angulation t
 Denis zone classification (vertical sacral fractures): zone definitions and rising neurological risk (5.9%, 28.4%, 56.7%) agree between the AO Surgery Reference (sacrum definition page) and Classifications in Brief (PMC7000068); original Denis F, Davis S, Comfort T, Clin Orthop Relat Res 1988;227:67-81 (PubMed 3338224). Added as a separate item from the existing Denis thoracolumbar three-column classification (region: spine), which is a different system by the same author.
 
 Luo three-column classification (tibial plateau fractures): column geometry (OA/OB/OC lines on the axial CT slice) and zero to three column grading agree between PMC3848575 and RadioGraphics 2021 (rg.2021200106). Original concept Luo CF et al., J Orthop Trauma 2010;24:683-92 (PubMed 20881634); reproducibility Zhu Y et al., J Trauma Acute Care Surg 2012;73:731-7 (PubMed 22929503). The 2016 updated three-column concept (articular-surface modifiers) noted but not included.
+
+## Batch 29 (17 Dec 2026)
+
+Corrected the Luo three-column note: count a column when its cortical wall is broken, not for depression alone. Pure articular depression without a wall break is zero-column. Checked the qualifying features for two and three columns against the definitions in PMC3848575 and Radiopaedia's three-column classification entry. These are grouping criteria, not direct equivalents of Schatzker types.
+
+Clarified the Denis sacral note and verification badge: AO Surgery Reference and PMC7000068 agree on the zones. The percentages come from the original retrospective series as reported by PMC7000068, not from AO Surgery Reference, and should not be read as a personalised risk estimate.
