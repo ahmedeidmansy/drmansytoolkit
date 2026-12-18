@@ -2899,6 +2899,25 @@
         { t: 'RadioGraphics 2021: Three-Column Classification System for Tibial Plateau Fractures', u: 'https://pubs.rsna.org/doi/10.1148/rg.2021200106' }
       ]
     },
+    {
+      id: 'colton', region: 'upper',
+      name: { en: 'Colton classification (adult olecranon fractures)', ar: 'تصنيف كولتون (كسور الزُّج عند البالغين)' },
+      note: { en: 'Separates stable, undisplaced or minimally displaced fractures (type I) from displaced fractures (type II). Type II has four subtypes based on fracture pattern. This is a separate system from the Mayo classification; the subtype labels are not interchangeable.',
+              ar: 'يفصل بين الكسور المستقرة غير المزاحة أو قليلة الإزاحة (النوع I) والكسور المزاحة (النوع II). ينقسم النوع II إلى أربعة أنواع فرعية حسب شكل الكسر. يختلف هذا النظام عن تصنيف مايو، ولا تتطابق رموز الأنواع الفرعية بينهما.' },
+      grades: [
+        ['I', 'Stable: displacement stays under 2 mm at 90° of elbow flexion or with active extension against gravity.', 'مستقر: تبقى الإزاحة أقل من ٢ مم عند ثني المرفق إلى ٩٠° أو عند البسط النشط للمرفق ضد الجاذبية.'],
+        ['IIA', 'Displaced avulsion fracture.', 'كسر قلعي مزاح.'],
+        ['IIB', 'Displaced oblique or transverse fracture.', 'كسر مائل أو عرضي مزاح.'],
+        ['IIC', 'Displaced comminuted fracture.', 'كسر مفتت مزاح.'],
+        ['IID', 'Fracture-dislocation of the elbow.', 'كسر مصحوب بخلع المرفق.']
+      ],
+      verify: V(2, 'The Adams and Steinmann chapter and the von Schewelov et al. study agree on the type I criterion and the four displaced patterns. The sources do not explicitly place an exact 2 mm measurement in either group. Original: Colton CL, Injury 1973;5:121-129.', 'يتفق فصل Adams وSteinmann ودراسة von Schewelov وزملائه على معيار النوع I والأنماط الأربعة للكسور المزاحة. لا تحدد هذه المراجع صراحةً إلى أي مجموعة ينتمي قياس يساوي ٢ مم تمامًا. المرجع الأصلي: Colton CL، Injury 1973؛5:121-129.'),
+      sources: [
+        { t: 'Colton CL. Fractures of the olecranon in adults: classification and management. Injury 1973;5:121-129', u: 'https://pubmed.ncbi.nlm.nih.gov/4774763/' },
+        { t: 'Adams JE and Steinmann SP. Fractures of the Olecranon, classification section', u: 'https://clinicalgate.com/2015/04/11/fractures-of-the-olecranon/' },
+        { t: 'von Schewelov T et al. Long-Term Outcomes after Colton Type I and II Fractures of the Olecranon', u: 'https://openorthopaedicsjournal.com/VOLUME/13/PAGE/208/FULLTEXT/' }
+      ]
+    },
   ];
 
   classifications.forEach(function (c) {
